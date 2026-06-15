@@ -31,7 +31,7 @@ export const colors = {
 
   // SURFACE TOKENS — dark mode. Replace with project-specific values.
   brand: {
-    bg: "#111111",
+    bg: "#0D0D0D",
     surface: "#1a1a1a",
     elevated: "#222222",
     border: "#333333",

@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Tusker Grotesk";
+  src: url("/fonts/tusker-grotesk-5700-bold/TuskerGrotesk-5700Bold.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,8 +1,6 @@
 {
   "homepage": {
-    "description": "A clean, scalable React + TypeScript starter built for production. Feel free to use it as a base for your next project — feedback, ideas, and criticism are always welcome.",
-    "github": "View on GitHub →",
-    "title": "Blueprint React"
+    "title": "NARCIS"
   },
   "notFound": {
     "cta": "Back to Home",

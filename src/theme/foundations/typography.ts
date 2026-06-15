@@ -1,8 +1,7 @@
 export const typography = {
   fonts: {
-    // Replace with project fonts — load them in index.html
-    heading: "'Inter', system-ui, sans-serif",
-    body: "'Inter', system-ui, sans-serif",
+    heading: "'Tusker Grotesk', system-ui, sans-serif",
+    body: "'Satoshi', system-ui, sans-serif",
     mono: "'JetBrains Mono', 'Courier New', monospace"
   },
   fontSizes: {
