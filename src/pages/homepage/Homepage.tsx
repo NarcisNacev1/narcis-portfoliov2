@@ -1,6 +1,7 @@
-import { Box, Flex, Heading, Icon } from "@chakra-ui/react";
+import { Box, Flex, Heading, Icon, useDisclosure } from "@chakra-ui/react";
 import type { JSX } from "react";
 
+import { HeroTopRight, NavDrawer } from "../../components/ui/homepage";
 import { useI18n } from "../../hooks";
 import { Icons } from "../../theme/icons";
 /**
@@ -11,6 +12,7 @@ import { Icons } from "../../theme/icons";
  */
 export const Homepage = (): JSX.Element => {
   const { t } = useI18n();
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <Box
@@ -22,7 +24,7 @@ export const Homepage = (): JSX.Element => {
       {/* Background video */}
       <Box
         as="video"
-        src="/gray.mp4"
+        src="/videos/hero.mp4"
         autoPlay
         muted
         playsInline
@@ -65,7 +67,16 @@ export const Homepage = (): JSX.Element => {
             boxSize={6}
           />
         </Box>
+        <Box
+          position="relative"
+          display="inline-block"
+        >
+
+        </Box>
       </Flex>
+
+      <HeroTopRight onMenuOpen={onOpen} />
+      <NavDrawer isOpen={isOpen} onClose={onClose} />
     </Box>
   );
 };
