@@ -8,6 +8,10 @@ export const styles = {
     "*:focus-visible": {
       outline: "none !important",
       boxShadow: "none !important"
+    },
+    "::selection": {
+      background: "#FF4925",
+      color: "#ffffff"
     }
   }
 };

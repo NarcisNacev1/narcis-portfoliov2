@@ -1,7 +1,7 @@
 export const typography = {
   fonts: {
     heading: "'Tusker Grotesk', system-ui, sans-serif",
-    body: "'Satoshi', system-ui, sans-serif",
+    body: "'Geist', sans-serif",
     mono: "'JetBrains Mono', 'Courier New', monospace"
   },
   fontSizes: {

@@ -1,4 +1,4 @@
-import { Box, Flex, Heading, Icon, useDisclosure } from "@chakra-ui/react";
+import { Box, Flex, Heading, Icon, Text, useDisclosure } from "@chakra-ui/react";
 import type { JSX } from "react";
 
 import { HeroTopRight, NavDrawer } from "../../components/ui/homepage";
@@ -70,13 +70,107 @@ export const Homepage = (): JSX.Element => {
         <Box
           position="relative"
           display="inline-block"
-        >
-
-        </Box>
+        ></Box>
       </Flex>
 
+      {/* Right tagline — below HeroTopRight */}
+      <Box
+        position="absolute"
+        top="150px"
+        right={6}
+        zIndex={3}
+        textAlign="right"
+      >
+        <Text
+          fontSize="56px"
+          fontWeight={600}
+          letterSpacing={-2.7}
+          lineHeight="56px"
+          color="#8F8F8F"
+        >
+          Beyond
+        </Text>
+        <Text
+          fontSize="56px"
+          fontWeight={600}
+          letterSpacing={-2.7}
+          lineHeight="56px"
+          color="#8F8F8F"
+        >
+          Visuals.
+        </Text>
+        <Text
+          fontSize="56px"
+          fontWeight={600}
+          letterSpacing={-2.7}
+          lineHeight="56px"
+          color="#CACACA"
+        >
+          Built with
+        </Text>
+        <Text
+          fontSize="56px"
+          fontWeight={600}
+          letterSpacing={-2.7}
+          lineHeight="56px"
+          color="#CACACA"
+        >
+          Vision.
+        </Text>
+      </Box>
+
+      {/* Bottom-left description */}
+      <Box
+        position="absolute"
+        bottom="130px"
+        left={6}
+        zIndex={3}
+      >
+        <Text
+          fontSize="32px"
+          fontWeight={600}
+          letterSpacing={-1.5}
+          lineHeight="32px"
+          color="#CACACA"
+          pl="40px"
+        >
+          I build brands, websites,
+        </Text>
+        <Text
+          fontSize="32px"
+          fontWeight={600}
+          letterSpacing={-1.5}
+          lineHeight="32px"
+        >
+          <Text
+            as="span"
+            color="#CACACA"
+          >
+            and digital experiences{" "}
+          </Text>
+          <Text
+            as="span"
+            color="#8F8F8F"
+          >
+            with
+          </Text>
+        </Text>
+        <Text
+          fontSize="32px"
+          fontWeight={600}
+          letterSpacing={-1.5}
+          lineHeight="32px"
+          color="#8F8F8F"
+        >
+          intention, clarity and care.
+        </Text>
+      </Box>
+
       <HeroTopRight onMenuOpen={onOpen} />
-      <NavDrawer isOpen={isOpen} onClose={onClose} />
+      <NavDrawer
+        isOpen={isOpen}
+        onClose={onClose}
+      />
     </Box>
   );
 };
