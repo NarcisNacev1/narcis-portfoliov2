@@ -2,6 +2,7 @@ import { FaRegRegistered } from "react-icons/fa";
 import {
   FiAlertCircle,
   FiAlertTriangle,
+  FiArrowUpRight,
   FiCheckCircle,
   FiInfo,
   FiLoader
@@ -14,5 +15,6 @@ export const Icons = {
   toastWarning: FiAlertTriangle,
   toastLoading: FiLoader,
   info: FiInfo,
-  FaRegRegistered: FaRegRegistered
+  FaRegRegistered: FaRegRegistered,
+  arrowUpRight: FiArrowUpRight
 };
