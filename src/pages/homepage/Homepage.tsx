@@ -1,7 +1,6 @@
-import { Box, Flex, Heading, HStack, Icon, Text, useDisclosure } from "@chakra-ui/react";
+import { Box, Flex, Heading, HStack, Icon, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
 
-import { HeroTopRight, NavDrawer } from "../../components/ui/homepage";
 import { useI18n } from "../../hooks";
 import { Icons } from "../../theme/icons";
 
@@ -32,7 +31,6 @@ const startProjectSx = {
  */
 export const Homepage = (): JSX.Element => {
   const { t } = useI18n();
-  const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <Box
@@ -221,11 +219,6 @@ export const Homepage = (): JSX.Element => {
         </HStack>
       </Box>
 
-      <HeroTopRight onMenuOpen={onOpen} />
-      <NavDrawer
-        isOpen={isOpen}
-        onClose={onClose}
-      />
     </Box>
   );
 };
