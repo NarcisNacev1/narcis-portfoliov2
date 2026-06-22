@@ -68,6 +68,8 @@ const SOCIALS = [
   { label: "LinkedIn", href: "#" },
   { label: "Instagram", href: "#" },
   { label: "Behance", href: "#" },
+  { label: "Behance", href: "#" },
+  { label: "Behance", href: "#" }
 ];
 
 const MotionBox = motion(Box);
@@ -282,11 +284,11 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
                 </Box>
               </Flex>
 
-              {/* Divider below top bar */}
+              {/* Divider below top bar — full width, breaks out of px padding */}
               <Box
                 h="1px"
                 bg="rgba(202, 202, 202, 0.1)"
-                mb={0}
+                mx={{ base: -6, md: -10 }}
               />
 
               {/* Nav links */}
@@ -309,50 +311,60 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
                 ))}
               </MotionBox>
 
-              {/* Bottom info — no top divider */}
+              {/* Bottom info */}
               <MotionBox variants={FOOTER_VARIANTS}>
+                <Box
+                  h="1px"
+                  bg="rgba(202, 202, 202, 0.1)"
+                  mx={{ base: -6, md: -10 }}
+                  mb={6}
+                />
                 <Flex
                   direction="column"
                   gap={5}
-                  pt={6}
                 >
                   <Box>
                     <Text
                       fontFamily="body"
-                      fontSize="14px"
+                      fontSize="11px"
                       fontWeight={700}
-                      letterSpacing="0.1px"
-                      color="#9E9E9E"
+                      letterSpacing="0.15em"
+                      color="#555"
                       textTransform="uppercase"
                       mb={1}
                     >
                       (EMAIL)
                     </Text>
-                    <Text
+                    <Box
+                      as="a"
+                      href="mailto:narcis.karanfilov@gmail.com"
                       fontFamily="body"
-                      fontSize="1.65rem"
+                      fontSize="1.6rem"
                       color="#FF4925"
                       letterSpacing="0.02em"
+                      textDecoration="none"
+                      display="block"
+                      transition="color 0.2s ease"
                     >
                       narcis.karanfilov@gmail.com
-                    </Text>
+                    </Box>
                   </Box>
 
                   <Box>
                     <Text
                       fontFamily="body"
-                      fontSize="14px"
+                      fontSize="11px"
                       fontWeight={700}
-                      letterSpacing="0.1px"
-                      color="#9E9E9E"
+                      letterSpacing="0.15em"
+                      color="#555"
                       textTransform="uppercase"
                       mb={2}
                     >
                       (SOCIALS)
                     </Text>
                     <Grid
-                      templateColumns="repeat(2, auto)"
-                      gap={3}
+                      templateColumns="repeat(3, auto)"
+                      gap={2}
                       w="fit-content"
                     >
                       {SOCIALS.map((s) => (
@@ -364,17 +376,17 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
                           rel="noopener noreferrer"
                           align="center"
                           gap={1}
-                          color="#9E9E9E"
-                          fontSize="lg"
+                          color="#CACACA"
+                          fontSize="1.25rem"
                           letterSpacing="0.06em"
                           fontFamily="body"
                           minW="130px"
                           transition="color 0.2s ease"
-                          _hover={{ color: "#CACACA" }}
+                          _hover={{ color: "white" }}
                           textDecoration="none"
                         >
-                          <Text color="#9E9E9E">{s.label}</Text>
-                          <FiArrowUpRight size={13} />
+                          {s.label}
+                          <FiArrowUpRight size={17} />
                         </Flex>
                       ))}
                     </Grid>

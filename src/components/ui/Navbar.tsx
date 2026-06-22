@@ -1,7 +1,9 @@
-import { Box, Flex, IconButton, Text } from "@chakra-ui/react";
+import { Box, Flex, Heading, Icon, IconButton, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
-import { useEffect, useState } from "react";
-import { FiMenu } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+
+import { Icons } from "../../theme/icons";
 
 type NavbarProps = {
   onMenuOpen: () => void;
@@ -9,7 +11,10 @@ type NavbarProps = {
 
 export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   const [now, setNow] = useState(new Date());
-  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+  const narcisFontSizeVal = useMotionValue(13);
+  const narcisContentScale = useTransform(narcisFontSizeVal, v => v / 13);
+  const isSmallRef = useRef(false);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -17,10 +22,17 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return scrollY.on("change", v => {
+      const shouldBeSmall = v > 5;
+      if (shouldBeSmall !== isSmallRef.current) {
+        isSmallRef.current = shouldBeSmall;
+        void animate(narcisFontSizeVal, shouldBeSmall ? 3.2 : 13, {
+          duration: 0.65,
+          ease: [0.76, 0, 0.24, 1],
+        });
+      }
+    });
+  }, [scrollY, narcisFontSizeVal]);
 
   const timeStr = now.toLocaleTimeString("en-US", {
     hour: "2-digit",
@@ -34,6 +46,20 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   const tzLabel = `GMT${offsetMin >= 0 ? "+" : "-"}${offsetHr}${offsetMn ? `:${String(offsetMn).padStart(2, "0")}` : ""}`;
 
   return (
+    <>
+      {/* Top gradient vignette — fades from near-black down to transparent */}
+      <Box
+        position="fixed"
+        top={0}
+        left={0}
+        right={0}
+        h="90px"
+        zIndex={99}
+        pointerEvents="none"
+        style={{
+          background: "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%)"
+        }}
+      />
     <Box
       as="nav"
       position="fixed"
@@ -43,32 +69,30 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
       zIndex={100}
       px={6}
       py={4}
-      style={{
-        background: scrolled ? "rgba(10, 10, 10, 0.88)" : "transparent",
-        backdropFilter: scrolled ? "blur(14px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: scrolled
-          ? "1px solid rgba(202, 202, 202, 0.08)"
-          : "1px solid transparent",
-        transition:
-          "background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease",
-      }}
+      style={{ background: "transparent" }}
     >
-      <Flex align="center" justify="space-between">
-        <Text
-          fontSize="md"
-          fontWeight="700"
-          letterSpacing="0.25em"
-          color="#CACACA"
-          textTransform="uppercase"
-          cursor="pointer"
-          userSelect="none"
-          opacity={scrolled ? 1 : 0}
-          pointerEvents={scrolled ? "auto" : "none"}
-          style={{ transition: "opacity 0.35s ease" }}
-        >
-          NARCIS
-        </Text>
+      {/* NARCIS — scales from 13rem down to ~3.2rem; heading + icon shrink together */}
+      <Box position="absolute" top={0} left={0} pl={6} pt={4} pointerEvents="none" zIndex={0}>
+        <motion.div style={{ transformOrigin: "top left", scale: narcisContentScale }}>
+          <Box position="relative" display="inline-block">
+            <Heading fontSize="13rem" color="#CACACA" lineHeight={1}>
+              NARCIS
+            </Heading>
+            <Icon
+              as={Icons.FaRegRegistered}
+              position="absolute"
+              top="0.1rem"
+              right="-2rem"
+              color="#CACACA"
+              boxSize={6}
+            />
+          </Box>
+        </motion.div>
+      </Box>
+
+      <Flex align="center" justify="space-between" position="relative" zIndex={1}>
+        {/* Left placeholder keeps layout balanced */}
+        <Box />
 
         <Flex align="center" gap={6}>
           <Flex align="center" gap={2}>
@@ -116,7 +140,7 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
 
           <IconButton
             aria-label="Open navigation"
-            icon={<FiMenu size={16} />}
+            icon={<Icon as={Icons.menu} boxSize={4} />}
             variant="ghost"
             color="#CACACA"
             boxSize="36px"
@@ -134,5 +158,6 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
         </Flex>
       </Flex>
     </Box>
+    </>
   );
 };
