@@ -6,7 +6,8 @@ import {
   FiCheckCircle,
   FiInfo,
   FiLoader,
-  FiMenu
+  FiMenu,
+  FiMonitor
 } from "react-icons/fi";
 
 /** A collection of used icons in the application. */
@@ -18,5 +19,6 @@ export const Icons = {
   info: FiInfo,
   FaRegRegistered: FaRegRegistered,
   arrowUpRight: FiArrowUpRight,
-  menu: FiMenu
+  menu: FiMenu,
+  monitor: FiMonitor
 };

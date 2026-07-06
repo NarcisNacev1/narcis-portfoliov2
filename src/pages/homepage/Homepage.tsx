@@ -4,6 +4,7 @@ import type { JSX } from "react";
 import { AboutSection } from "./AboutSection";
 import { HeroSection } from "./HeroSection";
 import { LatestWork } from "./LatestWork";
+import { ServicesSection } from "./ServicesSection";
 
 /** Portfolio homepage — composes hero, about, and latest work sections. */
 export const Homepage = (): JSX.Element => {
@@ -19,6 +20,7 @@ export const Homepage = (): JSX.Element => {
         <AboutSection />
       </Box>
       <LatestWork />
+      <ServicesSection />
     </Box>
   );
 };
