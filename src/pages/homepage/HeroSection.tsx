@@ -1,8 +1,10 @@
 import { Box, HStack, Icon, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 import { Icons } from "../../theme/icons";
+import { usePreloaderStore } from "../../state/preloader/preloaderStore";
 
 /* eslint-disable @typescript-eslint/naming-convention */
 const startProjectSx = {
@@ -25,6 +27,8 @@ const startProjectSx = {
 
 export const HeroSection = (): JSX.Element => {
   const { scrollY } = useScroll();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const isPreloaderDone = usePreloaderStore((state) => state.isDone);
 
   const heroScale = useTransform(scrollY, v =>
     1 - Math.min(v / window.innerHeight, 1) * 0.08
@@ -32,6 +36,12 @@ export const HeroSection = (): JSX.Element => {
   const heroOpacity = useTransform(scrollY, v =>
     1 - Math.min(v / (window.innerHeight * 0.75), 1)
   );
+
+  useEffect(() => {
+    if (isPreloaderDone) {
+      void videoRef.current?.play();
+    }
+  }, [isPreloaderDone]);
 
   return (
     <Box position="sticky" top={0} h="100vh" overflow="hidden" zIndex={1} bg="#040704">
@@ -48,8 +58,8 @@ export const HeroSection = (): JSX.Element => {
         {/* Background video */}
         <Box
           as="video"
+          ref={videoRef}
           src="/videos/hero.mp4"
-          autoPlay
           muted
           playsInline
           position="absolute"

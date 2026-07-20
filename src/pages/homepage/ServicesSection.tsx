@@ -132,8 +132,12 @@ const SlotReveal = ({ children, delay = 0 }: { children: ReactNode; delay?: numb
 
 /* ─── ServiceRow ────────────────────────────────────────────── */
 
+const ROW_HOVER_BG = "#181818";
+
 const ServiceRow = ({
   service,
+  index,
+  isLast,
   isActive,
   collapsedHeight,
   expandedHeight,
@@ -141,12 +145,15 @@ const ServiceRow = ({
   onClick
 }: {
   service: Service;
+  index: number;
+  isLast: boolean;
   isActive: boolean;
   collapsedHeight: number;
   expandedHeight: number;
   onEnter?: () => void;
   onClick?: () => void;
 }): JSX.Element => {
+  const revealDelay = index * 0.08;
   // Image sits between the number and text; text starts right where the
   // image's own right padding ends, so the idle title (below) can line up
   // with it exactly instead of being anchored independently from the right.
@@ -183,28 +190,60 @@ const ServiceRow = ({
       onKeyDown={(e): void => {
         if (e.key === "Enter" || e.key === " ") onClick?.();
       }}
+      initial={{ backgroundColor: "rgba(0,0,0,0)" }}
       animate={{ height: isActive ? expandedHeight : collapsedHeight }}
-      transition={{ duration: 1.1, ease: EASE }}
+      whileHover={{ backgroundColor: ROW_HOVER_BG }}
+      transition={{
+        height: { duration: 1.1, ease: EASE },
+        backgroundColor: { duration: 0.3, ease: "easeOut" }
+      }}
       style={{
         position: "relative",
         overflow: "hidden",
-        borderBottom: "1px solid rgba(255,255,255,0.1)",
         cursor: "default"
       }}
     >
+      {/* Bottom border — draws in left to right as the row scrolls into view.
+          Skipped on the last row; nothing follows it, so it shouldn't get a
+          trailing divider. */}
+      {!isLast && (
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: EASE, delay: revealDelay }}
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: "1px",
+            background: "rgba(255,255,255,0.16)",
+            transformOrigin: "left center"
+          }}
+        />
+      )}
+
       {/* Number — persists across collapsed/expanded. Centered while idle,
           glides up to line up with the image/title top edge on hover. */}
       <Box position="absolute" left={numberPl} top={0} bottom={0} zIndex={2} pointerEvents="none">
         <motion.div
-          animate={{
-            fontSize: isActive ? numberActiveSize : numberIdleSize,
-            y: isActive ? rowTopPadNum : numberIdleOffset
-          }}
-          transition={{ duration: 0.6, ease: EASE }}
-          style={{ fontWeight: 900, color: "#4a4a4a", lineHeight: 1 }}
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: EASE, delay: revealDelay + 0.1 }}
         >
-          {String(service.id).padStart(2, "0")}
-          <Box as="span" color={ACCENT}>.</Box>
+          <motion.div
+            animate={{
+              fontSize: isActive ? numberActiveSize : numberIdleSize,
+              y: isActive ? rowTopPadNum : numberIdleOffset
+            }}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{ fontWeight: 900, color: "#4a4a4a", lineHeight: 1 }}
+          >
+            {String(service.id).padStart(2, "0")}
+            <Box as="span" color={ACCENT}>.</Box>
+          </motion.div>
         </motion.div>
       </Box>
 
@@ -225,15 +264,22 @@ const ServiceRow = ({
           pointerEvents: "none"
         }}
       >
-        <Text
-          fontWeight={800}
-          fontSize={{ base: "1.25rem", md: "1.85rem" }}
-          letterSpacing="-0.01em"
-          color="#CACACA"
-          whiteSpace="nowrap"
+        <motion.div
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: EASE, delay: revealDelay + 0.15 }}
         >
-          {service.title}
-        </Text>
+          <Text
+            fontWeight={800}
+            fontSize={{ base: "1.25rem", md: "1.85rem" }}
+            letterSpacing="-0.01em"
+            color="#CACACA"
+            whiteSpace="nowrap"
+          >
+            {service.title}
+          </Text>
+        </motion.div>
       </motion.div>
 
       {/* Expanded content — image sits between the number and text, text slot-reveals on the right */}
@@ -363,14 +409,31 @@ export const ServicesSection = (): JSX.Element => {
 
       {/* ── Accordion list ── */}
       <Box
-        borderTop="1px solid rgba(255,255,255,0.1)"
+        position="relative"
         onMouseLeave={canHover ? (): void => setActiveIndex(null) : undefined}
         pb={{ base: 16, md: 24 }}
       >
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: EASE }}
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 0,
+            height: "1px",
+            background: "rgba(255,255,255,0.16)",
+            transformOrigin: "left center"
+          }}
+        />
         {SERVICES.map((service, i) => (
           <ServiceRow
             key={service.id}
             service={service}
+            index={i}
+            isLast={i === SERVICES.length - 1}
             isActive={activeIndex === i}
             collapsedHeight={collapsedHeight}
             expandedHeight={expandedHeight}

@@ -52,12 +52,8 @@ const PROJECTS: Project[] = [
   }
 ];
 
-/** Number of projects shown before the "More Projects" button is used. */
-const INITIAL_COUNT = 3;
-
 /** Gray used for the description text and the "View Project" cursor. */
 const GRAY = "#8F8F8F";
-const DARKGRAY = "#333333";
 
 /* ─── Animation ─────────────────────────────────────────────── */
 
@@ -85,26 +81,6 @@ const pushVariants = {
     transition: { duration: 1.05, ease: EASE }
   })
 };
-
-/* Hover fill for the "More Projects" button — mirrors the homepage CTA. */
-/* eslint-disable @typescript-eslint/naming-convention */
-const moreProjectsSx = {
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    width: "100%",
-    height: "0%",
-    background: "#FF4925",
-    transition: "height 0.35s ease",
-    zIndex: 0
-  },
-  "&:hover::before": { height: "100%" },
-  "&:hover": { color: "#000", borderColor: DARKGRAY },
-  "& span": { position: "relative", zIndex: 1 }
-} as const;
-/* eslint-enable @typescript-eslint/naming-convention */
 
 /* ─── ViewProjectCursor ─────────────────────────────────────── */
 
@@ -246,10 +222,6 @@ export const LatestWork = (): JSX.Element => {
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [showAll, setShowAll] = useState(false);
-
-  const visibleProjects = showAll ? PROJECTS : PROJECTS.slice(0, INITIAL_COUNT);
-
   // Custom "View Project" cursor — spring gives the delayed glide feeling.
   const [hovering, setHovering] = useState(false);
   const rawX = useMotionValue(-200);
@@ -291,7 +263,7 @@ export const LatestWork = (): JSX.Element => {
     });
 
     return (): void => observers.forEach(o => o.disconnect());
-  }, [showAll]);
+  }, []);
 
   const project = PROJECTS[activeIndex];
 
@@ -379,7 +351,7 @@ export const LatestWork = (): JSX.Element => {
 
             {/* Nav list — active item line expands and lights up */}
             <Flex direction="column" gap={4}>
-              {visibleProjects.map((p, i) => (
+              {PROJECTS.map((p, i) => (
                 <Flex key={p.id} align="center" gap={3}>
                   <Box
                     h="1.5px"
@@ -443,44 +415,17 @@ export const LatestWork = (): JSX.Element => {
 
         {/* ── RIGHT: photos stacked ── */}
         <Box flex={1}>
-          {visibleProjects.map((p, i) => (
+          {PROJECTS.map((p, i) => (
             <AnimatedPhoto
               key={p.id}
               project={p}
-              isLast={i === visibleProjects.length - 1}
+              isLast={i === PROJECTS.length - 1}
               onEnter={(): void => setHovering(true)}
               onLeave={(): void => setHovering(false)}
             />
           ))}
         </Box>
       </Flex>
-
-      {/* ── "More Projects" button — wide, centered, homepage-style hover ── */}
-      {!showAll && PROJECTS.length > INITIAL_COUNT && (
-        <Flex justify="center" pb="100px">
-          <Box
-            as="button"
-            onClick={(): void => setShowAll(true)}
-            position="relative"
-            w="616px"
-            py={4}
-            textAlign="center"
-            border={`0.1px solid ${DARKGRAY}`}
-            borderRadius="full"
-            bg="#0A0A0A"
-            color="#FF4925"
-            fontSize="14px"
-            fontWeight={700}
-            letterSpacing="0.1px"
-            textTransform="uppercase"
-            cursor="pointer"
-            overflow="hidden"
-            sx={moreProjectsSx}
-          >
-            <Box as="span">More Projects</Box>
-          </Box>
-        </Flex>
-      )}
     </Box>
   );
 };

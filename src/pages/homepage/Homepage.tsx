@@ -2,6 +2,8 @@ import { Box } from "@chakra-ui/react";
 import type { JSX } from "react";
 
 import { AboutSection } from "./AboutSection";
+import { FAQSection } from "./FAQSection";
+import { FooterSection } from "./FooterSection";
 import { HeroSection } from "./HeroSection";
 import { LatestWork } from "./LatestWork";
 import { ServicesSection } from "./ServicesSection";
@@ -21,6 +23,8 @@ export const Homepage = (): JSX.Element => {
       </Box>
       <LatestWork />
       <ServicesSection />
+      <FAQSection />
+      <FooterSection />
     </Box>
   );
 };
