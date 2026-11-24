@@ -2,16 +2,21 @@ import { Box } from "@chakra-ui/react";
 import type { JSX } from "react";
 
 import { AboutSection } from "./AboutSection";
+import { BlogSection } from "./BlogSection";
 import { FAQSection } from "./FAQSection";
 import { FooterSection } from "./FooterSection";
 import { HeroSection } from "./HeroSection";
 import { LatestWork } from "./LatestWork";
+import { PricingSection } from "./PricingSection";
+import { ProcessSection } from "./ProcessSection";
 import { ServicesSection } from "./ServicesSection";
+import { TestimonialsSection } from "./TestimonialsSection";
+import { WhyUsSection } from "./WhyUsSection";
 
 /** Portfolio homepage — composes hero, about, and latest work sections. */
 export const Homepage = (): JSX.Element => {
   return (
-    <Box w="100%">
+    <Box w="100%" style={{ overflowX: "clip" }}>
       {/*
         Hero + About share one relative wrapper so HeroSection's sticky scope
         ends when AboutSection finishes (300vh total). Without this, the hero
@@ -22,8 +27,13 @@ export const Homepage = (): JSX.Element => {
         <AboutSection />
       </Box>
       <LatestWork />
+      <WhyUsSection />
       <ServicesSection />
+      <ProcessSection />
+      <TestimonialsSection />
+      <PricingSection />
       <FAQSection />
+      <BlogSection />
       <FooterSection />
     </Box>
   );

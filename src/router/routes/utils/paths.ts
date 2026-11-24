@@ -2,7 +2,11 @@
 export const paths = {
   notFound: "/404",
   public: {
-    root: "/"
+    root: "/",
+    contact: "/contact",
+    works: "/works",
+    about: "/about",
+    blog: "/blog"
   },
   app: {}
 };

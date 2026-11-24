@@ -1,7 +1,7 @@
 import { Box, Flex, Icon, Text, useBreakpointValue } from "@chakra-ui/react";
 import { motion, useAnimation, useScroll, useSpring, useTransform } from "framer-motion";
-import type { JSX, ReactNode } from "react";
-import { useRef } from "react";
+import type { ChangeEvent, FormEvent, JSX, ReactNode } from "react";
+import { useRef, useState } from "react";
 import type { IconType } from "react-icons";
 import { Link } from "react-router-dom";
 
@@ -16,6 +16,7 @@ const FOOTER_LINKS = [
   { label: "Home", to: "/" },
   { label: "Works", to: "/works" },
   { label: "About", to: "/about" },
+  { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" }
 ];
 
@@ -161,6 +162,61 @@ const HoverUnderlineLink = ({
   );
 };
 
+
+const NewsletterForm = (): JSX.Element => {
+  const [email, setEmail] = useState("");
+  return (
+    <Box
+      as="form"
+      w={{ base: "100%", md: "285px" }}
+      onSubmit={(e: FormEvent): void => {
+        e.preventDefault();
+        const body = encodeURIComponent("Please add " + email + " to the newsletter.");
+        globalThis.location.href = "mailto:narcis.karanfilov@gmail.com?subject=Newsletter&body=" + body;
+      }}
+    >
+      <Text fontSize="14px" fontWeight={600} color="#CACACA" lineHeight="17px" mb={5}>
+        Sign up for my newsletter to get latest insights and updates
+      </Text>
+      <Box
+        as="input"
+        type="email"
+        required
+        placeholder="Enter email address"
+        value={email}
+        onChange={(e: ChangeEvent<HTMLInputElement>): void => setEmail(e.target.value)}
+        w="100%"
+        py={3}
+        bg="transparent"
+        borderBottom="1px solid #2A2A2A"
+        color="#CACACA"
+        fontSize="18px"
+        fontWeight={500}
+        outline="none"
+        _placeholder={{ color: "#8F8F8F" }}
+        _focus={{ borderColor: ACCENT }}
+      />
+      <Box
+        as="button"
+        type="submit"
+        mt={4}
+        w="100%"
+        h="41px"
+        border="1px solid #2A2A2A"
+        borderRadius="full"
+        color="#CACACA"
+        fontSize="14px"
+        fontWeight={700}
+        textTransform="uppercase"
+        transition="border-color 0.3s ease"
+        _hover={{ borderColor: ACCENT }}
+      >
+        Subscribe
+      </Box>
+    </Box>
+  );
+};
+
 /* ─── Main component ────────────────────────────────────────── */
 
 /**
@@ -204,12 +260,27 @@ export const FooterSection = (): JSX.Element => {
             maskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
           }}
         />
+        {/* The photo's own near-black (~#060605) sits below the section's
+            #0A0A0A, which reads as a visible seam on flat laptop panels. A
+            "lighten" blend floors every pixel at the page background color
+            without touching anything already brighter than it. */}
+        <Box
+          position="absolute"
+          top={0}
+          left={0}
+          right={0}
+          w="100%"
+          h={{ base: "360px", md: "700px" }}
+          bg="#0A0A0A"
+          pointerEvents="none"
+          style={{ mixBlendMode: "lighten" }}
+        />
 
         <Flex
           direction={{ base: "column", md: "row" }}
           justify="space-between"
           align={{ base: "flex-start", md: "center" }}
-          px={{ base: "24px", md: "220px" }}
+          px={{ base: "24px", md: "260px" }}
           py={{ base: 16, md: 40 }}
           gap={{ base: 10, md: 24 }}
           position="absolute"
@@ -283,7 +354,7 @@ export const FooterSection = (): JSX.Element => {
       <Flex
         direction={{ base: "column", md: "row" }}
         justify="space-between"
-        px={{ base: "24px", md: "280px" }}
+        px={{ base: "24px", md: "260px" }}
         pt={{ base: 12, md: 16 }}
         pb={{ base: 8, md: 10 }}
         gap={{ base: 10, md: 6 }}
@@ -350,6 +421,8 @@ export const FooterSection = (): JSX.Element => {
             </Flex>
           </Box>
         </Flex>
+
+        <NewsletterForm />
       </Flex>
 
       {/* ── Closing wordmark strip — normal static section right after the

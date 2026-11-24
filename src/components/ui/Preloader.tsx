@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import { Icons } from "../../theme/icons";
+import { PRELOADER_HOLD_MS, PRELOADER_SLIDE_MS } from "../../state/preloader/constants";
 import { usePreloaderStore } from "../../state/preloader/preloaderStore";
 
 const ORANGE = "#FF4925";
 const INK = "#050505";
-const HOLD_MS = 1600;
 
 /**
  * Full-screen intro splash shown once per page load/refresh: the NARCIS
@@ -23,7 +23,7 @@ export const Preloader = (): JSX.Element => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const timer = setTimeout(() => setSlideUp(true), HOLD_MS);
+    const timer = setTimeout(() => setSlideUp(true), PRELOADER_HOLD_MS);
 
     return () => {
       clearTimeout(timer);
@@ -35,7 +35,7 @@ export const Preloader = (): JSX.Element => {
     <motion.div
       initial={{ y: 0 }}
       animate={{ y: slideUp ? "-100%" : 0 }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: PRELOADER_SLIDE_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
       onAnimationComplete={() => {
         if (slideUp) {
           document.body.style.overflow = "";

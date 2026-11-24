@@ -60,6 +60,7 @@ const NAV_LINKS = [
   { label: "HOME", to: "/" },
   { label: "WORKS", to: "/works" },
   { label: "ABOUT", to: "/about" },
+  { label: "BLOG", to: "/blog" },
   { label: "CONTACT", to: "/contact" },
 ];
 

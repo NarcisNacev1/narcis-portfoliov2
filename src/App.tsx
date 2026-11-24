@@ -5,6 +5,10 @@ import { Preloader } from "./components/ui/Preloader";
 import { useServiceWorker } from "./hooks";
 import { router } from "./router";
 import { usePreloaderStore } from "./state/preloader/preloaderStore";
+import { watchRouteLoader } from "./state/preloader/watchRouteLoader";
+
+// Replay the preloader on every page change, not just the first load.
+watchRouteLoader(router);
 
 /**
  * Root application component.

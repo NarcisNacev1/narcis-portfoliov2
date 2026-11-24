@@ -178,14 +178,29 @@ export const FAQSection = (): JSX.Element => {
           maskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
         }}
       />
+      {/* The photo's own near-black (~#030303) sits below the section's
+          #0A0A0A, which reads as a visible seam on flat laptop panels. A
+          "lighten" blend floors every pixel at the page background color
+          without touching anything already brighter than it. */}
+      <Box
+        position="absolute"
+        top={0}
+        left={0}
+        right={0}
+        w="100%"
+        h={{ base: "800px", md: "950px" }}
+        bg="#0A0A0A"
+        pointerEvents="none"
+        style={{ mixBlendMode: "lighten" }}
+      />
 
       <Flex
         position="relative"
         direction={{ base: "column", md: "row" }}
         align="flex-start"
-        px={{ base: "24px", md: "280px" }}
+        px={{ base: "24px", md: "260px" }}
         py={{ base: 24, md: 48 }}
-        gap={{ base: 10, md: 44 }}
+        gap={{ base: 10, md: 37 }}
       >
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -227,7 +242,7 @@ export const FAQSection = (): JSX.Element => {
           </Box>
         </motion.div>
 
-        <Flex direction="column" gap={4} flex={1} w="100%" maxW={{ base: "100%", md: "790px" }}>
+        <Flex direction="column" gap={4} flex={1} w="100%" maxW={{ base: "100%", md: "935px" }}>
           {FAQS.map((faq, i) => (
             <FAQItem
               key={faq.question}

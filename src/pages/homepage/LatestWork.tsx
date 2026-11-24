@@ -9,48 +9,17 @@ import {
 } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
+import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
+
+import type { Project } from "./projects";
+import { PROJECTS } from "./projects";
+import { PillButton } from "./shared";
 
 /* ─── Types & data ─────────────────────────────────────────── */
 
-type Project = {
-  id: number;
-  name: string;
-  description: string;
-  image: string;
-};
-
-const PROJECTS: Project[] = [
-  {
-    id: 1,
-    name: "Lonely Knight",
-    description:
-      "Designed as a 2D action-adventure game, LonelyKnight challenged me to apply core C++ concepts in a real-world application.",
-    image: "/projects/LonelyKnight.png"
-  },
-  {
-    id: 2,
-    name: "Next Match",
-    description:
-      "A Django REST framework project that manages CV uploads and ranks job positions based on relevance. ",
-    image: "/projects/NextMatch.png"
-  },
-  {
-    id: 3,
-    name: "Scripted",
-    description:
-      " social media platform tailored for developers, offering features like post creation, commenting, liking, following, and direct messaging.",
-    image: "/projects/Scripted.png"
-  },
-  {
-    id: 4,
-    name: "Aurora",
-    description:
-      "A Linux-based system monitoring tool for real-time diagnostics and activity tracking. Features CPU, memory, and disk monitoring with automated email alerts and USB automation capabilities.",
-    image: "/projects/Aurora.png"
-  }
-];
 
 /** Gray used for the description text and the "View Project" cursor. */
 const GRAY = "#8F8F8F";
@@ -304,14 +273,14 @@ export const LatestWork = (): JSX.Element => {
       </Flex>
 
       {/* ── Two-column layout ── */}
-      <Flex px={{ base: "80px", md: "200px" }} gap={{ base: 8, md: 14 }} align="flex-start">
+      <Flex px={{ base: "16px", md: "200px" }} gap={{ base: 4, md: 14 }} align="flex-start">
 
         {/* ── LEFT: sticky info panel ── */}
         <Box
           position="sticky"
           top="55px"
           h="100vh"
-          w={{ base: "45%", md: "38%" }}
+          w={{ base: "42%", md: "38%" }}
           flexShrink={0}
           display="flex"
           flexDirection="column"
@@ -319,12 +288,12 @@ export const LatestWork = (): JSX.Element => {
           overflow="hidden"
           pt="8vh"
           pb="calc(20vh + 50px)"
-          pl={{ base: "24px", md: "48px" }}
+          pl={{ base: 0, md: "48px" }}
         >
           {/* Top group: number + nav */}
           <Box>
             {/* Large project number — slot-machine push animation */}
-            <Box position="relative" overflow="hidden" h={{ base: "6rem", md: "8.5rem" }} mb={6}>
+            <Box position="relative" overflow="hidden" h={{ base: "4rem", md: "8.5rem" }} mb={6}>
               <AnimatePresence mode="sync" custom={direction}>
                 <motion.div
                   key={activeIndex}
@@ -337,7 +306,7 @@ export const LatestWork = (): JSX.Element => {
                 >
                   <Text
                     fontFamily="heading"
-                    fontSize={{ base: "6rem", md: "8.5rem" }}
+                    fontSize={{ base: "4rem", md: "8.5rem" }}
                     fontWeight={900}
                     color="#333333"
                     lineHeight={1}
@@ -378,7 +347,7 @@ export const LatestWork = (): JSX.Element => {
           </Box>
 
           {/* Bottom: project name + description — push animation */}
-          <Box position="relative" overflow="hidden" minH="140px">
+          <Box position="relative" overflow="hidden" minH={{ base: "200px", md: "140px" }}>
             <AnimatePresence mode="sync" custom={direction}>
               <motion.div
                 key={activeIndex}
@@ -391,7 +360,7 @@ export const LatestWork = (): JSX.Element => {
               >
                 <Text
                   fontFamily="heading"
-                  fontSize={{ base: "1.8rem", md: "2.5rem" }}
+                  fontSize={{ base: "1.4rem", md: "2.5rem" }}
                   fontWeight={700}
                   color="#fff"
                   lineHeight={1.05}
@@ -402,7 +371,7 @@ export const LatestWork = (): JSX.Element => {
                 </Text>
                 <Text
                   fontFamily="body"
-                  fontSize="1.05rem"
+                  fontSize={{ base: "0.85rem", md: "1.05rem" }}
                   color={GRAY}
                   lineHeight={1.7}
                 >
@@ -425,6 +394,11 @@ export const LatestWork = (): JSX.Element => {
             />
           ))}
         </Box>
+      </Flex>
+
+      {/* ── Link through to the full works page ── */}
+      <Flex justify="center" pb={{ base: 20, md: 32 }}>
+        <PillButton as={Link} to={paths.public.works} label="More projects" />
       </Flex>
     </Box>
   );

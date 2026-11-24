@@ -1,10 +1,14 @@
 import { Box, HStack, Icon, Text } from "@chakra-ui/react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 
-import { Icons } from "../../theme/icons";
+import { paths } from "../../router/routes/utils";
 import { usePreloaderStore } from "../../state/preloader/preloaderStore";
+import { Icons } from "../../theme/icons";
+
+const TECH = ["React", "TypeScript", "Framer Motion", "Vite"];
 
 /* eslint-disable @typescript-eslint/naming-convention */
 const startProjectSx = {
@@ -17,14 +21,17 @@ const startProjectSx = {
     height: "0%",
     background: "#FF4925",
     transition: "height 0.35s ease",
-    zIndex: 0,
+    zIndex: 0
   },
   "&:hover::before": { height: "100%" },
   "&:hover": { color: "#000" },
-  "& span": { position: "relative", zIndex: 1 },
+  "& span": { position: "relative", zIndex: 1 }
 } as const;
 /* eslint-enable @typescript-eslint/naming-convention */
 
+/**
+ *
+ */
 export const HeroSection = (): JSX.Element => {
   const { scrollY } = useScroll();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -52,7 +59,7 @@ export const HeroSection = (): JSX.Element => {
           height: "100%",
           scale: heroScale,
           opacity: heroOpacity,
-          transformOrigin: "center top",
+          transformOrigin: "center top"
         }}
       >
         {/* Background video */}
@@ -72,30 +79,50 @@ export const HeroSection = (): JSX.Element => {
         />
 
         {/* Right tagline */}
-        <Box position="absolute" top="150px" right={6} zIndex={3} textAlign="right">
-          <Text fontSize="56px" fontWeight={600} letterSpacing={-2.7} lineHeight="56px" color="#8F8F8F">Beyond</Text>
-          <Text fontSize="56px" fontWeight={600} letterSpacing={-2.7} lineHeight="56px" color="#8F8F8F">Visuals.</Text>
-          <Text fontSize="56px" fontWeight={600} letterSpacing={-2.7} lineHeight="56px" color="#CACACA">Built with</Text>
-          <Text fontSize="56px" fontWeight={600} letterSpacing={-2.7} lineHeight="56px" color="#CACACA">Vision.</Text>
+        <Box position="absolute" top={{ base: "140px", md: "150px" }} right={6} zIndex={3} textAlign="right">
+          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#8F8F8F">Beyond</Text>
+          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#8F8F8F">Visuals.</Text>
+          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#CACACA">Built with</Text>
+          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#CACACA">Vision.</Text>
         </Box>
 
         {/* Bottom-left description */}
-        <Box position="absolute" bottom="130px" left={6} zIndex={3}>
-          <Text fontSize="32px" fontWeight={600} letterSpacing={-1.5} lineHeight="32px" color="#CACACA" pl="40px">
+        <Box position="absolute" bottom={{ base: "120px", md: "130px" }} left={6} zIndex={3}>
+          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }} color="#CACACA" pl={{ base: "24px", md: "40px" }}>
             I build brands, websites,
           </Text>
-          <Text fontSize="32px" fontWeight={600} letterSpacing={-1.5} lineHeight="32px">
+          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }}>
             <Text as="span" color="#CACACA">and digital experiences </Text>
             <Text as="span" color="#555555">with</Text>
           </Text>
-          <Text fontSize="32px" fontWeight={600} letterSpacing={-1.5} lineHeight="32px" color="#555555">
+          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }} color="#555555">
             intention, clarity and care.
           </Text>
         </Box>
 
+        {/* Bottom-left "built with" strip — stands in for the template's client-logo row */}
+        <HStack
+          position="absolute"
+          bottom={10}
+          left={6}
+          zIndex={3}
+          gap={{ base: 4, md: 8 }}
+          display={{ base: "none", md: "flex" }}
+        >
+          <Text fontSize="11px" fontWeight={700} letterSpacing="0.05em" textTransform="uppercase" color="#555555">
+            Built with:
+          </Text>
+          {TECH.map(name => (
+            <Text key={name} fontSize="18px" fontWeight={700} letterSpacing="-0.5px" color="#8F8F8F">
+              {name}
+            </Text>
+          ))}
+        </HStack>
+
         {/* Bottom-right CTA button */}
         <Box
-          as="button"
+          as={Link}
+          to={paths.public.contact}
           position="absolute"
           bottom={8}
           right={8}
@@ -110,8 +137,10 @@ export const HeroSection = (): JSX.Element => {
           fontWeight={600}
           letterSpacing="1px"
           textTransform="uppercase"
+          textDecoration="none"
           cursor="pointer"
           overflow="hidden"
+          display="inline-block"
           sx={startProjectSx}
         >
           <HStack as="span" gap={2} align="center">

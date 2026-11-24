@@ -1,43 +1,60 @@
 import { Box, Flex, Heading, Icon, IconButton, Text } from "@chakra-ui/react";
+import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 
+import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
 
 type NavbarProps = {
   onMenuOpen: () => void;
 };
 
+/**
+ *
+ * @param root0
+ * @param root0.onMenuOpen
+ */
 export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   const [now, setNow] = useState(new Date());
   const { scrollY } = useScroll();
-  const narcisFontSizeVal = useMotionValue(13);
+  const { pathname } = useLocation();
+  const isHome = pathname === paths.public.root;
+  const narcisFontSizeVal = useMotionValue(isHome ? 13 : 3.2);
   const narcisContentScale = useTransform(narcisFontSizeVal, v => v / 13);
-  const isSmallRef = useRef(false);
+  const isSmallRef = useRef(!isHome);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
 
+  // On non-home pages NARCIS stays small and doesn't react to scroll.
   useEffect(() => {
+    if (isHome) return;
+    isSmallRef.current = true;
+    narcisFontSizeVal.set(3.2);
+  }, [isHome, narcisFontSizeVal]);
+
+  useEffect(() => {
+    if (!isHome) return;
     return scrollY.on("change", v => {
       const shouldBeSmall = v > 5;
       if (shouldBeSmall !== isSmallRef.current) {
         isSmallRef.current = shouldBeSmall;
         void animate(narcisFontSizeVal, shouldBeSmall ? 3.2 : 13, {
           duration: 0.65,
-          ease: [0.76, 0, 0.24, 1],
+          ease: [0.76, 0, 0.24, 1]
         });
       }
     });
-  }, [scrollY, narcisFontSizeVal]);
+  }, [isHome, scrollY, narcisFontSizeVal]);
 
   const timeStr = now.toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit",
-    hour12: true,
+    hour12: true
   });
 
   const offsetMin = -now.getTimezoneOffset();
@@ -75,14 +92,14 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
       <Box position="absolute" top={0} left={0} pl={6} pt={4} pointerEvents="none" zIndex={0}>
         <motion.div style={{ transformOrigin: "top left", scale: narcisContentScale }}>
           <Box position="relative" display="inline-block">
-            <Heading fontSize="13rem" color="#CACACA" lineHeight={1}>
+            <Heading fontSize={{ base: "6rem", md: "13rem" }} color="#CACACA" lineHeight={1}>
               NARCIS
             </Heading>
             <Icon
               as={Icons.FaRegRegistered}
               position="absolute"
               top="0.1rem"
-              right="-2rem"
+              right={{ base: "-1.4rem", md: "-2rem" }}
               color="#CACACA"
               boxSize={6}
             />
@@ -95,7 +112,7 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
         <Box />
 
         <Flex align="center" gap={6}>
-          <Flex align="center" gap={2}>
+          <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
             <Box
               w="7px"
               h="7px"
@@ -104,16 +121,28 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
               flexShrink={0}
               boxShadow="0 0 6px 2px rgba(72, 187, 120, 0.5)"
             />
-            <Text
-              color="#CACACA"
-              fontSize="xs"
-              letterSpacing="0.15em"
-              fontWeight="700"
-              textTransform="uppercase"
-              display={{ base: "none", md: "block" }}
-            >
-              Available for project
-            </Text>
+            <Box display={{ base: "none", md: "block" }}>
+              <Text
+                color="#CACACA"
+                fontSize="xs"
+                letterSpacing="0.15em"
+                fontWeight="700"
+                textTransform="uppercase"
+                lineHeight="1.2"
+              >
+                Available for project
+              </Text>
+              <Text
+                color="#CACACA"
+                fontSize="10px"
+                opacity={0.45}
+                letterSpacing="0.1em"
+                textTransform="uppercase"
+                lineHeight="1.2"
+              >
+                Open for new work
+              </Text>
+            </Box>
           </Flex>
 
           <Flex direction="column" align="flex-end">
@@ -138,6 +167,27 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
             </Text>
           </Flex>
 
+          <Box
+            as={Link}
+            to={paths.public.contact}
+            display={{ base: "none", md: "inline-block" }}
+            px={4}
+            py={2}
+            border="1px solid"
+            borderColor="whiteAlpha.300"
+            borderRadius="full"
+            bg="blackAlpha.600"
+            color="#CACACA"
+            fontSize="xs"
+            fontWeight="700"
+            letterSpacing="0.1em"
+            textTransform="uppercase"
+            transition="all 0.25s ease"
+            _hover={{ bg: "whiteAlpha.100", borderColor: "whiteAlpha.500", color: "white" }}
+          >
+            Let&apos;s talk
+          </Box>
+
           <IconButton
             aria-label="Open navigation"
             icon={<Icon as={Icons.menu} boxSize={4} />}
@@ -151,7 +201,7 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
             _hover={{
               bg: "whiteAlpha.100",
               borderColor: "whiteAlpha.500",
-              color: "white",
+              color: "white"
             }}
             onClick={onMenuOpen}
           />

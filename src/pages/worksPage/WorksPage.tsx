@@ -1,0 +1,71 @@
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import type { JSX } from "react";
+
+import { FooterSection } from "../homepage/FooterSection";
+import { PROJECTS } from "../homepage/projects";
+import { ACCENT, BORDER, GRAY, LIGHT } from "../homepage/sectionTokens";
+import { DisplayHeading, Reveal, SectionTag } from "../homepage/shared";
+
+/**
+ * Works page — every project as a large image card, then the shared footer.
+ * @returns The WorksPage JSX element.
+ */
+export const WorksPage = (): JSX.Element => (
+  <Box w="100%" bg="#0A0A0A">
+    <Box px={{ base: "24px", md: "120px" }} pt={{ base: 36, md: 72 }} pb={{ base: 16, md: 32 }}>
+      <Reveal>
+        <SectionTag>{String(PROJECTS.length).padStart(2, "0")}</SectionTag>
+        <Flex direction={{ base: "column", md: "row" }} justify="space-between" align={{ md: "flex-end" }} gap={8} mt={4}>
+          <DisplayHeading>Selected works</DisplayHeading>
+          <Text maxW="380px" fontSize="24px" fontWeight={600} letterSpacing="-1px" lineHeight="26px" color={GRAY}>
+            A collection of things I&apos;ve built, from games to developer tools.
+          </Text>
+        </Flex>
+      </Reveal>
+
+      <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={{ base: 10, md: 8 }} mt={{ base: 12, md: 24 }}>
+        {PROJECTS.map((project, i) => (
+          <Reveal key={project.id} delay={(i % 2) * 0.1}>
+            <Box
+              role="group"
+              borderTop={`1px solid ${BORDER}`}
+              pt={5}
+            >
+              <Flex justify="space-between" align="baseline" mb={4}>
+                <Text
+                  fontSize={{ base: "1.6rem", md: "32px" }}
+                  fontWeight={700}
+                  letterSpacing="-1.5px"
+                  color={LIGHT}
+                  transition="color 0.3s ease"
+                  _groupHover={{ color: ACCENT }}
+                >
+                  {project.name}
+                </Text>
+                <Text color={GRAY} fontWeight={700} fontSize="14px">
+                  {String(project.id).padStart(2, "0")}.
+                </Text>
+              </Flex>
+              <Box borderRadius="20px" overflow="hidden" bg="#111">
+                <Box
+                  as="img"
+                  src={project.image}
+                  alt={project.name}
+                  w="100%"
+                  display="block"
+                  transition="transform 0.6s cubic-bezier(0.76, 0, 0.24, 1)"
+                  _groupHover={{ transform: "scale(1.05)" }}
+                  style={{ aspectRatio: "1 / 1", objectFit: "cover" }}
+                />
+              </Box>
+              <Text mt={4} color={GRAY} fontSize="0.95rem" lineHeight={1.5} maxW="520px">
+                {project.description}
+              </Text>
+            </Box>
+          </Reveal>
+        ))}
+      </Grid>
+    </Box>
+    <FooterSection />
+  </Box>
+);

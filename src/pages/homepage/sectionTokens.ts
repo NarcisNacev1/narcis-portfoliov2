@@ -1,0 +1,9 @@
+export const ACCENT = "#FF4925";
+export const LIGHT = "#CACACA";
+export const GRAY = "#8F8F8F";
+export const DIM = "#555555";
+export const BORDER = "rgba(255,255,255,0.14)";
+export const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
+export const CARD_BG = "#1A1A1A";
+export const CARD_BORDER = "#2A2A2A";
+export const PAGE_PAD = { base: "24px", md: "260px" };
