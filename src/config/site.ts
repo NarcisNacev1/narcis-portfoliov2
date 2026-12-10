@@ -5,7 +5,7 @@
  */
 export const site = {
   name: "Narcis Nacev",
-  email: "narcis.karanfilov@gmail.com",
+  email: "hello@narcisnacev.com",
   phone: "+389 71 344 010",
   phoneHref: "tel:+38971344010",
   /**

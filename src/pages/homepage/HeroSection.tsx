@@ -72,9 +72,26 @@ export const HeroSection = (): JSX.Element => {
   );
 
   useEffect(() => {
-    if (isPreloaderDone) {
-      void videoRef.current?.play();
+    const video = videoRef.current;
+
+    if (!isPreloaderDone || !video) {
+      return;
     }
+
+    // iOS Safari only autoplays when the muted attribute is in the DOM, which React doesn't set.
+    video.muted = true;
+    video.setAttribute("muted", "");
+
+    // If autoplay is still blocked (e.g. iPhone Low Power Mode), start on the first touch.
+    const playOnTouch = (): void => {
+      void video.play().catch(() => undefined);
+    };
+
+    video.play().catch(() => {
+      window.addEventListener("touchstart", playOnTouch, { once: true, passive: true });
+    });
+
+    return (): void => window.removeEventListener("touchstart", playOnTouch);
   }, [isPreloaderDone]);
 
   return (
@@ -93,6 +110,8 @@ export const HeroSection = (): JSX.Element => {
           as="video"
           ref={videoRef}
           src="/videos/hero.mp4"
+          poster="/videos/hero-poster.webp"
+          preload="auto"
           muted
           playsInline
           position="absolute"
