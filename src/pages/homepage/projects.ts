@@ -1,37 +1,92 @@
+import { useMemo } from "react";
+
+import { useCopy } from "../../hooks";
+import type { I18nResources } from "../../i18n/keys";
+
+/** A project's URL slug; each one has its text under `projects.<slug>` in works.json. */
+export type ProjectSlug = keyof I18nResources["works"]["projects"];
+
+/** Project status; the visible label lives under `status.<status>` in works.json. */
+export type ProjectStatus = "finished" | "inProgress";
+
+/** Structural project data. All visitor-facing text lives in works.json. */
 export type Project = {
   id: number;
+  slug: ProjectSlug;
+  image: string;
+  year: string;
+  status: ProjectStatus;
+  stack: string[];
+  /** Source code link — TODO: fill in the real repository URLs. */
+  codeUrl?: string;
+};
+
+/** A project's translated text, read from works.json. */
+export type ProjectCopy = {
   name: string;
   description: string;
-  image: string;
+  /** One-line summary shown under the title on the project page. */
+  tagline: string;
+  role: string;
+  /** Longer write-up, one entry per paragraph. */
+  overview: string[];
+  highlights: string[];
 };
+
+/** A project together with its translated text. */
+export type ProjectWithCopy = Project & ProjectCopy;
 
 export const PROJECTS: Project[] = [
   {
     id: 1,
-    name: "Lonely Knight",
-    description:
-      "Designed as a 2D action-adventure game, LonelyKnight challenged me to apply core C++ concepts in a real-world application.",
-    image: "/projects/LonelyKnight.png"
+    slug: "lonely-knight",
+    image: "/projects/LonelyKnight.webp",
+    year: "2024",
+    status: "finished",
+    stack: ["C++"]
   },
   {
     id: 2,
-    name: "Next Match",
-    description:
-      "A Django REST framework project that manages CV uploads and ranks job positions based on relevance. ",
-    image: "/projects/NextMatch.png"
+    slug: "next-match",
+    image: "/projects/NextMatch.webp",
+    year: "2024",
+    status: "finished",
+    stack: ["Django", "React", "PostgreSQL", "ScrapingDog API"]
   },
   {
     id: 3,
-    name: "Scripted",
-    description:
-      " social media platform tailored for developers, offering features like post creation, commenting, liking, following, and direct messaging.",
-    image: "/projects/Scripted.png"
+    slug: "scripted",
+    image: "/projects/Scripted.webp",
+    year: "2025",
+    status: "inProgress",
+    stack: ["Django", "React", "PostgreSQL"]
   },
   {
     id: 4,
-    name: "Aurora",
-    description:
-      "A Linux-based system monitoring tool for real-time diagnostics and activity tracking. Features CPU, memory, and disk monitoring with automated email alerts and USB automation capabilities.",
-    image: "/projects/Aurora.png"
+    slug: "aurora",
+    image: "/projects/Aurora.webp",
+    year: "2024",
+    status: "finished",
+    stack: ["Linux", "Bash", "Python"]
   }
 ];
+
+/**
+ * Finds a project by its URL slug.
+ * @param slug - The slug from the URL.
+ * @returns The matching project, if any.
+ */
+export const findProject = (slug: string | undefined): Project | undefined =>
+  PROJECTS.find(project => project.slug === slug);
+
+/**
+ * Every project merged with its text in the active language, in display order.
+ * @returns The projects with their copy.
+ */
+export function useProjects(): ProjectWithCopy[] {
+  const copy = useCopy("works");
+  return useMemo(
+    () => PROJECTS.map(project => ({ ...project, ...copy.projects[project.slug] })),
+    [copy]
+  );
+}

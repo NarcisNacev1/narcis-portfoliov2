@@ -11,22 +11,15 @@ import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { paths } from "../../router/routes/utils";
+import { PillButton } from "../../components/common";
+import { useI18n } from "../../hooks";
+import type { TypedT } from "../../i18n/hooks";
+import { paths, workPath } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
+import { BG, DIM, EASE, GRAY, LIGHT, NUMBER_GREY, WIDE } from "../../theme/tokens";
 
-import type { Project } from "./projects";
-import { PROJECTS } from "./projects";
-import { PillButton } from "./shared";
-
-/* ─── Types & data ─────────────────────────────────────────── */
-
-
-/** Gray used for the description text and the "View Project" cursor. */
-const GRAY = "#8F8F8F";
-
-/* ─── Animation ─────────────────────────────────────────────── */
-
-const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
+import type { ProjectWithCopy } from "./projects";
+import { useProjects } from "./projects";
 
 /*
  * Push variant: new content rises from below and pushes the old content out upward.
@@ -51,7 +44,14 @@ const pushVariants = {
   })
 };
 
-/* ─── ViewProjectCursor ─────────────────────────────────────── */
+/**
+ * Accessible "View <project>" label for the project image links.
+ * @param t - The translate function.
+ * @param name - The project's name.
+ * @returns The translated label.
+ */
+const viewLabel = (t: TypedT, name: string): string =>
+  t("works:latest.viewLabel", { name, interpolation: { escapeValue: false } });
 
 /*
  * A pill that glides after the pointer (spring = the delayed "glide" feel) and
@@ -65,49 +65,47 @@ const ViewProjectCursor = ({
   visible: boolean;
   x: ReturnType<typeof useSpring>;
   y: ReturnType<typeof useSpring>;
-}): JSX.Element => (
-  <motion.div
-    style={{
-      position: "fixed",
-      top: 0,
-      left: 0,
-      x,
-      y,
-      translateX: "-50%",
-      translateY: "-50%",
-      pointerEvents: "none",
-      zIndex: 9999
-    }}
-  >
-    <HStack
-      gap={2}
-      px={5}
-      py={3}
-      border={`1.5px solid ${GRAY}`}
-      borderRadius="full"
-      bg="#0A0A0A"
-      color="#fff"
-      fontSize="14px"
-      fontWeight={600}
-      letterSpacing="1px"
-      textTransform="uppercase"
-      whiteSpace="nowrap"
+}): JSX.Element => {
+  const { t } = useI18n();
+  return (
+    <motion.div
       style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "scale(1)" : "scale(0.5)",
-        transition: "opacity 0.25s ease, transform 0.25s ease"
+        position: "fixed",
+        top: 0,
+        left: 0,
+        x,
+        y,
+        translateX: "-50%",
+        translateY: "-50%",
+        pointerEvents: "none",
+        zIndex: 9999
       }}
     >
-      <span>View Project</span>
-      <Icon
-        as={Icons.arrowUpRight}
-        boxSize={4}
-      />
-    </HStack>
-  </motion.div>
-);
-
-/* ─── AnimatedPhoto ─────────────────────────────────────────── */
+      <HStack
+        gap={2}
+        px={5}
+        py={3}
+        border={`1.5px solid ${GRAY}`}
+        borderRadius="full"
+        bg={BG}
+        color="#fff"
+        fontSize="14px"
+        fontWeight={600}
+        letterSpacing="1px"
+        textTransform="uppercase"
+        whiteSpace="nowrap"
+        style={{
+          opacity: visible ? 1 : 0,
+          transform: visible ? "scale(1)" : "scale(0.5)",
+          transition: "opacity 0.25s ease, transform 0.25s ease"
+        }}
+      >
+        <span>{t("works:latest.viewProject")}</span>
+        <Icon as={Icons.arrowUpRight} boxSize={4} />
+      </HStack>
+    </motion.div>
+  );
+};
 
 /*
  * Each photo handles its own scale animation via useScroll: small on the way in,
@@ -120,11 +118,12 @@ const AnimatedPhoto = ({
   onEnter,
   onLeave
 }: {
-  project: Project;
+  project: ProjectWithCopy;
   isLast: boolean;
   onEnter: () => void;
   onLeave: () => void;
 }): JSX.Element => {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -167,26 +166,71 @@ const AnimatedPhoto = ({
           cursor: "none"
         }}
       >
-        <Box
-          as="img"
-          src={project.image}
-          alt={project.name}
-          w="100%"
-          display="block"
-          style={{ aspectRatio: "3 / 3", objectFit: "cover" }}
-        />
+        <Link to={workPath(project.slug)} aria-label={viewLabel(t, project.name)} style={{ cursor: "none" }}>
+          <Box
+            as="img"
+            loading="lazy"
+            decoding="async"
+            src={project.image}
+            alt={project.name}
+            w="100%"
+            display="block"
+            style={{ aspectRatio: "3 / 3", objectFit: "cover" }}
+          />
+        </Link>
       </motion.div>
     </Box>
   );
 };
 
-/* ─── Main component ────────────────────────────────────────── */
+/*
+ * Phones get a simple stacked list (image, then number, name and text) instead
+ * of the sticky two-column scroll layout, which is too cramped below md.
+ */
+const MobileProjectList = ({ projects }: { projects: ProjectWithCopy[] }): JSX.Element => {
+  const { t } = useI18n();
+  return (
+    <Flex direction="column" gap={14} px="24px" pb={14} display={{ base: "flex", md: "none" }}>
+      {projects.map(p => (
+        <Box key={p.id}>
+          <Link to={workPath(p.slug)} aria-label={viewLabel(t, p.name)}>
+            <Box
+              as="img"
+              loading="lazy"
+              decoding="async"
+              src={p.image}
+              alt={p.name}
+              w="100%"
+              display="block"
+              borderRadius="14px"
+              boxShadow="0 24px 48px rgba(0,0,0,0.55)"
+              style={{ aspectRatio: "4 / 3", objectFit: "cover" }}
+            />
+          </Link>
+          <Flex align="baseline" gap={3} mt={5} mb={2}>
+            <Text fontFamily="heading" fontSize="2rem" fontWeight={900} color={NUMBER_GREY} lineHeight={1}>
+              {String(p.id).padStart(2, "0")}.
+            </Text>
+            <Text fontFamily="body" fontSize="2rem" fontWeight={600} color={LIGHT} lineHeight={1} letterSpacing="-0.06em">
+              {p.name}
+            </Text>
+          </Flex>
+          <Text fontFamily="body" fontSize="0.95rem" color={GRAY} lineHeight={1.6}>
+            {p.description}
+          </Text>
+        </Box>
+      ))}
+    </Flex>
+  );
+};
 
 /**
  * Scroll-driven portfolio section. Left panel stays sticky; photos stack on the right.
  * @returns The LatestWork section JSX element.
  */
 export const LatestWork = (): JSX.Element => {
+  const { t } = useI18n();
+  const projects = useProjects();
   const sectionRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -234,27 +278,25 @@ export const LatestWork = (): JSX.Element => {
     return (): void => observers.forEach(o => o.disconnect());
   }, []);
 
-  const project = PROJECTS[activeIndex];
+  const project = projects[activeIndex];
 
   return (
-    <Box ref={sectionRef} position="relative" bg="#0A0A0A">
+    <Box ref={sectionRef} position="relative" bg={BG}>
 
-      {/* Floating "View Project" cursor */}
       <ViewProjectCursor visible={hovering} x={springX} y={springY} />
 
-      {/* ── Section title (NARCIS-style) ── */}
       <Flex justify="center" pt={20} pb={12} overflow="visible">
         <Box position="relative" display="inline-block">
           <Text
             fontFamily="heading"
-            fontSize={{ base: "4.5rem", md: "11rem" }}
+            fontSize={{ base: "3.6rem", md: "11rem" }}
             fontWeight={900}
             textTransform="uppercase"
             lineHeight={1}
             letterSpacing="0.02em"
-            color="#CACACA"
+            color={LIGHT}
           >
-            LATEST WORK
+            {t("works:latest.title")}
           </Text>
           {/* (04) positioned like the ® on NARCIS — small, above the text */}
           <Text
@@ -264,18 +306,24 @@ export const LatestWork = (): JSX.Element => {
             fontFamily="body"
             fontSize={{ base: "0.75rem", md: "0.9rem" }}
             fontWeight={400}
-            color="#CACACA"
+            color={LIGHT}
             lineHeight={1.4}
           >
-            ({String(PROJECTS.length).padStart(2, "0")})
+            ({String(projects.length).padStart(2, "0")})
           </Text>
         </Box>
       </Flex>
 
-      {/* ── Two-column layout ── */}
-      <Flex px={{ base: "16px", md: "200px" }} gap={{ base: 4, md: 14 }} align="flex-start">
+      <MobileProjectList projects={projects} />
 
-        {/* ── LEFT: sticky info panel ── */}
+      {/* ── Two-column layout (md and up) ── */}
+      <Flex
+        px={{ base: "16px", md: "80px", lg: "140px", [WIDE]: "200px" }}
+        gap={{ base: 4, md: 14 }}
+        align="flex-start"
+        display={{ base: "none", md: "flex" }}
+      >
+
         <Box
           position="sticky"
           top="55px"
@@ -290,7 +338,6 @@ export const LatestWork = (): JSX.Element => {
           pb="calc(20vh + 50px)"
           pl={{ base: 0, md: "48px" }}
         >
-          {/* Top group: number + nav */}
           <Box>
             {/* Large project number — slot-machine push animation */}
             <Box position="relative" overflow="hidden" h={{ base: "4rem", md: "8.5rem" }} mb={6}>
@@ -308,7 +355,7 @@ export const LatestWork = (): JSX.Element => {
                     fontFamily="heading"
                     fontSize={{ base: "4rem", md: "8.5rem" }}
                     fontWeight={900}
-                    color="#333333"
+                    color={NUMBER_GREY}
                     lineHeight={1}
                     letterSpacing="-0.03em"
                   >
@@ -320,7 +367,7 @@ export const LatestWork = (): JSX.Element => {
 
             {/* Nav list — active item line expands and lights up */}
             <Flex direction="column" gap={4}>
-              {PROJECTS.map((p, i) => (
+              {projects.map((p, i) => (
                 <Flex key={p.id} align="center" gap={3}>
                   <Box
                     h="1.5px"
@@ -334,7 +381,7 @@ export const LatestWork = (): JSX.Element => {
                   <Text
                     fontFamily="body"
                     fontSize={i === activeIndex ? "0.9rem" : "0.8rem"}
-                    color={i === activeIndex ? "#fff" : "#444"}
+                    color={i === activeIndex ? "#fff" : DIM}
                     fontWeight={i === activeIndex ? 600 : 400}
                     lineHeight={1}
                     style={{ transition: "color 0.35s ease, font-size 0.35s ease" }}
@@ -359,12 +406,12 @@ export const LatestWork = (): JSX.Element => {
                 style={{ position: "absolute", width: "100%" }}
               >
                 <Text
-                  fontFamily="heading"
-                  fontSize={{ base: "1.4rem", md: "2.5rem" }}
-                  fontWeight={700}
-                  color="#fff"
-                  lineHeight={1.05}
-                  letterSpacing="-0.025em"
+                  fontFamily="body"
+                  fontSize={{ base: "2rem", md: "56px" }}
+                  fontWeight={600}
+                  color={LIGHT}
+                  lineHeight={1}
+                  letterSpacing="-0.06em"
                   mb={3}
                 >
                   {project.name}
@@ -382,13 +429,12 @@ export const LatestWork = (): JSX.Element => {
           </Box>
         </Box>
 
-        {/* ── RIGHT: photos stacked ── */}
         <Box flex={1}>
-          {PROJECTS.map((p, i) => (
+          {projects.map((p, i) => (
             <AnimatedPhoto
               key={p.id}
               project={p}
-              isLast={i === PROJECTS.length - 1}
+              isLast={i === projects.length - 1}
               onEnter={(): void => setHovering(true)}
               onLeave={(): void => setHovering(false)}
             />
@@ -396,9 +442,8 @@ export const LatestWork = (): JSX.Element => {
         </Box>
       </Flex>
 
-      {/* ── Link through to the full works page ── */}
       <Flex justify="center" pb={{ base: 20, md: 32 }}>
-        <PillButton as={Link} to={paths.public.works} label="More projects" />
+        <PillButton as={Link} to={paths.public.works} label={t("works:latest.moreProjects")} />
       </Flex>
     </Box>
   );

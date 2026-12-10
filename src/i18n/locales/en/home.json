@@ -1,0 +1,192 @@
+{
+  "hero": {
+    "taglineLines": [
+      "Beyond",
+      "Visuals.",
+      "Built with",
+      "Vision."
+    ],
+    "intro": {
+      "line1": "I build websites, web apps",
+      "line2": "and digital tools ",
+      "line2Muted": "with",
+      "line3": "intention, clarity and care."
+    },
+    "cta": "Start a Project"
+  },
+  "about": {
+    "tag": "(ABOUT)",
+    "statement": "I'm Narcis, a full-stack engineer who turns ideas into fast, thoughtful websites, web apps and tools that people actually enjoy using.",
+    "facts": [
+      {
+        "label": "Now",
+        "value": "Full Stack Engineer at Ignize"
+      },
+      {
+        "label": "Based in",
+        "value": "Skopje, North Macedonia"
+      },
+      {
+        "label": "Freelance",
+        "value": "Open for new projects"
+      }
+    ],
+    "moreLink": "More about me"
+  },
+  "whyMe": {
+    "tag": "Why me",
+    "headingLine1": "Why work",
+    "headingLine2": "With me",
+    "intro": "No agency layers or hand-offs. I plan, design and build your project myself, and keep you in the loop from first idea to launch.",
+    "stats": [
+      {
+        "label": "Projects built and shipped"
+      },
+      {
+        "label": "Languages, frameworks and tools across them"
+      },
+      {
+        "label": "Point of contact: you work directly with me"
+      }
+    ]
+  },
+  "services": {
+    "heading": "HOW I CAN HELP",
+    "tag": "(SERVICES)",
+    "items": [
+      {
+        "title": "Websites & Landing Pages",
+        "titleLines": [
+          "Websites &",
+          "Landing Pages"
+        ],
+        "tagline": "Fast, responsive sites that turn visitors into enquiries, from a one-page launch to a full small-business site.",
+        "tags": [
+          "React & TypeScript",
+          "Responsive Design",
+          "SEO & Speed",
+          "Forms & Booking"
+        ]
+      },
+      {
+        "title": "Full-Stack Web Apps",
+        "titleLines": [
+          "Full-Stack",
+          "Web Apps"
+        ],
+        "tagline": "Apps built end to end: database, API and interface, with logins, dashboards and the features your users need.",
+        "tags": [
+          "React / Vue",
+          "Django REST",
+          "PostgreSQL",
+          "Auth & Dashboards"
+        ]
+      },
+      {
+        "title": "Frontend Development",
+        "titleLines": [
+          "Frontend",
+          "Development"
+        ],
+        "tagline": "Production frontend work for an existing product or team, in the stack and workflow you already use.",
+        "tags": [
+          "Vue.js & Vuetify",
+          "TypeScript",
+          "Animations & UI",
+          "Code Reviews"
+        ]
+      },
+      {
+        "title": "WordPress & Content",
+        "titleLines": [
+          "WordPress &",
+          "Content"
+        ],
+        "tagline": "WordPress sites you can update yourself, plus content and social media that grow an audience.",
+        "tags": [
+          "WordPress",
+          "Content Management",
+          "Social Media Growth",
+          "Video Editing"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "tag": "Process",
+    "headingLines": [
+      "How I",
+      "work"
+    ],
+    "stepLabel": "STEP {{number}}",
+    "steps": [
+      {
+        "title": "Discovery\nPhase",
+        "body": "A short call to understand your goals, your users and what the project really needs."
+      },
+      {
+        "title": "Plan &\nKickoff",
+        "body": "I scope the work, agree on milestones and a timeline with you, then start building."
+      },
+      {
+        "title": "Receive\n& Refine",
+        "body": "You see progress early and often. I take your feedback and fine-tune as I go."
+      },
+      {
+        "title": "Continue &\nGrow",
+        "body": "I launch it, hand over clean code and stay available for fixes and next steps."
+      }
+    ]
+  },
+  "experience": {
+    "tag": "Experience",
+    "headingLines": [
+      "Where I've",
+      "worked"
+    ],
+    "intro": "From freelance WordPress and content work in 2020 to full-stack engineering today, here's what I've shipped and where.",
+    "nowLabel": "Now",
+    "items": [
+      {
+        "period": "Feb 2026 — Now",
+        "role": "Full Stack Engineer",
+        "company": "Ignize",
+        "location": "Skopje · Hybrid",
+        "current": true,
+        "body": "Joined part-time on a remote role for Luxembourg in February 2026, full-time since December 2026. Building and maintaining features across the frontend and backend of client products."
+      },
+      {
+        "period": "Jan 2025 — Dec 2026",
+        "role": "Frontend Developer",
+        "company": "SymTeq",
+        "location": "Hybrid",
+        "current": false,
+        "body": "Started as an intern and was offered a full-time role in April 2025. Shipped production Vue.js, Vuetify and TypeScript code in an agile team with QA and regular code reviews."
+      },
+      {
+        "period": "Aug — Sep 2024",
+        "role": "IT Intern",
+        "company": "Wabtec Corporation",
+        "location": "Skopje",
+        "current": false,
+        "body": "Automated quality-data tracking with a QR code project, cleaned data for MeasureLink analytics and ran training on the tools."
+      },
+      {
+        "period": "Jul — Aug 2024",
+        "role": "Programming Intern",
+        "company": "ROI Academy",
+        "location": "Remote",
+        "current": false,
+        "body": "Built a crypto portfolio tracker with Django, PostgreSQL and live prices from an external API, with authentication and performance metrics."
+      },
+      {
+        "period": "2020 — 2023",
+        "role": "WordPress Developer & Content",
+        "company": "AyeCode",
+        "location": "Freelance",
+        "current": false,
+        "body": "Built and ran a WordPress site as a freelance contractor, and grew the @AyeCode.tv Instagram to 120K+ followers with edited video content."
+      }
+    ]
+  }
+}

@@ -1,14 +1,22 @@
-// TODO: Replace with real app data
 {
-  "name": "PLACEHOLDER",
-  "short_name": "PLACEHOLDER",
-  "description": "PLACEHOLDER",
+  "name": "Narcis Nacev — Software Engineer",
+  "short_name": "Narcis Nacev",
+  "description": "Websites, web apps and digital tools built with intention, clarity and care.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0E1116",
-  "theme_color": "#0E1116",
-  "orientation": "portrait-primary",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "icons": [
+    {
+      "src": "/site/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/site/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }

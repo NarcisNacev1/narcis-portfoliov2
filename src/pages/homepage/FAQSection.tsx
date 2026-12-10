@@ -3,41 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import type { JSX } from "react";
 import { useState } from "react";
 
-/* ─── Data ──────────────────────────────────────────────────── */
+import { site } from "../../config/site";
+import { useCopy, useI18n } from "../../hooks";
+import { ACCENT, BG, BORDER, EASE, GRAY, LIGHT, PAGE_PAD } from "../../theme/tokens";
 
-const GRAY = "#8F8F8F";
-const ACCENT = "#FF4925";
-const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
-
-const FAQS = [
-  {
-    question: "What's your typical process for a new project?",
-    answer:
-      "We start with a discovery phase to understand your goals, audience, and competitors. From there, we move into strategy, design, and development—keeping you in the loop at every stage. Each service has its own milestones, but collaboration is constant throughout."
-  },
-  {
-    question: "How long does a project usually take?",
-    answer:
-      "Timelines vary depending on scope, but most projects wrap up in 4-8 weeks from kickoff to launch. I'll give you a clear timeline estimate after our first discovery call."
-  },
-  {
-    question: "Do you offer packages or custom quotes?",
-    answer:
-      "Yes — most engagements start with a fixed-scope package for common needs like a site, brand, or campaign, but I'm happy to put together a custom quote for anything outside that."
-  },
-  {
-    question: "What's included in a branding package?",
-    answer:
-      "A branding package typically includes logo design, a color and type system, brand guidelines, and core templates so the identity holds up across every touchpoint."
-  },
-  {
-    question: "Can you work with our existing dev or marketing team?",
-    answer:
-      "Absolutely. I regularly collaborate with in-house developers and marketing teams, plugging into existing workflows and handing off clean, well-documented work."
-  }
-];
-
-/* ─── PlusMinusIcon ─────────────────────────────────────────── */
+/** Fixed height of the background photo (and the section's minimum height). */
+const PHOTO_H = { base: "800px", md: "950px" };
 
 /* A plus whose vertical bar collapses away into a minus, with the whole
    glyph spinning through the transition instead of just swapping icons. */
@@ -72,8 +43,6 @@ const PlusMinusIcon = ({ isOpen }: { isOpen: boolean }): JSX.Element => (
   </motion.div>
 );
 
-/* ─── FAQItem ───────────────────────────────────────────────── */
-
 const FAQItem = ({
   question,
   answer,
@@ -101,10 +70,10 @@ const FAQItem = ({
       onKeyDown={(e): void => {
         if (e.key === "Enter" || e.key === " ") onToggle();
       }}
-      border="1px solid rgba(255,255,255,0.14)"
+      border={`1px solid ${BORDER}`}
       borderRadius="16px"
-      px={{ base: 5, md: 8 }}
-      py={{ base: 6, md: 9 }}
+      px={{ base: 5, md: "28px" }}
+      py={{ base: 6, md: "30px" }}
       cursor="pointer"
       transition="border-color 0.2s ease"
       _hover={{ borderColor: "rgba(255,255,255,0.3)" }}
@@ -114,8 +83,10 @@ const FAQItem = ({
       <Flex justify="space-between" align="center" gap={4}>
         <Text
           className="faq-question"
-          fontWeight={800}
-          fontSize={{ base: "1.2rem", md: "24px" }}
+          fontWeight={600}
+          fontSize={{ base: "22px", md: "32px" }}
+          letterSpacing="-0.05em"
+          lineHeight={1}
           color={GRAY}
           transition="color 0.5s ease 0.15s"
         >
@@ -133,7 +104,7 @@ const FAQItem = ({
             transition={{ duration: 0.6, ease: EASE }}
             style={{ overflow: "hidden" }}
           >
-            <Text mt={4} color={GRAY} fontSize={{ base: "0.9rem", md: "0.95rem" }} lineHeight={1.6}>
+            <Text mt={5} color={GRAY} fontSize={{ base: "16px", md: "18px" }} fontWeight={500} lineHeight={1.4}>
               {answer}
             </Text>
           </motion.div>
@@ -143,17 +114,25 @@ const FAQItem = ({
   </motion.div>
 );
 
-/* ─── Main component ────────────────────────────────────────── */
-
 /**
  * FAQ section — wordmark + contact prompt on the left, accordion of questions on the right.
  * @returns The FAQSection JSX element.
  */
 export const FAQSection = (): JSX.Element => {
+  const { t } = useI18n();
+  const { items } = useCopy("faq");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <Box as="section" position="relative" w="100%" bg="#0A0A0A" minH={{ base: "800px", md: "950px" }}>
+    <Box
+      as="section"
+      position="relative"
+      w="100%"
+      bg={BG}
+      minH={PHOTO_H}
+      // Cards slide in from the right; clip so they never cause sideways scroll.
+      overflowX="clip"
+    >
       {/* Same treatment as the footer's photo — a real <img>, fixed height so
           it never rescales/"zooms" as the accordion opens and grows the
           section taller. minH above guarantees the section is always at
@@ -162,14 +141,16 @@ export const FAQSection = (): JSX.Element => {
           card just shows the plain section background below the image. */}
       <Box
         as="img"
-        src="/photos/FAQ.png"
+        loading="lazy"
+        decoding="async"
+        src="/photos/FAQ.webp"
         alt=""
         position="absolute"
         top={0}
         left={0}
         right={0}
         w="100%"
-        h={{ base: "800px", md: "950px" }}
+        h={PHOTO_H}
         style={{
           objectFit: "cover",
           objectPosition: "center",
@@ -188,8 +169,8 @@ export const FAQSection = (): JSX.Element => {
         left={0}
         right={0}
         w="100%"
-        h={{ base: "800px", md: "950px" }}
-        bg="#0A0A0A"
+        h={PHOTO_H}
+        bg={BG}
         pointerEvents="none"
         style={{ mixBlendMode: "lighten" }}
       />
@@ -198,17 +179,18 @@ export const FAQSection = (): JSX.Element => {
         position="relative"
         direction={{ base: "column", md: "row" }}
         align="flex-start"
-        px={{ base: "24px", md: "260px" }}
+        px={PAGE_PAD}
         py={{ base: 24, md: 48 }}
-        gap={{ base: 10, md: 37 }}
+        gap={{ base: 10, md: "17px" }}
       >
         <motion.div
+          style={{ flexShrink: 0 }}
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <Box flexShrink={0} w={{ base: "100%", md: "auto" }} minW={{ base: "auto", md: "320px" }}>
+          <Box w={{ base: "100%", md: "400px" }} mr={{ md: "56px" }}>
             {/* Nudged down to visually line up with the first card's title —
                 the card's own padding + line-height inset the question text
                 below the card's top border, which this offset matches. */}
@@ -219,17 +201,17 @@ export const FAQSection = (): JSX.Element => {
               textTransform="uppercase"
               lineHeight={0.95}
               letterSpacing="-0.01em"
-              color="#CACACA"
+              color={LIGHT}
               pt={{ base: 0, md: "28px" }}
             >
-              FAQ
+              {t("faq:heading")}
             </Text>
-            <Text mt={6} color="#CACACA" fontSize="1rem" fontWeight={600}>
-              Got specific questions?
+            <Text mt={6} color={LIGHT} fontSize="1rem" fontWeight={600}>
+              {t("faq:contactPrompt")}
             </Text>
             <Box
               as="a"
-              href="mailto:narcis.karanfilov@gmail.com"
+              href={`mailto:${site.email}`}
               color={ACCENT}
               fontWeight={600}
               fontSize="1rem"
@@ -237,13 +219,13 @@ export const FAQSection = (): JSX.Element => {
               transition="opacity 0.2s ease"
               _hover={{ opacity: 0.8 }}
             >
-              Contact Us
+              {t("faq:contactLink")}
             </Box>
           </Box>
         </motion.div>
 
-        <Flex direction="column" gap={4} flex={1} w="100%" maxW={{ base: "100%", md: "935px" }}>
-          {FAQS.map((faq, i) => (
+        <Flex direction="column" gap="12px" flex={1} w="100%" maxW={{ base: "100%", md: "929px" }}>
+          {items.map((faq, i) => (
             <FAQItem
               key={faq.question}
               index={i}

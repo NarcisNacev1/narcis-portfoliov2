@@ -1,0 +1,51 @@
+{
+  "tag": "CONTACT",
+  "heading": [
+    "Let's",
+    "Work",
+    "Together"
+  ],
+  "intro": {
+    "start": "Have a project in mind? I'd love to hear",
+    "end": "about it. Let's create something great together!"
+  },
+  "form": {
+    "namePlaceholder": "Enter your name",
+    "emailPlaceholder": "Email",
+    "messagePlaceholder": "Message",
+    "agreePrefix": "By submitting you agree to our",
+    "terms": "Terms of Service",
+    "and": "and",
+    "privacy": "Privacy Policy",
+    "send": "Send Message",
+    "sent": "Sent! I'll reply soon.",
+    "mailSubject": "New project enquiry from {{name}}",
+    "mailBody": "{{message}}\n\n— {{name}} ({{email}})",
+    "sending": "Sending…",
+    "error": "Couldn't send. Please email me at {{email}}."
+  },
+  "call": {
+    "prompt": "Prefer to hop on a call?",
+    "link": "Book a call",
+    "suffix": "instead."
+  },
+  "based": {
+    "heading": "Where I'm based",
+    "columns": [
+      {
+        "label": "LOCATION",
+        "lines": [
+          "Skopje,",
+          "North Macedonia"
+        ]
+      },
+      {
+        "label": "AVAILABILITY",
+        "lines": [
+          "Monday - Friday",
+          "9:00 AM – 6:00 PM (CET)"
+        ]
+      }
+    ]
+  }
+}

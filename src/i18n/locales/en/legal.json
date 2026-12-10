@@ -1,0 +1,93 @@
+{
+  "tag": "Legal",
+  "lastUpdated": "Last updated {{date}}",
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "December 6, 2026",
+    "intro": "This page explains what information {{name}} (\"I\", \"me\") collects when you visit this website, and what I do with it. The short version: very little, and nothing is sold or shared.",
+    "sections": [
+      {
+        "heading": "What I collect",
+        "paragraphs": [
+          "This site has no user accounts, no advertising and no analytics or tracking scripts.",
+          "If you contact me, join the waitlist or sign up for updates, those forms open your own email app. I only receive what you choose to send me — usually your name, email address and message."
+        ]
+      },
+      {
+        "heading": "How I use it",
+        "paragraphs": [
+          "I use the information you send only to reply to you, to tell you when a project slot opens, or to send the updates you asked for. I don't sell, rent or share it with anyone else."
+        ]
+      },
+      {
+        "heading": "Storage on your device",
+        "paragraphs": [
+          "The site may save small preferences, such as language or colour mode, in your browser's local storage, and a service worker may cache files so pages load faster. None of this is used to identify or track you, and you can clear it at any time from your browser settings."
+        ]
+      },
+      {
+        "heading": "Hosting",
+        "paragraphs": [
+          "Like any website, the server hosting this site may keep standard technical logs (such as IP address, browser type and the pages requested) for security and reliability. These logs are not used for marketing."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "paragraphs": [
+          "You can ask me at any time what information I hold about you, and ask me to correct or delete it. Just email {{email}}."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "paragraphs": [
+          "If this policy changes, the updated version will be posted on this page with a new date."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "updated": "December 10, 2026",
+    "intro": "By using this website you agree to these terms. If you don't agree, please don't use the site.",
+    "sections": [
+      {
+        "heading": "About this site",
+        "paragraphs": [
+          "This is the personal portfolio of {{name}}. It exists to show my work and to let people get in touch about projects. Nothing on it is a binding offer — any project is agreed separately, in writing."
+        ]
+      },
+      {
+        "heading": "Content and ownership",
+        "paragraphs": [
+          "Unless stated otherwise, the design, text, code samples and images on this site are mine. You're welcome to share links to it, but please don't copy or reuse the content without permission.",
+          "Some projects shown here were built for or with other people and companies; their names and trademarks belong to their respective owners."
+        ]
+      },
+      {
+        "heading": "Pricing and payment",
+        "paragraphs": [
+          "Prices shown on the site are a guide. The final scope, timeline and cost of any project are confirmed in a separate agreement before work starts.",
+          "Unless agreed otherwise, projects are paid in two parts: 50% upfront to reserve the work, and 50% after you approve the finished project, before it goes live. Payment is by invoice, via bank transfer or Payoneer."
+        ]
+      },
+      {
+        "heading": "External links",
+        "paragraphs": [
+          "The site links to other websites, such as social profiles and code repositories. I'm not responsible for their content or how they handle your data."
+        ]
+      },
+      {
+        "heading": "No warranty",
+        "paragraphs": [
+          "I try to keep everything accurate and working, but the site is provided as is, without guarantees. I'm not liable for any loss resulting from its use."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Questions about these terms? Email {{email}}."
+        ]
+      }
+    ]
+  }
+}

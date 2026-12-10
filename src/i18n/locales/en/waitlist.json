@@ -1,0 +1,17 @@
+{
+  "description": "My calendar fills up fast. Leave your email and you'll be the first to know when a new project slot opens.",
+  "form": {
+    "emailAriaLabel": "Email address",
+    "hint": "No spam. Just one email when a slot opens.",
+    "mailBody": "Please add {{email}} to the waitlist for the next available project slot.",
+    "mailSubject": "Waitlist",
+    "placeholder": "Enter email address",
+    "submit": "Join",
+    "success": "Thanks! You're on the list.",
+    "sending": "Joining…",
+    "error": "Couldn't join. Please try again in a moment."
+  },
+  "tag": "Waitlist",
+  "titleLine1": "Join the",
+  "titleLine2": "waitlist"
+}

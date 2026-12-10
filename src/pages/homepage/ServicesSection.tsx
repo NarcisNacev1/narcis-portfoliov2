@@ -1,9 +1,10 @@
 import { Box, Flex, HStack, Text, useBreakpointValue } from "@chakra-ui/react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { JSX, ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-/* ─── Types & data ─────────────────────────────────────────── */
+import { useCopy, useI18n } from "../../hooks";
+import { ACCENT, BG, EASE, GRAY, LIGHT, NUMBER_GREY, WIDE } from "../../theme/tokens";
 
 type Service = {
   id: number;
@@ -14,68 +15,67 @@ type Service = {
   image: string;
 };
 
-const SERVICES: Service[] = [
-  {
-    id: 1,
-    title: "Web Design & Development",
-    titleLines: ["Web Design &", "Development"],
-    tagline: "Logos, colors, type, your brand, fully alive.",
-    tags: ["Responsive Design", "Interaction Design", "CMS Integration", "SEO Optimization"],
-    image: "/photos/web.avif"
-  },
-  {
-    id: 2,
-    title: "Branding",
-    titleLines: ["Branding"],
-    tagline: "Identity systems that make you instantly recognizable.",
-    tags: ["Logo Design", "Visual Identity", "Brand Guidelines", "Art Direction"],
-    image: "/photos/brand.avif"
-  },
-  {
-    id: 3,
-    title: "Social Media",
-    titleLines: ["Social", "Media"],
-    tagline: "Content and strategy that keeps your audience engaged.",
-    tags: ["Content Strategy", "Community Management", "Paid Campaigns", "Analytics"],
-    image: "/photos/social.avif"
-  },
-  {
-    id: 4,
-    title: "Motion Design",
-    titleLines: ["Motion", "Design"],
-    tagline: "Animation and video that bring your story to life.",
-    tags: ["2D Animation", "Video Editing", "Micro-interactions", "Storyboarding"],
-    image: "/photos/motion.avif"
-  }
+/** Non-text service data, merged by index with the copy in home.json (services.items). */
+const SERVICE_MEDIA = [
+  { id: 1, image: "/photos/web.avif" }, // Websites & Landing Pages
+  { id: 2, image: "/photos/motion.avif" }, // Full-Stack Web Apps: building blocks
+  { id: 3, image: "/projects/Aurora.webp" }, // Frontend Development: a real dashboard I built
+  { id: 4, image: "/photos/social.avif" } // WordPress & Content
 ];
 
-const GRAY = "#8F8F8F";
-const ACCENT = "#FF4925";
-const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
+const ROW_HOVER_BG = "#181818";
+const NUMBER_COLOR = NUMBER_GREY;
+const DIVIDER_COLOR = "rgba(255,255,255,0.16)";
 
-/* ─── useCanHover ───────────────────────────────────────────── */
+const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 
-/*
+const subscribeToHoverQuery = (onChange: () => void): (() => void) => {
+  const mq = globalThis.matchMedia(HOVER_QUERY);
+  mq.addEventListener("change", onChange);
+  return (): void => mq.removeEventListener("change", onChange);
+};
+
+const getCanHover = (): boolean => globalThis.matchMedia(HOVER_QUERY).matches;
+
+/**
+ * Server snapshot: assume a hover-capable pointer when there is no window.
+ * @returns Always true.
+ */
+const getServerCanHover = (): boolean => true;
+
+/**
  * Whether the pointer supports true hover (desktop mouse/trackpad) vs a
  * coarse touch pointer. Rows switch between hover-to-expand and tap-to-toggle
  * based on this instead of relying on synthetic touch->mouse events, which
  * would otherwise fight with tap and cause the row to flicker.
+ * @returns True when the device has a fine, hover-capable pointer.
  */
-const useCanHover = (): boolean => {
-  const [canHover, setCanHover] = useState(true);
+const useCanHover = (): boolean => useSyncExternalStore(subscribeToHoverQuery, getCanHover, getServerCanHover);
 
-  useEffect(() => {
-    const mq = globalThis.matchMedia("(hover: hover) and (pointer: fine)");
-    setCanHover(mq.matches);
-    const handler = (e: MediaQueryListEvent): void => setCanHover(e.matches);
-    mq.addEventListener("change", handler);
-    return (): void => mq.removeEventListener("change", handler);
-  }, []);
-
-  return canHover;
-};
-
-/* ─── ServiceImage ──────────────────────────────────────────── */
+/**
+ * Hairline divider that draws in left to right the first time it scrolls into view.
+ * @param root0 - Component props.
+ * @param root0.edge - Which edge of the parent the line sits on.
+ * @param root0.delay - Seconds before the line starts drawing.
+ * @returns The animated line.
+ */
+const DrawnLine = ({ edge, delay = 0 }: { edge: "top" | "bottom"; delay?: number }): JSX.Element => (
+  <motion.div
+    initial={{ scaleX: 0 }}
+    whileInView={{ scaleX: 1 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: 0.9, ease: EASE, delay }}
+    style={{
+      position: "absolute",
+      left: 0,
+      right: 0,
+      [edge]: 0,
+      height: "1px",
+      background: DIVIDER_COLOR,
+      transformOrigin: "left center"
+    }}
+  />
+);
 
 /*
  * Grows from a single point outward in every direction (scale 0 -> 1 with a
@@ -107,11 +107,9 @@ const ServiceImage = ({
       boxShadow: "0 24px 48px rgba(0,0,0,0.55)"
     }}
   >
-    <Box as="img" src={src} alt={alt} w="100%" h="100%" display="block" style={{ objectFit: "cover" }} />
+    <Box as="img" loading="lazy" decoding="async" src={src} alt={alt} w="100%" h="100%" display="block" style={{ objectFit: "cover" }} />
   </motion.div>
 );
-
-/* ─── SlotReveal ────────────────────────────────────────────── */
 
 /*
  * Masks content and slides it up from below on enter / back down on exit —
@@ -129,10 +127,6 @@ const SlotReveal = ({ children, delay = 0 }: { children: ReactNode; delay?: numb
     </motion.div>
   </Box>
 );
-
-/* ─── ServiceRow ────────────────────────────────────────────── */
-
-const ROW_HOVER_BG = "#181818";
 
 const ServiceRow = ({
   service,
@@ -154,31 +148,36 @@ const ServiceRow = ({
   onClick?: () => void;
 }): JSX.Element => {
   const revealDelay = index * 0.08;
-  // Image sits between the number and text; text starts right where the
-  // image's own right padding ends, so the idle title (below) can line up
-  // with it exactly instead of being anchored independently from the right.
-  // Pushed 300px further right than the number so the image never overlaps it.
-  const IMAGE_PL_MD = 500;
-  const IMAGE_PR_MD = 100;
-  const IMAGE_W_MD = 420;
+  // Row layout: number | image | text. The text starts where the image's right
+  // padding ends, so the collapsed title lines up with the expanded one. Spacing
+  // grows with the screen and reaches the original design at 1920px.
+  const desktop =
+    useBreakpointValue({
+      base: { numberPl: 24, imagePl: 100, imageW: 240, imagePr: 24 },
+      md: { numberPl: 80, imagePl: 240, imageW: 320, imagePr: 60 },
+      lg: { numberPl: 140, imagePl: 300, imageW: 360, imagePr: 80 },
+      xl: { numberPl: 200, imagePl: 400, imageW: 400, imagePr: 90 },
+      [WIDE]: { numberPl: 200, imagePl: 500, imageW: 420, imagePr: 100 }
+    }) ?? { numberPl: 200, imagePl: 500, imageW: 420, imagePr: 100 };
 
   // Shared top offset so the number, the idle/expanded title, and the image
   // all line up along the same top edge instead of being vertically centered.
   const rowTopPad = useBreakpointValue({ base: "24px", md: "40px" }) ?? "40px";
 
-  const numberPl = useBreakpointValue({ base: "24px", md: "200px" }) ?? "200px";
+  const numberPl = `${desktop.numberPl}px`;
   const numberIdleSize = useBreakpointValue({ base: "1.5rem", md: "2rem" }) ?? "2rem";
   const numberActiveSize = useBreakpointValue({ base: "2.25rem", md: "3rem" }) ?? "3rem";
   const rowTopPadNum = useBreakpointValue({ base: 24, md: 40 }) ?? 40;
   // Roughly centers the idle-size number within the collapsed row height
   // (lineHeight is 1, so the text block height ≈ its font size in px).
   const numberIdleOffset = useBreakpointValue({ base: (110 - 24) / 2, md: (140 - 32) / 2 }) ?? (140 - 32) / 2;
-  const imagePl = useBreakpointValue({ base: "100px", md: `${IMAGE_PL_MD}px` }) ?? `${IMAGE_PL_MD}px`;
-  const imagePr = useBreakpointValue({ base: "24px", md: `${IMAGE_PR_MD}px` }) ?? `${IMAGE_PR_MD}px`;
-  const imageWidth = useBreakpointValue({ base: "240px", md: `${IMAGE_W_MD}px` }) ?? `${IMAGE_W_MD}px`;
+  const imagePl = `${desktop.imagePl}px`;
+  const imagePr = `${desktop.imagePr}px`;
+  const imageWidth = `${desktop.imageW}px`;
   const imageHeight = useBreakpointValue({ base: "170px", md: "280px" }) ?? "280px";
-  const textPl = useBreakpointValue({ base: "24px", md: `${IMAGE_PL_MD + IMAGE_W_MD + IMAGE_PR_MD}px` })
-    ?? `${IMAGE_PL_MD + IMAGE_W_MD + IMAGE_PR_MD}px`;
+  // Mobile: text starts after the number. Desktop: right where the image's own padding ends.
+  const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
+  const textPl = isMobile ? "76px" : `${desktop.imagePl + desktop.imageW + desktop.imagePr}px`;
 
   return (
     <motion.div
@@ -206,23 +205,7 @@ const ServiceRow = ({
       {/* Bottom border — draws in left to right as the row scrolls into view.
           Skipped on the last row; nothing follows it, so it shouldn't get a
           trailing divider. */}
-      {!isLast && (
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: EASE, delay: revealDelay }}
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: "1px",
-            background: "rgba(255,255,255,0.16)",
-            transformOrigin: "left center"
-          }}
-        />
-      )}
+      {!isLast && <DrawnLine edge="bottom" delay={revealDelay} />}
 
       {/* Number — persists across collapsed/expanded. Centered while idle,
           glides up to line up with the image/title top edge on hover. */}
@@ -239,7 +222,7 @@ const ServiceRow = ({
               y: isActive ? rowTopPadNum : numberIdleOffset
             }}
             transition={{ duration: 0.6, ease: EASE }}
-            style={{ fontWeight: 900, color: "#4a4a4a", lineHeight: 1 }}
+            style={{ fontWeight: 600, color: NUMBER_COLOR, lineHeight: 1, letterSpacing: "-0.05em" }}
           >
             {String(service.id).padStart(2, "0")}
             <Box as="span" color={ACCENT}>.</Box>
@@ -271,10 +254,10 @@ const ServiceRow = ({
           transition={{ duration: 0.7, ease: EASE, delay: revealDelay + 0.15 }}
         >
           <Text
-            fontWeight={800}
-            fontSize={{ base: "1.25rem", md: "1.85rem" }}
-            letterSpacing="-0.01em"
-            color="#CACACA"
+            fontWeight={600}
+            fontSize={{ base: "22px", md: "32px" }}
+            letterSpacing="-0.05em"
+            color={LIGHT}
             whiteSpace="nowrap"
           >
             {service.title}
@@ -318,11 +301,11 @@ const ServiceRow = ({
                   {service.titleLines.map(line => (
                     <Text
                       key={line}
-                      fontWeight={900}
-                      fontSize={{ base: "1.9rem", md: "2.75rem" }}
-                      lineHeight={0.98}
-                      letterSpacing="-0.02em"
-                      color="#CACACA"
+                      fontWeight={600}
+                      fontSize={{ base: "2rem", md: "56px" }}
+                      lineHeight={1}
+                      letterSpacing="-0.06em"
+                      color={LIGHT}
                     >
                       {line}
                     </Text>
@@ -336,7 +319,7 @@ const ServiceRow = ({
                 </SlotReveal>
 
                 <SlotReveal delay={0.45}>
-                  <HStack gap={3} mt="100px" justify="flex-start" flexWrap="wrap">
+                  <HStack gap={3} mt={{ base: 5, md: "100px" }} justify="flex-start" flexWrap="wrap">
                     {service.tags.map(tag => (
                       <Box
                         key={tag}
@@ -362,14 +345,15 @@ const ServiceRow = ({
   );
 };
 
-/* ─── Main component ────────────────────────────────────────── */
-
 /**
  * "How We Can Help" accordion — collapsed rows expand into a full preview
  * (image, tagline, tags) on hover (desktop) or tap (touch).
  * @returns The ServicesSection JSX element.
  */
 export const ServicesSection = (): JSX.Element => {
+  const { t } = useI18n();
+  const { services: servicesCopy } = useCopy("home");
+  const services: Service[] = SERVICE_MEDIA.map((media, i) => ({ ...media, ...servicesCopy.items[i] }));
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const canHover = useCanHover();
 
@@ -377,63 +361,47 @@ export const ServicesSection = (): JSX.Element => {
   const expandedHeight = useBreakpointValue({ base: 540, md: 380 }) ?? 380;
 
   return (
-    <Box position="relative" bg="#0A0A0A" w="100%">
-      {/* ── Section title (NARCIS-style, matches Latest Work) ── */}
+    <Box position="relative" bg={BG} w="100%">
       <Flex justify="center" pt={20} pb={12} overflow="visible">
         <Box position="relative" display="inline-block">
           <Text
             fontFamily="heading"
-            fontSize={{ base: "3.4rem", md: "7.5rem" }}
+            fontSize={{ base: "2.8rem", md: "7.5rem" }}
             fontWeight={900}
             textTransform="uppercase"
             lineHeight={1}
             letterSpacing="0.02em"
-            color="#CACACA"
+            color={LIGHT}
             textAlign="center"
           >
-            HOW I CAN HELP
+            {t("home:services.heading")}
           </Text>
           <Text
             position="absolute"
             top="-1.1rem"
-            right={{ base: "-4.5rem", md: "-6.5rem" }}
+            right={{ base: 0, md: "-6.5rem" }}
             fontSize={{ base: "0.75rem", md: "0.9rem" }}
             fontWeight={400}
-            color="#CACACA"
+            color={LIGHT}
             lineHeight={1.4}
           >
-            (SERVICES)
+            {t("home:services.tag")}
           </Text>
         </Box>
       </Flex>
 
-      {/* ── Accordion list ── */}
       <Box
         position="relative"
         onMouseLeave={canHover ? (): void => setActiveIndex(null) : undefined}
         pb={{ base: 16, md: 24 }}
       >
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: EASE }}
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            top: 0,
-            height: "1px",
-            background: "rgba(255,255,255,0.16)",
-            transformOrigin: "left center"
-          }}
-        />
-        {SERVICES.map((service, i) => (
+        <DrawnLine edge="top" />
+        {services.map((service, i) => (
           <ServiceRow
             key={service.id}
             service={service}
             index={i}
-            isLast={i === SERVICES.length - 1}
+            isLast={i === services.length - 1}
             isActive={activeIndex === i}
             collapsedHeight={collapsedHeight}
             expandedHeight={expandedHeight}

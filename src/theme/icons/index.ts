@@ -9,6 +9,7 @@ import {
   FiMenu,
   FiMonitor
 } from "react-icons/fi";
+import { IoCloseOutline } from "react-icons/io5";
 
 /** A collection of used icons in the application. */
 export const Icons = {
@@ -20,5 +21,6 @@ export const Icons = {
   FaRegRegistered: FaRegRegistered,
   arrowUpRight: FiArrowUpRight,
   menu: FiMenu,
+  close: IoCloseOutline,
   monitor: FiMonitor
 };

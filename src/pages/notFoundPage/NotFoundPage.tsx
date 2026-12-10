@@ -1,45 +1,53 @@
-import { Button, Flex, Heading, Text } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
+import { PillButton, Reveal, SectionTag } from "../../components/common";
 import { useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
+import { BG, GRAY, LIGHT } from "../../theme/tokens";
 
 /**
  * 404 Not Found page displayed when a user navigates to a non-existent route.
- * @returns A centered layout with a not found message and a button to return home.
+ * @returns A full-screen giant "404" with a message and a button back home.
  */
 export const NotFoundPage = (): JSX.Element => {
   const { t } = useI18n();
-  const navigate = useNavigate();
 
   return (
     <Flex
       direction="column"
       align="center"
       justify="center"
-      minH="80vh"
-      gap="16px"
+      minH="100vh"
+      w="100%"
+      bg={BG}
       px="24px"
       textAlign="center"
     >
-      <Heading size="4xl">404</Heading>
-
-      <Heading size="lg">{t("common:notFound.title")}</Heading>
-
-      <Text
-        maxW="400px"
-        color="text.muted"
-      >
-        {t("common:notFound.description")}
-      </Text>
-
-      <Button
-        variant="primary"
-        onClick={() => navigate(paths.public.root)}
-      >
-        {t("common:notFound.cta")}
-      </Button>
+      <Reveal>
+        <SectionTag>{t("common:notFound.tag")}</SectionTag>
+        <Text
+          as="h1"
+          mt={2}
+          fontFamily="heading"
+          fontSize={{ base: "10rem", md: "24rem" }}
+          fontWeight={900}
+          lineHeight={0.9}
+          color={LIGHT}
+        >
+          {t("common:notFound.code")}
+        </Text>
+        <Text mt={6} fontSize={{ base: "28px", md: "40px" }} fontWeight={600} letterSpacing="-0.05em" color={LIGHT}>
+          {t("common:notFound.title")}
+        </Text>
+        <Text mt={3} mx="auto" maxW="420px" fontSize="20px" fontWeight={500} lineHeight={1.3} color={GRAY}>
+          {t("common:notFound.description")}
+        </Text>
+        <Box mt={10}>
+          <PillButton as={Link} to={paths.public.root} label={t("common:notFound.cta")} />
+        </Box>
+      </Reveal>
     </Flex>
   );
 };

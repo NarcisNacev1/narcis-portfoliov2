@@ -1,0 +1,92 @@
+{
+  "latest": {
+    "title": "LATEST WORK",
+    "viewProject": "View Project",
+    "viewLabel": "View {{name}}",
+    "moreProjects": "More projects"
+  },
+  "page": {
+    "title": "Selected works",
+    "intro": "A collection of things I've built, from games to developer tools."
+  },
+  "detail": {
+    "allWorks": "All works",
+    "meta": {
+      "year": "Year",
+      "role": "Role",
+      "status": "Status",
+      "stack": "Stack"
+    },
+    "overview": "Overview",
+    "highlights": "Highlights",
+    "viewCode": "View code",
+    "nextProject": "Next project"
+  },
+  "status": {
+    "finished": "Finished",
+    "inProgress": "In progress"
+  },
+  "projects": {
+    "lonely-knight": {
+      "name": "Lonely Knight",
+      "description": "Designed as a 2D action-adventure game, LonelyKnight challenged me to apply core C++ concepts in a real-world application.",
+      "tagline": "A 2D action-adventure game written from scratch in C++.",
+      "role": "Solo developer",
+      "overview": [
+        "Lonely Knight is my first substantial game, built at the end of my first year at university. It is a 2D action-adventure where a lone knight fights through a dark forest.",
+        "Building it meant applying core C++ concepts — classes, memory management, game loops and collision handling — to a real application rather than isolated exercises. It took a lot of persistence, troubleshooting and creative problem-solving, and seeing the finished game was hugely rewarding."
+      ],
+      "highlights": [
+        "Custom game loop with input handling and frame timing",
+        "Object-oriented entity system for the player and enemies",
+        "Collision detection and simple combat mechanics"
+      ]
+    },
+    "next-match": {
+      "name": "Next Match",
+      "description": "A Django REST framework project that manages CV uploads and ranks job positions based on relevance.",
+      "tagline": "Upload a CV, get job positions ranked by how well they fit.",
+      "role": "Full-stack developer",
+      "overview": [
+        "NextMatch is a Django REST framework project that manages CV uploads and ranks job positions by relevance to the candidate.",
+        "Job data is pulled in through the ScrapingDog API, and each position is scored against the uploaded CV using TF-IDF and cosine similarity, so the most relevant roles rise to the top."
+      ],
+      "highlights": [
+        "REST API built with Django REST framework",
+        "TF-IDF + cosine similarity relevance scoring",
+        "Job listings sourced through the ScrapingDog API",
+        "React frontend for uploading CVs and browsing matches"
+      ]
+    },
+    "scripted": {
+      "name": "Scripted",
+      "description": "A social media platform tailored for developers, offering features like post creation, commenting, liking, following, and direct messaging.",
+      "tagline": "A social network built for developers.",
+      "role": "Full-stack developer (team project)",
+      "overview": [
+        "Scripted is a collaborative project I'm developing with colleagues from Macedonia: a social media platform tailored for developers.",
+        "It offers post creation, commenting, liking, following and direct messaging, and is designed to be a space where developers of all levels can share knowledge and build their networks."
+      ],
+      "highlights": [
+        "Posts, comments, likes and follows",
+        "Direct messaging between users",
+        "Built and maintained by a small distributed team"
+      ]
+    },
+    "aurora": {
+      "name": "Aurora",
+      "description": "A Linux-based system monitoring tool for real-time diagnostics and activity tracking. Features CPU, memory, and disk monitoring with automated email alerts and USB automation capabilities.",
+      "tagline": "Real-time Linux system monitoring with automated alerts.",
+      "role": "Solo developer",
+      "overview": [
+        "Aurora is a Linux-based monitoring tool for real-time diagnostics and activity tracking.",
+        "It watches CPU, memory and disk usage, sends automated email alerts when thresholds are crossed, and can automate actions when USB devices are connected."
+      ],
+      "highlights": [
+        "Live CPU, memory and disk monitoring",
+        "Automated email alerts on threshold breaches",
+        "USB automation hooks"
+      ]
+    }
+  }
+}

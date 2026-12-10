@@ -3,10 +3,10 @@ export const styles = {
   global: {
     "html, body": {
       scrollbarWidth: "none",
-      msOverflowStyle: "none",
+      msOverflowStyle: "none"
     },
     "html::-webkit-scrollbar, body::-webkit-scrollbar": {
-      display: "none",
+      display: "none"
     },
     body: {
       bg: "brand.bg",

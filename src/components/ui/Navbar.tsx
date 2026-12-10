@@ -4,52 +4,44 @@ import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import { useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
+import { CARD_BG, EASE, LIGHT, MAX_W } from "../../theme/tokens";
+
+const LOGO_LARGE = 13;
+const LOGO_SMALL = 3.2;
+const BUTTON_HOVER_BG = "#262626";
 
 type NavbarProps = {
   onMenuOpen: () => void;
 };
 
 /**
- *
- * @param root0
- * @param root0.onMenuOpen
+ * Formats the visitor's timezone as e.g. "GMT+2" or "GMT+5:30".
+ * @param date - The current time.
+ * @returns The GMT offset label.
  */
-export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
+const formatTimezone = (date: Date): string => {
+  const offsetMin = -date.getTimezoneOffset();
+  const offsetHr = Math.floor(Math.abs(offsetMin) / 60);
+  const offsetMn = Math.abs(offsetMin) % 60;
+  const sign = offsetMin >= 0 ? "+" : "-";
+  const minutes = offsetMn ? `:${String(offsetMn).padStart(2, "0")}` : "";
+  return `GMT${sign}${offsetHr}${minutes}`;
+};
+
+/**
+ * Live clock with the visitor's timezone, ticking every second.
+ * @returns The clock element (hidden on phones).
+ */
+const Clock = (): JSX.Element => {
   const [now, setNow] = useState(new Date());
-  const { scrollY } = useScroll();
-  const { pathname } = useLocation();
-  const isHome = pathname === paths.public.root;
-  const narcisFontSizeVal = useMotionValue(isHome ? 13 : 3.2);
-  const narcisContentScale = useTransform(narcisFontSizeVal, v => v / 13);
-  const isSmallRef = useRef(!isHome);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
+    return (): void => clearInterval(id);
   }, []);
-
-  // On non-home pages NARCIS stays small and doesn't react to scroll.
-  useEffect(() => {
-    if (isHome) return;
-    isSmallRef.current = true;
-    narcisFontSizeVal.set(3.2);
-  }, [isHome, narcisFontSizeVal]);
-
-  useEffect(() => {
-    if (!isHome) return;
-    return scrollY.on("change", v => {
-      const shouldBeSmall = v > 5;
-      if (shouldBeSmall !== isSmallRef.current) {
-        isSmallRef.current = shouldBeSmall;
-        void animate(narcisFontSizeVal, shouldBeSmall ? 3.2 : 13, {
-          duration: 0.65,
-          ease: [0.76, 0, 0.24, 1]
-        });
-      }
-    });
-  }, [isHome, scrollY, narcisFontSizeVal]);
 
   const timeStr = now.toLocaleTimeString("en-US", {
     hour: "2-digit",
@@ -57,19 +49,109 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
     hour12: true
   });
 
-  const offsetMin = -now.getTimezoneOffset();
-  const offsetHr = Math.floor(Math.abs(offsetMin) / 60);
-  const offsetMn = Math.abs(offsetMin) % 60;
-  const tzLabel = `GMT${offsetMin >= 0 ? "+" : "-"}${offsetHr}${offsetMn ? `:${String(offsetMn).padStart(2, "0")}` : ""}`;
+  return (
+    <Flex direction="column" align="flex-end" display={{ base: "none", md: "flex" }}>
+      <Text color={LIGHT} fontSize="sm" fontWeight="700" letterSpacing="0.05em" lineHeight="1.2">
+        {timeStr}
+      </Text>
+      <Text color={LIGHT} fontSize="10px" opacity={0.45} fontWeight="400" letterSpacing="0.08em" lineHeight="1.2">
+        ({formatTimezone(now)})
+      </Text>
+    </Flex>
+  );
+};
+
+/**
+ * Green dot with the "available for project" status.
+ * @returns The availability badge (hidden on phones).
+ */
+const AvailabilityBadge = (): JSX.Element => {
+  const { t } = useI18n();
+
+  return (
+    <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
+      <Box
+        w="7px"
+        h="7px"
+        borderRadius="full"
+        bg="green.400"
+        flexShrink={0}
+        boxShadow="0 0 6px 2px rgba(72, 187, 120, 0.5)"
+      />
+      <Box display={{ base: "none", md: "block" }}>
+        <Text
+          color={LIGHT}
+          fontSize="xs"
+          letterSpacing="0.15em"
+          fontWeight="700"
+          textTransform="uppercase"
+          lineHeight="1.2"
+        >
+          {t("common:navbar.availability.title")}
+        </Text>
+        <Text
+          color={LIGHT}
+          fontSize="10px"
+          opacity={0.45}
+          letterSpacing="0.1em"
+          textTransform="uppercase"
+          lineHeight="1.2"
+        >
+          {t("common:navbar.availability.subtitle")}
+        </Text>
+      </Box>
+    </Flex>
+  );
+};
+
+/**
+ * Fixed top navigation: the NARCIS logo (large at the top of the homepage,
+ * small everywhere else), availability status, clock, contact CTA and menu button.
+ * @param root0 - Component props.
+ * @param root0.onMenuOpen - Opens the navigation menu.
+ * @returns The navbar element.
+ */
+export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
+  const { t } = useI18n();
+  const { scrollY } = useScroll();
+  const { pathname } = useLocation();
+  const isHome = pathname === paths.public.root;
+  const narcisFontSizeVal = useMotionValue(isHome ? LOGO_LARGE : LOGO_SMALL);
+  const narcisContentScale = useTransform(narcisFontSizeVal, v => v / LOGO_LARGE);
+  const isSmallRef = useRef(!isHome);
+
+  useEffect(() => {
+    if (isHome) return;
+    isSmallRef.current = true;
+    narcisFontSizeVal.jump(LOGO_SMALL);
+  }, [isHome, narcisFontSizeVal]);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const sync = (v: number): void => {
+      if (globalThis.location.pathname !== paths.public.root) return;
+      const shouldBeSmall = v > 5;
+      if (shouldBeSmall !== isSmallRef.current) {
+        isSmallRef.current = shouldBeSmall;
+        void animate(narcisFontSizeVal, shouldBeSmall ? LOGO_SMALL : LOGO_LARGE, {
+          duration: 0.65,
+          ease: EASE
+        });
+      }
+    };
+    sync(scrollY.get());
+    return scrollY.on("change", sync);
+  }, [isHome, scrollY, narcisFontSizeVal]);
 
   return (
     <>
-      {/* Top gradient vignette — fades from near-black down to transparent */}
       <Box
         position="fixed"
         top={0}
         left={0}
         right={0}
+        mx="auto"
+        maxW={`${MAX_W}px`}
         h="90px"
         zIndex={99}
         pointerEvents="none"
@@ -77,137 +159,80 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
           background: "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%)"
         }}
       />
-    <Box
-      as="nav"
-      position="fixed"
-      top={0}
-      left={0}
-      right={0}
-      zIndex={100}
-      px={6}
-      py={4}
-      style={{ background: "transparent" }}
-    >
-      {/* NARCIS — scales from 13rem down to ~3.2rem; heading + icon shrink together */}
-      <Box position="absolute" top={0} left={0} pl={6} pt={4} pointerEvents="none" zIndex={0}>
-        <motion.div style={{ transformOrigin: "top left", scale: narcisContentScale }}>
-          <Box position="relative" display="inline-block">
-            <Heading fontSize={{ base: "6rem", md: "13rem" }} color="#CACACA" lineHeight={1}>
-              NARCIS
-            </Heading>
-            <Icon
-              as={Icons.FaRegRegistered}
-              position="absolute"
-              top="0.1rem"
-              right={{ base: "-1.4rem", md: "-2rem" }}
-              color="#CACACA"
-              boxSize={6}
-            />
-          </Box>
-        </motion.div>
-      </Box>
-
-      <Flex align="center" justify="space-between" position="relative" zIndex={1}>
-        {/* Left placeholder keeps layout balanced */}
-        <Box />
-
-        <Flex align="center" gap={6}>
-          <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
-            <Box
-              w="7px"
-              h="7px"
-              borderRadius="full"
-              bg="green.400"
-              flexShrink={0}
-              boxShadow="0 0 6px 2px rgba(72, 187, 120, 0.5)"
-            />
-            <Box display={{ base: "none", md: "block" }}>
-              <Text
-                color="#CACACA"
-                fontSize="xs"
-                letterSpacing="0.15em"
-                fontWeight="700"
-                textTransform="uppercase"
-                lineHeight="1.2"
-              >
-                Available for project
-              </Text>
-              <Text
-                color="#CACACA"
-                fontSize="10px"
-                opacity={0.45}
-                letterSpacing="0.1em"
-                textTransform="uppercase"
-                lineHeight="1.2"
-              >
-                Open for new work
-              </Text>
+      <Box
+        as="nav"
+        position="fixed"
+        top={0}
+        left={0}
+        right={0}
+        mx="auto"
+        maxW={`${MAX_W}px`}
+        zIndex={100}
+        px={6}
+        py={4}
+        style={{ background: "transparent" }}
+      >
+        <Box position="absolute" top={0} left={0} pl={6} pt={4} pointerEvents="none" zIndex={0}>
+          <motion.div style={{ transformOrigin: "top left", scale: narcisContentScale }}>
+            <Box position="relative" display="inline-block">
+              <Heading fontSize={{ base: "5.2rem", md: "13rem" }} color={LIGHT} lineHeight={1}>
+                {t("common:brand.name")}
+              </Heading>
+              <Icon
+                as={Icons.FaRegRegistered}
+                position="absolute"
+                top="0.1rem"
+                right={{ base: "-1.4rem", md: "-2rem" }}
+                color={LIGHT}
+                boxSize={6}
+              />
             </Box>
-          </Flex>
+          </motion.div>
+        </Box>
 
-          <Flex direction="column" align="flex-end">
-            <Text
-              color="#CACACA"
-              fontSize="sm"
+        <Flex align="center" justify="space-between" position="relative" zIndex={1}>
+          {/* Left placeholder keeps layout balanced */}
+          <Box />
+
+          <Flex align="center" gap={6}>
+            <AvailabilityBadge />
+            <Clock />
+
+            <Box
+              as={Link}
+              to={paths.public.contact}
+              display={{ base: "none", md: "inline-block" }}
+              px={4}
+              py="10px"
+              border="1px solid transparent"
+              borderRadius="full"
+              bg={CARD_BG}
+              color={LIGHT}
+              fontSize="xs"
               fontWeight="700"
-              letterSpacing="0.05em"
-              lineHeight="1.2"
+              letterSpacing="0.1em"
+              textTransform="uppercase"
+              transition="all 0.25s ease"
+              _hover={{ bg: BUTTON_HOVER_BG, color: "white" }}
             >
-              {timeStr}
-            </Text>
-            <Text
-              color="#CACACA"
-              fontSize="10px"
-              opacity={0.45}
-              fontWeight="400"
-              letterSpacing="0.08em"
-              lineHeight="1.2"
-            >
-              ({tzLabel})
-            </Text>
+              {t("common:navbar.contactCta")}
+            </Box>
+
+            <IconButton
+              aria-label={t("common:navbar.openMenu")}
+              icon={<Icon as={Icons.menu} boxSize={4} />}
+              variant="ghost"
+              color={LIGHT}
+              boxSize="40px"
+              minW="40px"
+              bg={CARD_BG}
+              borderRadius="full"
+              _hover={{ bg: BUTTON_HOVER_BG, color: "white" }}
+              onClick={onMenuOpen}
+            />
           </Flex>
-
-          <Box
-            as={Link}
-            to={paths.public.contact}
-            display={{ base: "none", md: "inline-block" }}
-            px={4}
-            py={2}
-            border="1px solid"
-            borderColor="whiteAlpha.300"
-            borderRadius="full"
-            bg="blackAlpha.600"
-            color="#CACACA"
-            fontSize="xs"
-            fontWeight="700"
-            letterSpacing="0.1em"
-            textTransform="uppercase"
-            transition="all 0.25s ease"
-            _hover={{ bg: "whiteAlpha.100", borderColor: "whiteAlpha.500", color: "white" }}
-          >
-            Let&apos;s talk
-          </Box>
-
-          <IconButton
-            aria-label="Open navigation"
-            icon={<Icon as={Icons.menu} boxSize={4} />}
-            variant="ghost"
-            color="#CACACA"
-            boxSize="36px"
-            minW="36px"
-            border="1px solid"
-            borderColor="whiteAlpha.300"
-            borderRadius="md"
-            _hover={{
-              bg: "whiteAlpha.100",
-              borderColor: "whiteAlpha.500",
-              color: "white"
-            }}
-            onClick={onMenuOpen}
-          />
         </Flex>
-      </Flex>
-    </Box>
+      </Box>
     </>
   );
 };

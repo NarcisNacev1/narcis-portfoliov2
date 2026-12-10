@@ -24,13 +24,11 @@ export const AppToast = (props: AppToastProps): JSX.Element => {
       boxShadow="md"
       alignItems="center"
     >
-      {/* Status icon */}
       <Icon
         as={IconComponent}
         fill={color}
       />
 
-      {/* Message */}
       <AlertDescription
         color="white"
         fontSize="sm"

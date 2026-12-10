@@ -2,10 +2,10 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
 import { Link } from "react-router-dom";
 
-import { paths } from "../../router/routes/utils";
+import { blogPostPath } from "../../router/routes/utils";
+import { CARD_BORDER, GRAY, LIGHT } from "../../theme/tokens";
 
-import type { BlogPost } from "./blogPosts";
-import { CARD_BORDER, GRAY } from "./sectionTokens";
+import type { BlogPostWithCopy } from "./blogPosts";
 
 /**
  * White category pill shown over each post image.
@@ -38,15 +38,15 @@ export const CategoryPill = ({ label }: { label: string }): JSX.Element => (
  * @param root0.post - The post to show.
  * @returns The card element.
  */
-export const PostCard = ({ post }: { post: BlogPost }): JSX.Element => (
+export const PostCard = ({ post }: { post: BlogPostWithCopy }): JSX.Element => (
   <Flex
     as={Link}
-    to={paths.public.blog}
-    role="group"
+    to={blogPostPath(post.slug)}
+    data-group=""
     direction="column"
     justify="space-between"
     h="100%"
-    minH={{ base: "480px", md: "522px" }}
+    minH={{ base: "auto", md: "522px" }}
     border={`1px solid ${CARD_BORDER}`}
     borderRadius="8px"
     p="10px"
@@ -57,6 +57,8 @@ export const PostCard = ({ post }: { post: BlogPost }): JSX.Element => (
         <CategoryPill label={post.category} />
         <Box
           as="img"
+          loading="lazy"
+          decoding="async"
           src={post.image}
           alt=""
           w="100%"
@@ -66,7 +68,7 @@ export const PostCard = ({ post }: { post: BlogPost }): JSX.Element => (
           style={{ objectFit: "cover" }}
         />
       </Box>
-      <Text px="5px" mt={4} color="#CACACA" fontSize="18px" fontWeight={500}>
+      <Text px="5px" mt={4} color={LIGHT} fontSize="18px" fontWeight={500} textTransform="uppercase">
         {post.date}
       </Text>
     </Box>

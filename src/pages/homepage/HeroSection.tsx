@@ -1,16 +1,20 @@
+import type { TextProps } from "@chakra-ui/react";
 import { Box, HStack, Icon, Text } from "@chakra-ui/react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
+import { useCopy, useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { usePreloaderStore } from "../../state/preloader/preloaderStore";
 import { Icons } from "../../theme/icons";
+import { ACCENT, ACCENT_FILL, DIM, GRAY, LIGHT } from "../../theme/tokens";
 
-const TECH = ["React", "TypeScript", "Framer Motion", "Vite"];
+/** Hero video backdrop color, shown before the video paints. */
+const HERO_BG = "#040704";
 
-/* eslint-disable @typescript-eslint/naming-convention */
+/* eslint-disable @typescript-eslint/naming-convention -- CSS selector keys */
 const startProjectSx = {
   "&::before": {
     content: '""',
@@ -19,7 +23,7 @@ const startProjectSx = {
     left: 0,
     width: "100%",
     height: "0%",
-    background: "#FF4925",
+    background: ACCENT,
     transition: "height 0.35s ease",
     zIndex: 0
   },
@@ -29,10 +33,33 @@ const startProjectSx = {
 } as const;
 /* eslint-enable @typescript-eslint/naming-convention */
 
+/** Shared type styles for the large right-hand tagline lines. */
+const taglineTextProps: TextProps = {
+  fontSize: { base: "36px", md: "56px" },
+  fontWeight: 600,
+  letterSpacing: { base: -1.6, md: -2.7 },
+  lineHeight: { base: "36px", md: "56px" }
+};
+
+/** Colors of the tagline lines, by index: the first two muted, the rest light. */
+const TAGLINE_COLORS = [GRAY, GRAY, LIGHT, LIGHT];
+
+/** Shared type styles for the bottom-left intro lines. */
+const introTextProps: TextProps = {
+  fontSize: { base: "22px", md: "32px" },
+  fontWeight: 600,
+  letterSpacing: { base: -1, md: -1.5 },
+  lineHeight: { base: "24px", md: "32px" }
+};
+
 /**
- *
+ * Full-screen hero: background video, tagline, intro and the "Start a Project" CTA.
+ * Stays sticky and shrinks/fades as the about section scrolls over it.
+ * @returns The HeroSection JSX element.
  */
 export const HeroSection = (): JSX.Element => {
+  const { t } = useI18n();
+  const { hero } = useCopy("home");
   const { scrollY } = useScroll();
   const videoRef = useRef<HTMLVideoElement>(null);
   const isPreloaderDone = usePreloaderStore((state) => state.isDone);
@@ -51,7 +78,7 @@ export const HeroSection = (): JSX.Element => {
   }, [isPreloaderDone]);
 
   return (
-    <Box position="sticky" top={0} h="100vh" overflow="hidden" zIndex={1} bg="#040704">
+    <Box position="sticky" top={0} h="100vh" overflow="hidden" zIndex={1} bg={HERO_BG}>
       <motion.div
         style={{
           position: "relative",
@@ -62,7 +89,6 @@ export const HeroSection = (): JSX.Element => {
           transformOrigin: "center top"
         }}
       >
-        {/* Background video */}
         <Box
           as="video"
           ref={videoRef}
@@ -78,48 +104,25 @@ export const HeroSection = (): JSX.Element => {
           zIndex={0}
         />
 
-        {/* Right tagline */}
         <Box position="absolute" top={{ base: "140px", md: "150px" }} right={6} zIndex={3} textAlign="right">
-          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#8F8F8F">Beyond</Text>
-          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#8F8F8F">Visuals.</Text>
-          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#CACACA">Built with</Text>
-          <Text fontSize={{ base: "36px", md: "56px" }} fontWeight={600} letterSpacing={{ base: -1.6, md: -2.7 }} lineHeight={{ base: "36px", md: "56px" }} color="#CACACA">Vision.</Text>
-        </Box>
-
-        {/* Bottom-left description */}
-        <Box position="absolute" bottom={{ base: "120px", md: "130px" }} left={6} zIndex={3}>
-          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }} color="#CACACA" pl={{ base: "24px", md: "40px" }}>
-            I build brands, websites,
-          </Text>
-          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }}>
-            <Text as="span" color="#CACACA">and digital experiences </Text>
-            <Text as="span" color="#555555">with</Text>
-          </Text>
-          <Text fontSize={{ base: "22px", md: "32px" }} fontWeight={600} letterSpacing={{ base: -1, md: -1.5 }} lineHeight={{ base: "24px", md: "32px" }} color="#555555">
-            intention, clarity and care.
-          </Text>
-        </Box>
-
-        {/* Bottom-left "built with" strip — stands in for the template's client-logo row */}
-        <HStack
-          position="absolute"
-          bottom={10}
-          left={6}
-          zIndex={3}
-          gap={{ base: 4, md: 8 }}
-          display={{ base: "none", md: "flex" }}
-        >
-          <Text fontSize="11px" fontWeight={700} letterSpacing="0.05em" textTransform="uppercase" color="#555555">
-            Built with:
-          </Text>
-          {TECH.map(name => (
-            <Text key={name} fontSize="18px" fontWeight={700} letterSpacing="-0.5px" color="#8F8F8F">
-              {name}
-            </Text>
+          {hero.taglineLines.map((line, i) => (
+            <Text key={line} {...taglineTextProps} color={TAGLINE_COLORS[i]}>{line}</Text>
           ))}
-        </HStack>
+        </Box>
 
-        {/* Bottom-right CTA button */}
+        <Box position="absolute" bottom={{ base: "120px", md: "130px" }} left={6} zIndex={3}>
+          <Text {...introTextProps} color={LIGHT} pl={{ base: "24px", md: "40px" }}>
+            {t("home:hero.intro.line1")}
+          </Text>
+          <Text {...introTextProps}>
+            <Text as="span" color={LIGHT}>{t("home:hero.intro.line2")}</Text>
+            <Text as="span" color={DIM}>{t("home:hero.intro.line2Muted")}</Text>
+          </Text>
+          <Text {...introTextProps} color={DIM}>
+            {t("home:hero.intro.line3")}
+          </Text>
+        </Box>
+
         <Box
           as={Link}
           to={paths.public.contact}
@@ -129,10 +132,10 @@ export const HeroSection = (): JSX.Element => {
           zIndex={3}
           px={5}
           py={3}
-          border="2px solid #FF4925"
+          border={`2px solid ${ACCENT}`}
           borderRadius="full"
-          bg="rgba(30, 8, 5, 0.85)"
-          color="#FF4925"
+          bg={ACCENT_FILL}
+          color={ACCENT}
           fontSize="19px"
           fontWeight={600}
           letterSpacing="1px"
@@ -144,7 +147,7 @@ export const HeroSection = (): JSX.Element => {
           sx={startProjectSx}
         >
           <HStack as="span" gap={2} align="center">
-            <span>Start a Project</span>
+            <span>{t("home:hero.cta")}</span>
             <Icon as={Icons.arrowUpRight} ml={6} boxSize={5} />
           </HStack>
         </Box>

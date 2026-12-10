@@ -1,0 +1,29 @@
+{
+  "rating": "4.9",
+  "ratingOutOf": "/5",
+  "ratingLabel": "Rated by happy clients",
+  "tag": "Testimonials",
+  "heading": "I care about doing good work. Here's what people I've worked with say about it.",
+  "featured": {
+    "name": "Dianna Sulastri",
+    "role": "Founder at Mandala",
+    "quote": "Working with Narcis felt personal. The process was smooth, the design was stunning, and everything had meaning."
+  },
+  "cards": [
+    {
+      "name": "Mario Baskoro",
+      "role": "CTO of Arjuna",
+      "quote": "Our socials used to feel scattered and inconsistent. Now, everything is on-brand, engaging, and performing better."
+    },
+    {
+      "name": "Evelyn Widjaja",
+      "role": "Marketing Lead at Bima",
+      "quote": "From branding to the website to social—everything was cohesive, strategic, and done with serious care."
+    },
+    {
+      "name": "Karina Wulandari",
+      "role": "Founder at Batavia",
+      "quote": "Working with them felt like having an in-house team that just gets it."
+    }
+  ]
+}

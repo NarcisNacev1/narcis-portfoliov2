@@ -1,7 +1,7 @@
 import { defineConfig } from "i18next-cli";
 
 export default defineConfig({
-  locales: ["en", "de"],
+  locales: ["en"],
 
   extract: {
     input: ["src/**/*.{ts,tsx}"],
@@ -9,7 +9,7 @@ export default defineConfig({
     defaultNS: "common",
     keySeparator: ".",
     nsSeparator: ":",
-    removeUnusedKeys: true,
+    removeUnusedKeys: false,
     functions: [
       "t",
       "i18n.t",

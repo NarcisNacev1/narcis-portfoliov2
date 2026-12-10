@@ -3,6 +3,7 @@ import type { JSX } from "react";
 
 import { AboutSection } from "./AboutSection";
 import { BlogSection } from "./BlogSection";
+import { ExperienceSection } from "./ExperienceSection";
 import { FAQSection } from "./FAQSection";
 import { FooterSection } from "./FooterSection";
 import { HeroSection } from "./HeroSection";
@@ -13,7 +14,10 @@ import { ServicesSection } from "./ServicesSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { WhyUsSection } from "./WhyUsSection";
 
-/** Portfolio homepage — composes hero, about, and latest work sections. */
+/**
+ * Portfolio homepage — composes every homepage section in order, from the hero to the footer.
+ * @returns The Homepage JSX element.
+ */
 export const Homepage = (): JSX.Element => {
   return (
     <Box w="100%" style={{ overflowX: "clip" }}>
@@ -28,6 +32,7 @@ export const Homepage = (): JSX.Element => {
       </Box>
       <LatestWork />
       <WhyUsSection />
+      <ExperienceSection />
       <ServicesSection />
       <ProcessSection />
       <TestimonialsSection />

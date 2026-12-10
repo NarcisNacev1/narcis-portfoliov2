@@ -3,32 +3,14 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import { ACCENT, CARD_BORDER, EASE, GRAY, LIGHT } from "./sectionTokens";
-import { DisplayHeading, SectionTag } from "./shared";
+import { DisplayHeading, SectionTag } from "../../components/common";
+import { useCopy, useI18n } from "../../hooks";
+import { ACCENT, BG, CARD_BORDER, EASE, GRAY, LIGHT } from "../../theme/tokens";
 
-const STEPS = [
-  {
-    title: "Discovery\nPhase",
-    body: "Understanding your goals, pain points, audience, and what sets you apart."
-  },
-  {
-    title: "Project\nKickoff",
-    body: "Setting up projects, aligning on scope and milestones, and diving into the work."
-  },
-  {
-    title: "Receive\n& Refine",
-    body: "Sharing initial designs, gathering feedback, and fine-tuning together."
-  },
-  {
-    title: "Continue &\nGrow",
-    body: "Launching with confidence and supporting your next extraordinary moves."
-  }
-];
-
-const HEADING_LINES = ["How we", "work"];
+type Step = { title: string; body: string };
 
 const RIGHT_GUTTER = 25;
-const DESKTOP_QUERY = "(min-width: 48em)";
+const DESKTOP_QUERY = "(min-width: 80em)";
 
 /**
  * One heading line that rises out of a clipped mask the first time it scrolls into view.
@@ -66,44 +48,48 @@ const HeadingLine = ({ text, delay }: { text: string; delay: number }): JSX.Elem
  * @param root0.index - Zero-based step position.
  * @returns The step card.
  */
-const StepCard = ({ step, index }: { step: (typeof STEPS)[number]; index: number }): JSX.Element => (
-  <Flex
-    direction="column"
-    justify="space-between"
-    flexShrink={0}
-    w={{ base: "100%", md: "360px" }}
-    h={{ base: "380px", md: "560px" }}
-    border={`1px solid ${CARD_BORDER}`}
-    p="23px"
-  >
-    <Text fontSize="31px" fontWeight={600} letterSpacing="-0.05em" color={GRAY}>
-      STEP {index + 1}
-      <Text as="span" color={ACCENT}>
-        .
-      </Text>
-    </Text>
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.12 }}
+const StepCard = ({ step, index }: { step: Step; index: number }): JSX.Element => {
+  const { t } = useI18n();
+  return (
+    <Flex
+      direction="column"
+      justify="space-between"
+      flexShrink={0}
+      w={{ base: "100%", md: "360px" }}
+      h={{ base: "auto", md: "560px" }}
+      gap={{ base: 12, md: 0 }}
+      border={`1px solid ${CARD_BORDER}`}
+      p="23px"
     >
-      <Text
-        whiteSpace="pre-line"
-        fontSize="55px"
-        fontWeight={700}
-        letterSpacing="-0.06em"
-        lineHeight="56px"
-        color={LIGHT}
+      <Text fontSize="31px" fontWeight={600} letterSpacing="-0.05em" color={GRAY}>
+        {t("home:process.stepLabel", { number: index + 1 })}
+        <Text as="span" color={ACCENT}>
+          .
+        </Text>
+      </Text>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.12 }}
       >
-        {step.title}
-      </Text>
-      <Text mt={6} fontSize="23px" fontWeight={500} letterSpacing="-0.03em" lineHeight="26px" color={GRAY}>
-        {step.body}
-      </Text>
-    </motion.div>
-  </Flex>
-);
+        <Text
+          whiteSpace="pre-line"
+          fontSize="56px"
+          fontWeight={600}
+          letterSpacing="-0.06em"
+          lineHeight="56px"
+          color={LIGHT}
+        >
+          {step.title}
+        </Text>
+        <Text mt={6} fontSize="23px" fontWeight={500} letterSpacing="-0.03em" lineHeight="26px" color={GRAY}>
+          {step.body}
+        </Text>
+      </motion.div>
+    </Flex>
+  );
+};
 
 /**
  * "How We Work" — on desktop the heading and four step cards are pinned and slide sideways as you scroll;
@@ -111,6 +97,8 @@ const StepCard = ({ step, index }: { step: (typeof STEPS)[number]; index: number
  * @returns The ProcessSection JSX element.
  */
 export const ProcessSection = (): JSX.Element => {
+  const { t } = useI18n();
+  const { process } = useCopy("home");
   const sectionRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
@@ -123,7 +111,7 @@ export const ProcessSection = (): JSX.Element => {
     const measure = (): void => {
       const row = rowRef.current;
       const isDesktop = globalThis.matchMedia(DESKTOP_QUERY).matches;
-      setShift(row && isDesktop ? Math.max(0, row.scrollWidth - globalThis.innerWidth + RIGHT_GUTTER) : 0);
+      setShift(row && isDesktop ? Math.max(0, row.scrollWidth - (sectionRef.current?.clientWidth ?? globalThis.innerWidth) + RIGHT_GUTTER) : 0);
     };
     measure();
     globalThis.addEventListener("resize", measure);
@@ -131,7 +119,7 @@ export const ProcessSection = (): JSX.Element => {
   }, []);
 
   return (
-    <Box as="section" ref={sectionRef} position="relative" bg="#0A0A0A" h={{ base: "auto", md: "200vh" }}>
+    <Box as="section" ref={sectionRef} position="relative" bg={BG} h={{ base: "auto", md: "270vh" }}>
       <Flex
         position={{ base: "static", md: "sticky" }}
         top={0}
@@ -143,18 +131,32 @@ export const ProcessSection = (): JSX.Element => {
       >
         <motion.div ref={rowRef} style={{ x, flexShrink: 0, width: "100%" }}>
           <Flex direction={{ base: "column", md: "row" }} pl={{ md: "23px" }} w={{ md: "max-content" }}>
-            <Box position="relative" w={{ md: "565px" }} flexShrink={0} alignSelf="flex-start" mb={{ base: 10, md: 0 }}>
+            <Box
+              position="relative"
+              w={{ md: "565px" }}
+              flexShrink={0}
+              alignSelf="flex-start"
+              mb={{ base: 10, md: 0 }}
+              display={{ base: "flex", md: "block" }}
+              flexDirection="column"
+            >
               <DisplayHeading>
-                {HEADING_LINES.map((line, i) => (
+                {process.headingLines.map((line, i) => (
                   <HeadingLine key={line} text={line} delay={i * 0.12} />
                 ))}
               </DisplayHeading>
-              <Box position="absolute" top="2px" left={{ base: "auto", md: "450px" }} right={{ base: 0, md: "auto" }}>
-                <SectionTag>Process</SectionTag>
+              <Box
+                position={{ base: "static", md: "absolute" }}
+                top="2px"
+                left="450px"
+                order={{ base: -1, md: 0 }}
+                mb={{ base: 3, md: 0 }}
+              >
+                <SectionTag>{t("home:process.tag")}</SectionTag>
               </Box>
             </Box>
             <Flex direction={{ base: "column", md: "row" }} gap={{ base: 3, md: 0 }}>
-              {STEPS.map((step, i) => (
+              {process.steps.map((step, i) => (
                 <StepCard key={step.title} step={step} index={i} />
               ))}
             </Flex>

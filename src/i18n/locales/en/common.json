@@ -1,10 +1,80 @@
 {
-  "homepage": {
-    "title": "NARCIS"
+  "brand": {
+    "name": "NARCIS"
+  },
+  "footer": {
+    "contact": {
+      "emailLabel": "(Email)",
+      "phoneLabel": "(Phone)"
+    },
+    "cta": {
+      "button": "Get in Touch",
+      "descriptionLine1": "Have a project in mind? I'd love",
+      "descriptionLine2": "to hear about it. Let's create",
+      "descriptionLine3": "something great together!",
+      "titleLine1": "Let's Work",
+      "titleLine2": "Together"
+    },
+    "legal": {
+      "copyright": "© {{year}} {{name}}. All rights reserved.",
+      "credit": "Built by {{name}}",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "links": {
+      "about": "About",
+      "blog": "Blog",
+      "contact": "Contact",
+      "home": "Home",
+      "title": "(Links)",
+      "waitlist": "Waitlist",
+      "works": "Works"
+    },
+    "newsletter": {
+      "mailBody": "Please add {{email}} to the newsletter.",
+      "mailSubject": "Newsletter",
+      "placeholder": "Enter email address",
+      "submit": "Subscribe",
+      "title": "Sign up for my newsletter to get latest insights and updates",
+      "sending": "Subscribing…",
+      "sent": "Subscribed. Thanks!",
+      "error": "Couldn't subscribe. Try again?"
+    },
+    "socials": {
+      "title": "(Socials)"
+    },
+    "tagline": [
+      "Beyond",
+      "Visuals.",
+      "Built with",
+      "Vision."
+    ]
+  },
+  "menu": {
+    "emailLabel": "(EMAIL)",
+    "links": {
+      "about": "ABOUT",
+      "blog": "BLOG",
+      "contact": "CONTACT",
+      "home": "HOME",
+      "works": "WORKS"
+    },
+    "socialsLabel": "(SOCIALS)",
+    "title": "MENU"
+  },
+  "navbar": {
+    "availability": {
+      "subtitle": "Open for new work",
+      "title": "Available for project"
+    },
+    "contactCta": "Let's talk",
+    "openMenu": "Open navigation"
   },
   "notFound": {
+    "code": "404",
     "cta": "Back to Home",
     "description": "The page you are looking for does not exist or has been moved.",
+    "tag": "Error",
     "title": "Page Not Found"
   }
 }

@@ -2,29 +2,31 @@ import { Box, Flex, Grid, Icon, Text } from "@chakra-ui/react";
 import type { JSX } from "react";
 import { Link } from "react-router-dom";
 
-import { paths } from "../../router/routes/utils";
+import { DisplayHeading, Reveal, SectionTag } from "../../components/common";
+import { useI18n } from "../../hooks";
+import { blogPostPath, paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
+import { ACCENT, BG, CARD_BORDER, PAGE_PAD } from "../../theme/tokens";
 
-import { BLOG_POSTS } from "./blogPosts";
+import { useBlogPosts } from "./blogPosts";
 import { CategoryPill, PostCard } from "./PostCard";
-import { ACCENT, CARD_BORDER, PAGE_PAD } from "./sectionTokens";
-import { DisplayHeading, Reveal, SectionTag } from "./shared";
 
 /**
  * Blog — one featured post and two compact posts side by side.
  * @returns The BlogSection JSX element.
  */
 export const BlogSection = (): JSX.Element => {
-  const [featured, ...rest] = BLOG_POSTS;
+  const { t } = useI18n();
+  const [featured, ...rest] = useBlogPosts();
   return (
-    <Box as="section" bg="#0A0A0A" px={PAGE_PAD} py={{ base: 20, md: "120px" }}>
+    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 20, md: "120px" }}>
       <Reveal>
         <Flex justify="space-between" align="flex-end" gap={6}>
           <Box position="relative">
             <Box position="absolute" top="2px" right={{ base: "-10px", md: "-70px" }}>
-              <SectionTag>Blog</SectionTag>
+              <SectionTag>{t("blog:section.tag")}</SectionTag>
             </Box>
-            <DisplayHeading>Latest insights</DisplayHeading>
+            <DisplayHeading>{t("blog:section.title")}</DisplayHeading>
           </Box>
           <Flex
             as={Link}
@@ -36,9 +38,9 @@ export const BlogSection = (): JSX.Element => {
             w="200px"
             h="53px"
             px={5}
-            border="1px solid #2A2A2A"
+            border={`1px solid ${CARD_BORDER}`}
             borderRadius="full"
-            bg="#0A0A0A"
+            bg={BG}
             color={ACCENT}
             fontSize="18px"
             fontWeight={700}
@@ -47,7 +49,7 @@ export const BlogSection = (): JSX.Element => {
             transition="border-color 0.3s ease"
             _hover={{ borderColor: ACCENT }}
           >
-            See all
+            {t("blog:section.seeAll")}
             <Icon as={Icons.arrowUpRight} boxSize={4} />
           </Flex>
         </Flex>
@@ -57,8 +59,8 @@ export const BlogSection = (): JSX.Element => {
         <Reveal>
           <Box
             as={Link}
-            to={paths.public.blog}
-            role="group"
+            to={blogPostPath(featured.slug)}
+            data-group=""
             position="relative"
             display="block"
             h={{ base: "340px", md: "522px" }}
@@ -69,6 +71,8 @@ export const BlogSection = (): JSX.Element => {
             <CategoryPill label={featured.category} />
             <Box
               as="img"
+              loading="lazy"
+              decoding="async"
               src={featured.image}
               alt=""
               position="absolute"
@@ -85,7 +89,7 @@ export const BlogSection = (): JSX.Element => {
               background="linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 55%)"
             />
             <Box position="absolute" left="23px" right="23px" bottom="23px">
-              <Text color="#fff" fontSize="18px" fontWeight={500}>
+              <Text color="#fff" fontSize="18px" fontWeight={500} textTransform="uppercase">
                 {featured.date}
               </Text>
               <Text mt={3} color="#fff" fontSize="33px" fontWeight={700} letterSpacing="-0.05em" lineHeight="36px">

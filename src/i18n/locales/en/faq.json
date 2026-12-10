@@ -1,0 +1,31 @@
+{
+  "heading": "FAQ",
+  "contactPrompt": "Got specific questions?",
+  "contactLink": "Contact Me",
+  "items": [
+    {
+      "question": "What's your typical process for a new project?",
+      "answer": "It starts with a short call to understand your goals and what you need. Then I scope the work, agree on milestones with you and start building, sharing progress regularly so there are no surprises at the end."
+    },
+    {
+      "question": "How long does a project usually take?",
+      "answer": "It depends on the scope: a landing page can take a week or two, a full web app longer. I'll give you a clear timeline after our first call, before any work starts."
+    },
+    {
+      "question": "Do you offer packages or custom quotes?",
+      "answer": "Both. Common projects can be a fixed-scope package, and for anything else I'll put together a custom quote based on what you actually need."
+    },
+    {
+      "question": "How does payment work?",
+      "answer": "Simple and in two parts: 50% upfront to book your slot, and 50% once you've approved the finished work, before it goes live. You get a proper invoice, and you can pay by bank transfer or Payoneer, which also accepts cards."
+    },
+    {
+      "question": "What technologies do you work with?",
+      "answer": "React, Vue.js (with Vuetify) and TypeScript on the front end, Django and PostgreSQL on the back end, and WordPress when you want a site you can edit yourself. If your project needs something else, I'm happy to pick it up."
+    },
+    {
+      "question": "Can you work with my existing team?",
+      "answer": "Yes. I'm used to working in a team, and I can fit into your existing tools and workflow and hand off clean, well-documented code."
+    }
+  ]
+}
