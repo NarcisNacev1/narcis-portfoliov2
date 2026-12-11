@@ -68,7 +68,7 @@ export const WhyUsSection = (): JSX.Element => {
   const stats = STAT_VALUES.map((stat, i) => ({ ...stat, label: whyMe.stats[i].label }));
 
   return (
-    <Box as="section" position="relative" bg={BG} overflow="hidden" py={{ base: 20, md: "156px" }}>
+    <Box as="section" position="relative" bg={BG} overflow="hidden" py={{ base: 14, md: "156px" }}>
       {/* Soft curtain light behind the numbers, faded into the page at every edge */}
       <Box
         as="img"
@@ -157,7 +157,7 @@ export const WhyUsSection = (): JSX.Element => {
             justify="space-between"
             align="center"
             gap={12}
-            mt={{ base: 20, md: "260px" }}
+            mt={{ base: 14, md: "260px" }}
           >
             <Box w={{ base: "100%", md: "769px" }} position="relative">
               <Text position="absolute" top="-8px" left={0} fontFamily="heading" fontSize="62px" lineHeight={1} color={ACCENT}>

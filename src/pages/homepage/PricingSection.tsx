@@ -67,7 +67,7 @@ const PlanCard = ({ plan }: { plan: Plan }): JSX.Element => {
     <Flex
       direction="column"
       w={{ md: "360px", [WIDE]: "456px" }}
-      minH="683px"
+      minH={{ md: "683px" }}
       h="100%"
       bg={plan.popular ? BG : CARD_BG}
       border={`1px solid ${plan.popular ? POPULAR_BORDER : CARD_BORDER}`}
@@ -126,7 +126,7 @@ export const PricingSection = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 20, md: "156px" }}>
+    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "156px" }}>
       <Flex direction={{ base: "column", md: "row" }} gap={{ base: 12, md: "17px" }}>
         <Reveal>
           <Flex

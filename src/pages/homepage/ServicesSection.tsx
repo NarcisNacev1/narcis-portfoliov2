@@ -4,7 +4,7 @@ import type { JSX, ReactNode } from "react";
 import { useState, useSyncExternalStore } from "react";
 
 import { useCopy, useI18n } from "../../hooks";
-import { ACCENT, BG, EASE, GRAY, LIGHT, NUMBER_GREY, WIDE } from "../../theme/tokens";
+import { ACCENT, BG, DIM, EASE, GRAY, LIGHT, NUMBER_GREY, PAGE_PAD, WIDE } from "../../theme/tokens";
 
 type Service = {
   id: number;
@@ -362,8 +362,8 @@ export const ServicesSection = (): JSX.Element => {
 
   return (
     <Box position="relative" bg={BG} w="100%">
-      <Flex justify="center" pt={20} pb={12} overflow="visible">
-        <Box position="relative" display="inline-block">
+      <Flex justify={{ base: "flex-start", md: "center" }} px={{ base: PAGE_PAD.base, md: 0 }} pt={{ base: 14, md: 20 }} pb={{ base: 10, md: 12 }} overflow="visible">
+        <Box position="relative" display="flex" flexDirection={{ base: "column-reverse", md: "row" }}>
           <Text
             fontFamily="heading"
             fontSize={{ base: "2.8rem", md: "7.5rem" }}
@@ -372,17 +372,19 @@ export const ServicesSection = (): JSX.Element => {
             lineHeight={1}
             letterSpacing="0.02em"
             color={LIGHT}
-            textAlign="center"
+            textAlign={{ base: "left", md: "center" }}
           >
             {t("home:services.heading")}
           </Text>
           <Text
-            position="absolute"
+            position={{ base: "static", md: "absolute" }}
             top="-1.1rem"
-            right={{ base: 0, md: "-6.5rem" }}
-            fontSize={{ base: "0.75rem", md: "0.9rem" }}
-            fontWeight={400}
-            color={LIGHT}
+            right="-6.5rem"
+            mb={{ base: 3, md: 0 }}
+            fontSize={{ base: "13px", md: "0.9rem" }}
+            fontWeight={{ base: 700, md: 400 }}
+            letterSpacing={{ base: "0.06em", md: "normal" }}
+            color={{ base: DIM, md: LIGHT }}
             lineHeight={1.4}
           >
             {t("home:services.tag")}

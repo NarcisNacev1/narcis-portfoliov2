@@ -19,7 +19,7 @@ export const BlogSection = (): JSX.Element => {
   const { t } = useI18n();
   const [featured, ...rest] = useBlogPosts();
   return (
-    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 20, md: "120px" }}>
+    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "120px" }}>
       <Reveal>
         <Flex justify="space-between" align="flex-end" gap={6}>
           <Box position="relative">

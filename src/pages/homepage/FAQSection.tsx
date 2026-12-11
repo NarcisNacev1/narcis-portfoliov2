@@ -180,7 +180,7 @@ export const FAQSection = (): JSX.Element => {
         direction={{ base: "column", md: "row" }}
         align="flex-start"
         px={PAGE_PAD}
-        py={{ base: 24, md: 48 }}
+        py={{ base: 14, md: 48 }}
         gap={{ base: 10, md: "17px" }}
       >
         <motion.div

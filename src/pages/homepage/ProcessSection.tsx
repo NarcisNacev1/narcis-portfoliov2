@@ -134,7 +134,7 @@ export const ProcessSection = (): JSX.Element => {
         align="center"
         overflow={{ base: "visible", md: "hidden" }}
         px={{ base: "24px", md: 0 }}
-        py={{ base: 20, md: 0 }}
+        py={{ base: 14, md: 0 }}
       >
         <motion.div ref={rowRef} style={{ x, flexShrink: 0, width: "100%" }}>
           <Flex direction={{ base: "column", md: "row" }} pl={{ md: "23px" }} w={{ md: "max-content" }}>

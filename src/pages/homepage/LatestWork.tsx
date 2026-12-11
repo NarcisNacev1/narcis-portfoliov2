@@ -442,7 +442,7 @@ export const LatestWork = (): JSX.Element => {
         </Box>
       </Flex>
 
-      <Flex justify="center" pb={{ base: 20, md: 32 }}>
+      <Flex justify="center" pb={{ base: 14, md: 32 }}>
         <PillButton as={Link} to={paths.public.works} label={t("works:latest.moreProjects")} />
       </Flex>
     </Box>

@@ -278,7 +278,7 @@ export const FooterSection = (): JSX.Element => {
           src="/photos/Footer.webp"
           alt=""
           w="100%"
-          h={{ base: "360px", md: "700px" }}
+          h={{ base: "260px", md: "700px" }}
           display="block"
           style={{
             objectFit: "cover",
@@ -298,7 +298,7 @@ export const FooterSection = (): JSX.Element => {
           left={0}
           right={0}
           w="100%"
-          h={{ base: "360px", md: "700px" }}
+          h={{ base: "260px", md: "700px" }}
           bg={BG}
           pointerEvents="none"
           style={{ mixBlendMode: "lighten" }}
@@ -309,10 +309,12 @@ export const FooterSection = (): JSX.Element => {
           justify="space-between"
           align={{ base: "flex-start", md: "center" }}
           px={PAGE_PAD}
-          py={{ base: 16, md: 40 }}
-          gap={{ base: 10, md: 24 }}
-          position="absolute"
-          inset={0}
+          py={{ base: 0, md: 40 }}
+          pb={{ base: 14, md: 40 }}
+          mt={{ base: "-56px", md: 0 }}
+          gap={{ base: 8, md: 24 }}
+          position={{ base: "relative", md: "absolute" }}
+          inset={{ md: 0 }}
         >
           <RevealUp>
             <Text

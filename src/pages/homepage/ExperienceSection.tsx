@@ -119,7 +119,7 @@ export const ExperienceSection = (): JSX.Element => {
   const { experience } = useCopy("home");
 
   return (
-    <Box as="section" id="experience" position="relative" bg={BG} px={PAGE_PAD} py={{ base: 20, md: "156px" }}>
+    <Box as="section" id="experience" position="relative" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "156px" }}>
       <Reveal>
         <Flex direction={{ base: "column", md: "row" }} justify="space-between" gap={10} mb={{ base: 12, md: "94px" }}>
           <Box position="relative">

@@ -7,7 +7,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
-import { CARD_BG, EASE, LIGHT, MAX_W } from "../../theme/tokens";
+import { BG, CARD_BG, EASE, LIGHT, MAX_W } from "../../theme/tokens";
 
 const LOGO_LARGE = 13;
 const LOGO_SMALL = 3.2;
@@ -119,12 +119,14 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   const narcisFontSizeVal = useMotionValue(isHome ? LOGO_LARGE : LOGO_SMALL);
   const narcisContentScale = useTransform(narcisFontSizeVal, v => v / LOGO_LARGE);
   const isSmallRef = useRef(!isHome);
+  const mobileBarOpacity = useMotionValue(isHome ? 0 : 1);
 
   useEffect(() => {
     if (isHome) return;
     isSmallRef.current = true;
     narcisFontSizeVal.jump(LOGO_SMALL);
-  }, [isHome, narcisFontSizeVal]);
+    mobileBarOpacity.jump(1);
+  }, [isHome, narcisFontSizeVal, mobileBarOpacity]);
 
   useEffect(() => {
     if (!isHome) return;
@@ -137,11 +139,12 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
           duration: 0.65,
           ease: EASE
         });
+        void animate(mobileBarOpacity, shouldBeSmall ? 1 : 0, { duration: 0.4, ease: EASE });
       }
     };
     sync(scrollY.get());
     return scrollY.on("change", sync);
-  }, [isHome, scrollY, narcisFontSizeVal]);
+  }, [isHome, scrollY, narcisFontSizeVal, mobileBarOpacity]);
 
   return (
     <>
@@ -157,6 +160,22 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
         pointerEvents="none"
         style={{
           background: "linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%)"
+        }}
+      />
+      {/* On phones the soft gradient lets text show through behind the logo, so a solid bar fades in once scrolled. */}
+      <Box
+        as={motion.div}
+        display={{ base: "block", md: "none" }}
+        position="fixed"
+        top={0}
+        left={0}
+        right={0}
+        h="88px"
+        zIndex={99}
+        pointerEvents="none"
+        style={{
+          opacity: mobileBarOpacity,
+          background: `linear-gradient(to bottom, ${BG} 0%, ${BG} 68%, transparent 100%)`
         }}
       />
       <Box

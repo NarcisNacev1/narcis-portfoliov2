@@ -45,7 +45,7 @@ const TestimonialsContent = (): JSX.Element => {
   const cards: Testimonial[] = useCopy("testimonials").cards;
 
   return (
-    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 20, md: "208px" }}>
+    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "208px" }}>
       <Reveal>
         <Flex direction={{ base: "column", md: "row" }} gap={{ base: 8, md: 0 }}>
           <Box w={{ md: "400px" }} flexShrink={0}>

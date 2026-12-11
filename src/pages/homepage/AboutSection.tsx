@@ -49,7 +49,7 @@ export const AboutSection = (): JSX.Element => {
   });
 
   return (
-    <Box position="relative" h="200vh" zIndex={2} bg={BG} borderRadius="24px 24px 0 0">
+    <Box position="relative" h={{ base: "170vh", md: "200vh" }} zIndex={2} bg={BG} borderRadius="24px 24px 0 0">
       <Flex position="sticky" top={0} align="center" justify="center" h="100vh" px={{ base: 8, md: 20 }}>
         <Box position="relative" maxW="1000px" w="100%">
           <Text
