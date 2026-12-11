@@ -171,7 +171,7 @@ const ContactIntro = (): JSX.Element => {
         ))}
       </Box>
       <SlotReveal index={1 + heading.length}>
-        <Text mt={6} color={GRAY} fontSize="22px" fontWeight={600} maxW="500px" textIndent="40px">
+        <Text mt={6} color={GRAY} fontSize="22px" fontWeight={600} maxW="500px" textIndent={{ base: 0, md: "40px" }}>
           {t("contact:intro.start")}
           <Box as="br" display={{ base: "none", [WIDE]: "inline" }} /> {t("contact:intro.end")}
         </Text>

@@ -71,6 +71,17 @@ export const HeroSection = (): JSX.Element => {
     1 - Math.min(v / (window.innerHeight * 0.75), 1)
   );
 
+  // iOS Safari only autoplays when the muted attribute is in the DOM, which React doesn't set.
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute("muted", "");
+    }
+  }, []);
+
   useEffect(() => {
     const video = videoRef.current;
 
@@ -78,20 +89,24 @@ export const HeroSection = (): JSX.Element => {
       return;
     }
 
-    // iOS Safari only autoplays when the muted attribute is in the DOM, which React doesn't set.
-    video.muted = true;
-    video.setAttribute("muted", "");
-
-    // If autoplay is still blocked (e.g. iPhone Low Power Mode), start on the first touch.
-    const playOnTouch = (): void => {
-      void video.play().catch(() => undefined);
+    const tryPlay = (): void => {
+      if (video.paused && !video.ended) {
+        void video.play().catch(() => undefined);
+      }
     };
 
-    video.play().catch(() => {
-      window.addEventListener("touchstart", playOnTouch, { once: true, passive: true });
-    });
+    tryPlay();
+    // Retry once data has arrived, and on the first tap if autoplay is blocked (e.g. Low Power Mode).
+    // iOS only counts a tap as permission to play on touchend, not touchstart.
+    video.addEventListener("canplay", tryPlay, { once: true });
+    window.addEventListener("touchend", tryPlay, { once: true, passive: true });
+    window.addEventListener("click", tryPlay, { once: true });
 
-    return (): void => window.removeEventListener("touchstart", playOnTouch);
+    return (): void => {
+      video.removeEventListener("canplay", tryPlay);
+      window.removeEventListener("touchend", tryPlay);
+      window.removeEventListener("click", tryPlay);
+    };
   }, [isPreloaderDone]);
 
   return (
@@ -130,7 +145,7 @@ export const HeroSection = (): JSX.Element => {
         </Box>
 
         <Box position="absolute" bottom={{ base: "120px", md: "130px" }} left={6} zIndex={3}>
-          <Text {...introTextProps} color={LIGHT} pl={{ base: "24px", md: "40px" }}>
+          <Text {...introTextProps} color={LIGHT} pl={{ base: 0, md: "40px" }}>
             {t("home:hero.intro.line1")}
           </Text>
           <Text {...introTextProps}>

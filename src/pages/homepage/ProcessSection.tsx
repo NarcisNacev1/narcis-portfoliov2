@@ -57,11 +57,11 @@ const StepCard = ({ step, index }: { step: Step; index: number }): JSX.Element =
       flexShrink={0}
       w={{ base: "100%", md: "360px" }}
       h={{ base: "auto", md: "560px" }}
-      gap={{ base: 12, md: 0 }}
+      gap={{ base: 6, md: 0 }}
       border={`1px solid ${CARD_BORDER}`}
-      p="23px"
+      p={{ base: "20px", md: "23px" }}
     >
-      <Text fontSize="31px" fontWeight={600} letterSpacing="-0.05em" color={GRAY}>
+      <Text fontSize={{ base: "20px", md: "31px" }} fontWeight={600} letterSpacing="-0.05em" color={GRAY}>
         {t("home:process.stepLabel", { number: index + 1 })}
         <Text as="span" color={ACCENT}>
           .
@@ -75,15 +75,22 @@ const StepCard = ({ step, index }: { step: Step; index: number }): JSX.Element =
       >
         <Text
           whiteSpace="pre-line"
-          fontSize="56px"
+          fontSize={{ base: "38px", md: "56px" }}
           fontWeight={600}
           letterSpacing="-0.06em"
-          lineHeight="56px"
+          lineHeight={{ base: "40px", md: "56px" }}
           color={LIGHT}
         >
           {step.title}
         </Text>
-        <Text mt={6} fontSize="23px" fontWeight={500} letterSpacing="-0.03em" lineHeight="26px" color={GRAY}>
+        <Text
+          mt={{ base: 3, md: 6 }}
+          fontSize={{ base: "17px", md: "23px" }}
+          fontWeight={500}
+          letterSpacing="-0.03em"
+          lineHeight={{ base: "24px", md: "26px" }}
+          color={GRAY}
+        >
           {step.body}
         </Text>
       </motion.div>

@@ -93,7 +93,16 @@ const JobRow = ({ job, index, nowLabel }: { job: Job; index: number; nowLabel: s
           </Text>
         </motion.div>
 
-        <Text maxW="520px" fontSize="20px" fontWeight={500} letterSpacing="-0.02em" lineHeight="26px" color={GRAY}>
+        {/* On phones only the current job keeps its description, so the timeline stays short. */}
+        <Text
+          display={{ base: job.current ? "block" : "none", md: "block" }}
+          maxW="520px"
+          fontSize={{ base: "17px", md: "20px" }}
+          fontWeight={500}
+          letterSpacing="-0.02em"
+          lineHeight={{ base: "24px", md: "26px" }}
+          color={GRAY}
+        >
           {job.body}
         </Text>
       </Grid>
@@ -134,7 +143,7 @@ export const ExperienceSection = (): JSX.Element => {
             letterSpacing="-0.6px"
             lineHeight="26px"
             color={GRAY}
-            textIndent="52px"
+            textIndent={{ base: 0, md: "52px" }}
           >
             {t("home:experience.intro")}
           </Text>

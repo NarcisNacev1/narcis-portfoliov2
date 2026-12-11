@@ -1,14 +1,10 @@
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import type { JSX } from "react";
-import { Link } from "react-router-dom";
 
-import { Reveal } from "../../components/common";
 import { useCopy, useI18n } from "../../hooks";
-import { paths } from "../../router/routes/utils";
-import { Icons } from "../../theme/icons";
-import { ACCENT, BG, BORDER, DIM, DIM_LARGE, GRAY, LIGHT } from "../../theme/tokens";
+import { BG, DIM, DIM_LARGE, LIGHT } from "../../theme/tokens";
 
 type AnimatedWordProps = {
   word: string;
@@ -82,46 +78,6 @@ export const AboutSection = (): JSX.Element => {
               <AnimatedWord key={`${word}-${i}`} word={word} index={i} total={words.length} progress={wordProgress} />
             ))}
           </Box>
-
-          <Reveal delay={0.1}>
-            <Flex
-              mt={{ base: 10, md: 14 }}
-              pt={6}
-              borderTop={`1px solid ${BORDER}`}
-              direction={{ base: "column", md: "row" }}
-              justify="space-between"
-              align={{ base: "flex-start", md: "flex-end" }}
-              gap={{ base: 5, md: 8 }}
-            >
-              {about.facts.map(fact => (
-                <Box key={fact.label}>
-                  <Text fontSize="13px" fontWeight={700} letterSpacing="0.06em" textTransform="uppercase" color={DIM}>
-                    ({fact.label})
-                  </Text>
-                  <Text mt={1} fontSize="18px" fontWeight={600} letterSpacing="-0.02em" color={GRAY}>
-                    {fact.value}
-                  </Text>
-                </Box>
-              ))}
-              <Flex
-                as={Link}
-                to={paths.public.about}
-                align="center"
-                gap={2}
-                color={ACCENT}
-                fontSize="15px"
-                fontWeight={700}
-                letterSpacing="0.04em"
-                textTransform="uppercase"
-                whiteSpace="nowrap"
-                transition="opacity 0.2s ease"
-                _hover={{ opacity: 0.75 }}
-              >
-                {t("home:about.moreLink")}
-                <Icon as={Icons.arrowUpRight} boxSize={4} />
-              </Flex>
-            </Flex>
-          </Reveal>
         </Box>
       </Flex>
     </Box>

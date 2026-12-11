@@ -33,7 +33,7 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }): JSX.Ele
       <Text position="absolute" top={0} left={0} color={ACCENT} fontSize="31px" lineHeight="35px">
         &quot;
       </Text>
-      <Text textIndent="47px" fontSize="31px" fontWeight={600} letterSpacing="-0.05em" lineHeight="35px" color={LIGHT}>
+      <Text textIndent={{ base: 0, md: "47px" }} fontSize="31px" fontWeight={600} letterSpacing="-0.05em" lineHeight="35px" color={LIGHT}>
         {testimonial.quote}
       </Text>
     </Box>
@@ -76,7 +76,7 @@ const TestimonialsContent = (): JSX.Element => {
             letterSpacing="-0.06em"
             lineHeight={{ base: "39px", md: "56px" }}
             color={LIGHT}
-            textIndent="107px"
+            textIndent={{ base: 0, md: "107px" }}
           >
             {t("testimonials:heading")}
           </Text>

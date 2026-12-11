@@ -147,7 +147,7 @@ export const PricingSection = (): JSX.Element => {
                 letterSpacing="-0.6px"
                 lineHeight="26px"
                 color={GRAY}
-                textIndent="32px"
+                textIndent={{ base: 0, md: "32px" }}
               >
                 {t("pricing:intro")}
               </Text>

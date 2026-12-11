@@ -16,22 +16,7 @@
   },
   "about": {
     "tag": "(ABOUT)",
-    "statement": "I'm Narcis, a full-stack engineer who turns ideas into fast, thoughtful websites, web apps and tools that people actually enjoy using.",
-    "facts": [
-      {
-        "label": "Now",
-        "value": "Full Stack Engineer at Ignize"
-      },
-      {
-        "label": "Based in",
-        "value": "Skopje, North Macedonia"
-      },
-      {
-        "label": "Freelance",
-        "value": "Open for new projects"
-      }
-    ],
-    "moreLink": "More about me"
+    "statement": "I'm Narcis, a full-stack engineer who turns ideas into fast, thoughtful websites, web apps and tools that people actually enjoy using."
   },
   "whyMe": {
     "tag": "Why me",

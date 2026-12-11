@@ -339,7 +339,7 @@ export const FooterSection = (): JSX.Element => {
                 letterSpacing="-1.5px"
                 lineHeight="24px"
                 color={GRAY}
-                textIndent="40px"
+                textIndent={{ base: 0, md: "40px" }}
               >
                 {t("common:footer.cta.descriptionLine1")}
                 <Box as="br" display={{ base: "none", md: "inline" }} />{" "}

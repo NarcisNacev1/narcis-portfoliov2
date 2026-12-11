@@ -99,10 +99,13 @@ export const BlogSection = (): JSX.Element => {
           </Box>
         </Reveal>
 
+        {/* Phones show only the featured post; the rest are one tap away on the blog page. */}
         {rest.map((post, i) => (
-          <Reveal key={post.title} delay={(i + 1) * 0.1}>
-            <PostCard post={post} />
-          </Reveal>
+          <Box key={post.title} display={{ base: "none", md: "block" }}>
+            <Reveal delay={(i + 1) * 0.1}>
+              <PostCard post={post} />
+            </Reveal>
+          </Box>
         ))}
       </Grid>
     </Box>

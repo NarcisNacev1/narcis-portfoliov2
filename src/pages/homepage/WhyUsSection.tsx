@@ -117,7 +117,7 @@ export const WhyUsSection = (): JSX.Element => {
               letterSpacing="-0.6px"
               lineHeight="26px"
               color={GRAY}
-              textIndent="52px"
+              textIndent={{ base: 0, md: "52px" }}
             >
               {t("home:whyMe.intro")}
             </Text>
@@ -164,7 +164,7 @@ export const WhyUsSection = (): JSX.Element => {
                 &ldquo;
               </Text>
               <Box
-                textIndent="78px"
+                textIndent={{ base: 0, md: "78px" }}
                 fontSize={{ base: "39px", md: "57px" }}
                 fontWeight={700}
                 letterSpacing="-0.06em"
