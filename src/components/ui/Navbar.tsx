@@ -8,6 +8,7 @@ import { useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
 import { BG, CARD_BG, EASE, LIGHT, MAX_W } from "../../theme/tokens";
+import { LanguageToggle } from "../common";
 
 const LOGO_LARGE = 13;
 const LOGO_SMALL = 3.2;
@@ -263,6 +264,9 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
           >
             <AvailabilityBadge />
             <Clock />
+            <Box display={{ base: "none", md: "block" }}>
+              <LanguageToggle />
+            </Box>
 
             <Box
               as={Link}

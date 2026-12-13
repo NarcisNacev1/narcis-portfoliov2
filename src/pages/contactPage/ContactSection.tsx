@@ -1,7 +1,7 @@
 import { Box, Flex, Icon, Input, Text, Textarea } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import type { ChangeEvent, FormEvent, JSX, ReactNode } from "react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { site } from "../../config";
@@ -174,6 +174,28 @@ const Divider = (): JSX.Element => {
 const ContactIntro = (): JSX.Element => {
   const { t } = useI18n();
   const { heading } = useCopy("contact");
+  const headingRef = useRef<HTMLDivElement>(null);
+
+  // Shrink the heading just enough that its widest line fits the column, so long
+  // words (e.g. in Macedonian) never break mid-word.
+  useLayoutEffect(() => {
+    const el = headingRef.current;
+    if (!el) {
+      return;
+    }
+    const fit = (): void => {
+      el.style.setProperty("--fit", "1");
+      const widest = Math.max(
+        ...[...el.querySelectorAll("p")].map((line) => line.scrollWidth)
+      );
+      el.style.setProperty("--fit", String(Math.min(1, el.clientWidth / widest)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    void document.fonts.ready.then(fit);
+    return (): void => observer.disconnect();
+  }, [heading]);
 
   return (
     <Box
@@ -193,8 +215,13 @@ const ContactIntro = (): JSX.Element => {
         </Text>
       </SlotReveal>
       <Box
+        ref={headingRef}
         fontFamily="heading"
-        fontSize={{ base: "56px", md: "110px", [WIDE]: "130px" }}
+        fontSize={{
+          base: "calc(56px * var(--fit, 1))",
+          md: "calc(110px * var(--fit, 1))",
+          [WIDE]: "calc(130px * var(--fit, 1))"
+        }}
         fontWeight={400}
         textTransform="uppercase"
         lineHeight={1.1}
@@ -209,6 +236,7 @@ const ContactIntro = (): JSX.Element => {
             <Text
               m={0}
               color={LIGHT}
+              whiteSpace="nowrap"
             >
               {line}
             </Text>

@@ -1,6 +1,7 @@
 export const typography = {
   fonts: {
-    heading: "'Tusker Grotesk', system-ui, sans-serif",
+    // Tusker has no Cyrillic, so Macedonian headings fall back to Oswald glyph by glyph.
+    heading: "'Tusker Grotesk', 'Oswald', system-ui, sans-serif",
     body: "'Geist', sans-serif",
     mono: "'JetBrains Mono', 'Courier New', monospace"
   },

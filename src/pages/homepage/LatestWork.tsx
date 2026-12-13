@@ -16,7 +16,16 @@ import { useI18n } from "../../hooks";
 import type { TypedT } from "../../i18n/hooks";
 import { paths, workPath } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
-import { BG, DIM, EASE, GRAY, LIGHT, NUMBER_GREY, WIDE } from "../../theme/tokens";
+import {
+  BG,
+  DIM,
+  EASE,
+  GRAY,
+  LIGHT,
+  NUMBER_GREY,
+  PAGE_PAD,
+  WIDE
+} from "../../theme/tokens";
 
 import type { ProjectWithCopy } from "./projects";
 import { useProjects } from "./projects";
@@ -348,7 +357,8 @@ export const LatestWork = (): JSX.Element => {
       />
 
       <Flex
-        justify="center"
+        justify={{ base: "flex-start", md: "center" }}
+        px={{ base: PAGE_PAD.base, md: 0 }}
         pt={20}
         pb={12}
         overflow="visible"
@@ -356,6 +366,7 @@ export const LatestWork = (): JSX.Element => {
         <Box
           position="relative"
           display="inline-block"
+          maxW={{ base: "calc(100% - 2.5rem)", md: "none" }}
         >
           <Text
             fontFamily="heading"

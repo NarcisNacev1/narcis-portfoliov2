@@ -45,6 +45,10 @@
     },
     "tagline": ["Beyond", "Visuals.", "Built with", "Vision."]
   },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch to Macedonian"
+  },
   "menu": {
     "emailLabel": "(EMAIL)",
     "links": {

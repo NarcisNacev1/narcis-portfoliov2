@@ -10,6 +10,7 @@ import { useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
 import { ACCENT, CARD_BORDER, DIM, EASE, LIGHT } from "../../theme/tokens";
+import { LanguageToggle } from "../common";
 
 type NavigationMenuProps = {
   isOpen: boolean;
@@ -319,24 +320,30 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
                   </Text>
                 </Flex>
 
-                <Box
-                  as="button"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  w="44px"
-                  h="44px"
-                  borderRadius="full"
-                  border="1px solid rgba(202, 202, 202, 0.2)"
-                  color={LIGHT}
-                  cursor="pointer"
-                  bg="transparent"
-                  transition="border-color 0.2s ease, color 0.2s ease"
-                  _hover={{ borderColor: "rgba(202, 202, 202, 0.6)", color: "white" }}
-                  onClick={onClose}
+                <Flex
+                  align="center"
+                  gap={3}
                 >
-                  <Icons.close size={20} />
-                </Box>
+                  <LanguageToggle size={44} />
+                  <Box
+                    as="button"
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="center"
+                    w="44px"
+                    h="44px"
+                    borderRadius="full"
+                    border="1px solid rgba(202, 202, 202, 0.2)"
+                    color={LIGHT}
+                    cursor="pointer"
+                    bg="transparent"
+                    transition="border-color 0.2s ease, color 0.2s ease"
+                    _hover={{ borderColor: "rgba(202, 202, 202, 0.6)", color: "white" }}
+                    onClick={onClose}
+                  >
+                    <Icons.close size={20} />
+                  </Box>
+                </Flex>
               </Flex>
 
               <PanelDivider />
