@@ -1,9 +1,4 @@
 {
-  "section": {
-    "tag": "Blog",
-    "title": "Latest insights",
-    "seeAll": "See all"
-  },
   "page": {
     "intro": "Notes on design, motion and building for the web."
   },
@@ -13,70 +8,7 @@
     "moreInsights": "More insights"
   },
   "posts": {
-    "why-clarity-beats-creativity-in-web-design": {
-      "category": "Design Strategy",
-      "date": "Nov 24, 2026",
-      "readTime": "4 min read",
-      "title": "Why Clarity Beats Creativity in Web Design",
-      "excerpt": "Clear beats clever almost every time. Here's how to keep the idea and lose the confusion.",
-      "body": [
-        {
-          "paragraphs": [
-            "Every designer has shipped something clever that nobody understood. A navigation hidden behind an unusual gesture, a headline that only makes sense on the third read, a layout that looks great in a portfolio shot and confuses everyone who actually tries to use it.",
-            "Creativity matters — it's what makes a site memorable. But on the web, clarity is what makes it work. When the two conflict, clarity should win."
-          ]
-        },
-        {
-          "heading": "People scan, they don't read",
-          "paragraphs": [
-            "Visitors give a page a few seconds before deciding whether to stay. In that time they need to answer three questions: what is this, is it for me, and what do I do next? Anything that slows those answers down costs you attention.",
-            "Strong hierarchy, plain-language headings and an obvious primary action do more for a page than any visual flourish."
-          ]
-        },
-        {
-          "heading": "Keep the idea, lose the confusion",
-          "paragraphs": [
-            "Clarity doesn't mean boring. The best sites put their creativity into how things feel — typography, motion, imagery — while keeping structure and wording predictable.",
-            "A useful test: if you removed every animation and image, would the page still make sense? If yes, you've built a clear foundation, and everything creative on top of it is a bonus rather than a crutch."
-          ]
-        }
-      ]
-    },
-    "why-motion-design-makes-your-website-feel-alive": {
-      "category": "Social Media",
-      "date": "Nov 3, 2026",
-      "readTime": "5 min read",
-      "title": "Why Motion Design Makes Your Website Feel Alive",
-      "excerpt": "Motion helps your website feel modern and clear. Here's why it matters and how to use it without overdoing it.",
-      "body": [
-        {
-          "paragraphs": [
-            "Motion is one of the fastest ways to make a website feel modern. A subtle reveal, a button that responds to the cursor, a section that eases into place — these small moments tell visitors the interface is alive and paying attention.",
-            "Used well, motion isn't decoration. It's communication."
-          ]
-        },
-        {
-          "heading": "Motion explains change",
-          "paragraphs": [
-            "When something on screen changes instantly, people have to work out what happened. When it animates, the change explains itself: a menu slides in from where its button lives, a card expands from where you clicked.",
-            "That continuity reduces cognitive load and makes an interface feel easier, even if nothing about its structure has changed."
-          ]
-        },
-        {
-          "heading": "How to avoid overdoing it",
-          "paragraphs": [
-            "Keep durations short — most UI motion lives between 200 and 600 milliseconds. Use one or two easing curves across the whole site so everything feels related. Animate opacity and transforms rather than layout properties so it stays smooth.",
-            "And always respect reduced-motion preferences. Motion should make the experience better for people who want it, never worse for those who don't."
-          ]
-        }
-      ]
-    },
     "what-to-look-for-in-a-premium-website-template": {
-      "category": "Branding",
-      "date": "Oct 13, 2026",
-      "readTime": "4 min read",
-      "title": "What to Look for in a Premium Website Template",
-      "excerpt": "Not all templates are the same. Here's how to spot the ones worth using for your site or brand.",
       "body": [
         {
           "paragraphs": [
@@ -101,7 +33,75 @@
             "The best templates have a strong point of view but a flexible system underneath: consistent spacing, a small set of type styles and colours defined in one place. That's what lets you make it yours instead of looking like everyone else who bought it."
           ]
         }
-      ]
+      ],
+      "category": "Branding",
+      "date": "Oct 13, 2026",
+      "excerpt": "Not all templates are the same. Here's how to spot the ones worth using for your site or brand.",
+      "readTime": "4 min read",
+      "title": "What to Look for in a Premium Website Template"
+    },
+    "why-clarity-beats-creativity-in-web-design": {
+      "body": [
+        {
+          "paragraphs": [
+            "Every designer has shipped something clever that nobody understood. A navigation hidden behind an unusual gesture, a headline that only makes sense on the third read, a layout that looks great in a portfolio shot and confuses everyone who actually tries to use it.",
+            "Creativity matters — it's what makes a site memorable. But on the web, clarity is what makes it work. When the two conflict, clarity should win."
+          ]
+        },
+        {
+          "heading": "People scan, they don't read",
+          "paragraphs": [
+            "Visitors give a page a few seconds before deciding whether to stay. In that time they need to answer three questions: what is this, is it for me, and what do I do next? Anything that slows those answers down costs you attention.",
+            "Strong hierarchy, plain-language headings and an obvious primary action do more for a page than any visual flourish."
+          ]
+        },
+        {
+          "heading": "Keep the idea, lose the confusion",
+          "paragraphs": [
+            "Clarity doesn't mean boring. The best sites put their creativity into how things feel — typography, motion, imagery — while keeping structure and wording predictable.",
+            "A useful test: if you removed every animation and image, would the page still make sense? If yes, you've built a clear foundation, and everything creative on top of it is a bonus rather than a crutch."
+          ]
+        }
+      ],
+      "category": "Design Strategy",
+      "date": "Nov 24, 2026",
+      "excerpt": "Clear beats clever almost every time. Here's how to keep the idea and lose the confusion.",
+      "readTime": "4 min read",
+      "title": "Why Clarity Beats Creativity in Web Design"
+    },
+    "why-motion-design-makes-your-website-feel-alive": {
+      "body": [
+        {
+          "paragraphs": [
+            "Motion is one of the fastest ways to make a website feel modern. A subtle reveal, a button that responds to the cursor, a section that eases into place — these small moments tell visitors the interface is alive and paying attention.",
+            "Used well, motion isn't decoration. It's communication."
+          ]
+        },
+        {
+          "heading": "Motion explains change",
+          "paragraphs": [
+            "When something on screen changes instantly, people have to work out what happened. When it animates, the change explains itself: a menu slides in from where its button lives, a card expands from where you clicked.",
+            "That continuity reduces cognitive load and makes an interface feel easier, even if nothing about its structure has changed."
+          ]
+        },
+        {
+          "heading": "How to avoid overdoing it",
+          "paragraphs": [
+            "Keep durations short — most UI motion lives between 200 and 600 milliseconds. Use one or two easing curves across the whole site so everything feels related. Animate opacity and transforms rather than layout properties so it stays smooth.",
+            "And always respect reduced-motion preferences. Motion should make the experience better for people who want it, never worse for those who don't."
+          ]
+        }
+      ],
+      "category": "Social Media",
+      "date": "Nov 3, 2026",
+      "excerpt": "Motion helps your website feel modern and clear. Here's why it matters and how to use it without overdoing it.",
+      "readTime": "5 min read",
+      "title": "Why Motion Design Makes Your Website Feel Alive"
     }
+  },
+  "section": {
+    "seeAll": "See all",
+    "tag": "Blog",
+    "title": "Latest insights"
   }
 }

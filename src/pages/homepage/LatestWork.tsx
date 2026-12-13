@@ -25,7 +25,11 @@ import { useProjects } from "./projects";
  * Push variant: new content rises from below and pushes the old content out upward.
  * Reversed when scrolling up.
  */
-type PushState = { y: string; opacity: number; transition?: { duration: number; ease: typeof EASE } };
+type PushState = {
+  y: string;
+  opacity: number;
+  transition?: { duration: number; ease: typeof EASE };
+};
 
 const pushVariants = {
   hidden: (dir: 1 | -1): PushState => ({
@@ -101,7 +105,10 @@ const ViewProjectCursor = ({
         }}
       >
         <span>{t("works:latest.viewProject")}</span>
-        <Icon as={Icons.arrowUpRight} boxSize={4} />
+        <Icon
+          as={Icons.arrowUpRight}
+          boxSize={4}
+        />
       </HStack>
     </motion.div>
   );
@@ -133,11 +140,19 @@ const AnimatedPhoto = ({
 
   // Smooth out the raw scroll progress so the scale/radius glide behind the
   // scroll instead of snapping to it instantly.
-  const smoothProgress = useSpring(scrollYProgress, { damping: 30, stiffness: 90, mass: 1 });
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 30,
+    stiffness: 90,
+    mass: 1
+  });
 
   // 0 = entering, 0.5 = centered, 1 = leaving → grow then shrink.
   const scale = useTransform(smoothProgress, [0, 0.5, 1], [0.74, 0.96, 0.74]);
-  const borderRadius = useTransform(smoothProgress, [0, 0.5, 1], ["32px", "14px", "32px"]);
+  const borderRadius = useTransform(
+    smoothProgress,
+    [0, 0.5, 1],
+    ["32px", "14px", "32px"]
+  );
 
   return (
     <Box
@@ -166,7 +181,11 @@ const AnimatedPhoto = ({
           cursor: "none"
         }}
       >
-        <Link to={workPath(project.slug)} aria-label={viewLabel(t, project.name)} style={{ cursor: "none" }}>
+        <Link
+          to={workPath(project.slug)}
+          aria-label={viewLabel(t, project.name)}
+          style={{ cursor: "none" }}
+        >
           <Box
             as="img"
             loading="lazy"
@@ -187,13 +206,26 @@ const AnimatedPhoto = ({
  * Phones get a simple stacked list (image, then number, name and text) instead
  * of the sticky two-column scroll layout, which is too cramped below md.
  */
-const MobileProjectList = ({ projects }: { projects: ProjectWithCopy[] }): JSX.Element => {
+const MobileProjectList = ({
+  projects
+}: {
+  projects: ProjectWithCopy[];
+}): JSX.Element => {
   const { t } = useI18n();
   return (
-    <Flex direction="column" gap={14} px="24px" pb={14} display={{ base: "flex", md: "none" }}>
-      {projects.map(p => (
+    <Flex
+      direction="column"
+      gap={14}
+      px="24px"
+      pb={14}
+      display={{ base: "flex", md: "none" }}
+    >
+      {projects.map((p) => (
         <Box key={p.id}>
-          <Link to={workPath(p.slug)} aria-label={viewLabel(t, p.name)}>
+          <Link
+            to={workPath(p.slug)}
+            aria-label={viewLabel(t, p.name)}
+          >
             <Box
               as="img"
               loading="lazy"
@@ -207,15 +239,38 @@ const MobileProjectList = ({ projects }: { projects: ProjectWithCopy[] }): JSX.E
               style={{ aspectRatio: "4 / 3", objectFit: "cover" }}
             />
           </Link>
-          <Flex align="baseline" gap={3} mt={5} mb={2}>
-            <Text fontFamily="heading" fontSize="2rem" fontWeight={900} color={NUMBER_GREY} lineHeight={1}>
+          <Flex
+            align="baseline"
+            gap={3}
+            mt={5}
+            mb={2}
+          >
+            <Text
+              fontFamily="heading"
+              fontSize="2rem"
+              fontWeight={900}
+              color={NUMBER_GREY}
+              lineHeight={1}
+            >
               {String(p.id).padStart(2, "0")}.
             </Text>
-            <Text fontFamily="body" fontSize="2rem" fontWeight={600} color={LIGHT} lineHeight={1} letterSpacing="-0.06em">
+            <Text
+              fontFamily="body"
+              fontSize="2rem"
+              fontWeight={600}
+              color={LIGHT}
+              lineHeight={1}
+              letterSpacing="-0.06em"
+            >
               {p.name}
             </Text>
           </Flex>
-          <Text fontFamily="body" fontSize="0.95rem" color={GRAY} lineHeight={1.6}>
+          <Text
+            fontFamily="body"
+            fontSize="0.95rem"
+            color={GRAY}
+            lineHeight={1.6}
+          >
             {p.description}
           </Text>
         </Box>
@@ -275,18 +330,33 @@ export const LatestWork = (): JSX.Element => {
       return obs;
     });
 
-    return (): void => observers.forEach(o => o.disconnect());
+    return (): void => observers.forEach((o) => o.disconnect());
   }, []);
 
   const project = projects[activeIndex];
 
   return (
-    <Box ref={sectionRef} position="relative" bg={BG}>
+    <Box
+      ref={sectionRef}
+      position="relative"
+      bg={BG}
+    >
+      <ViewProjectCursor
+        visible={hovering}
+        x={springX}
+        y={springY}
+      />
 
-      <ViewProjectCursor visible={hovering} x={springX} y={springY} />
-
-      <Flex justify="center" pt={20} pb={12} overflow="visible">
-        <Box position="relative" display="inline-block">
+      <Flex
+        justify="center"
+        pt={20}
+        pb={12}
+        overflow="visible"
+      >
+        <Box
+          position="relative"
+          display="inline-block"
+        >
           <Text
             fontFamily="heading"
             fontSize={{ base: "3.6rem", md: "11rem" }}
@@ -323,7 +393,6 @@ export const LatestWork = (): JSX.Element => {
         align="flex-start"
         display={{ base: "none", md: "flex" }}
       >
-
         <Box
           position="sticky"
           top="55px"
@@ -340,8 +409,16 @@ export const LatestWork = (): JSX.Element => {
         >
           <Box>
             {/* Large project number — slot-machine push animation */}
-            <Box position="relative" overflow="hidden" h={{ base: "4rem", md: "8.5rem" }} mb={6}>
-              <AnimatePresence mode="sync" custom={direction}>
+            <Box
+              position="relative"
+              overflow="hidden"
+              h={{ base: "4rem", md: "8.5rem" }}
+              mb={6}
+            >
+              <AnimatePresence
+                mode="sync"
+                custom={direction}
+              >
                 <motion.div
                   key={activeIndex}
                   custom={direction}
@@ -366,9 +443,16 @@ export const LatestWork = (): JSX.Element => {
             </Box>
 
             {/* Nav list — active item line expands and lights up */}
-            <Flex direction="column" gap={4}>
+            <Flex
+              direction="column"
+              gap={4}
+            >
               {projects.map((p, i) => (
-                <Flex key={p.id} align="center" gap={3}>
+                <Flex
+                  key={p.id}
+                  align="center"
+                  gap={3}
+                >
                   <Box
                     h="1.5px"
                     bg={i === activeIndex ? "#fff" : "#444"}
@@ -394,8 +478,15 @@ export const LatestWork = (): JSX.Element => {
           </Box>
 
           {/* Bottom: project name + description — push animation */}
-          <Box position="relative" overflow="hidden" minH={{ base: "200px", md: "140px" }}>
-            <AnimatePresence mode="sync" custom={direction}>
+          <Box
+            position="relative"
+            overflow="hidden"
+            minH={{ base: "200px", md: "140px" }}
+          >
+            <AnimatePresence
+              mode="sync"
+              custom={direction}
+            >
               <motion.div
                 key={activeIndex}
                 custom={direction}
@@ -442,8 +533,15 @@ export const LatestWork = (): JSX.Element => {
         </Box>
       </Flex>
 
-      <Flex justify="center" pb={{ base: 14, md: 32 }}>
-        <PillButton as={Link} to={paths.public.works} label={t("works:latest.moreProjects")} />
+      <Flex
+        justify="center"
+        pb={{ base: 14, md: 32 }}
+      >
+        <PillButton
+          as={Link}
+          to={paths.public.works}
+          label={t("works:latest.moreProjects")}
+        />
       </Flex>
     </Box>
   );

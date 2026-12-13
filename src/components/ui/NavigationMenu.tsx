@@ -1,6 +1,6 @@
 import { Box, Flex, Grid, Text } from "@chakra-ui/react";
-import { AnimatePresence, motion, useAnimation } from "framer-motion";
 import type { Variants } from "framer-motion";
+import { AnimatePresence, motion, useAnimation } from "framer-motion";
 import type { JSX, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -131,7 +131,10 @@ const NavLinkItem = ({ label, to, isActive, onClose }: NavLinkItemProps): JSX.El
             alignItems: "flex-start"
           }}
         >
-          <Flex align="center" gap={3}>
+          <Flex
+            align="center"
+            gap={3}
+          >
             <Text
               fontSize={{ base: "3.5rem", md: "5rem" }}
               fontFamily="heading"
@@ -144,7 +147,15 @@ const NavLinkItem = ({ label, to, isActive, onClose }: NavLinkItemProps): JSX.El
               {label}
             </Text>
             {isActive && (
-              <Box as="span" display="inline-block" w="14px" h="14px" bg={ACCENT} flexShrink={0} mb="4px" />
+              <Box
+                as="span"
+                display="inline-block"
+                w="14px"
+                h="14px"
+                bg={ACCENT}
+                flexShrink={0}
+                mb="4px"
+              />
             )}
           </Flex>
 
@@ -163,7 +174,12 @@ const NavLinkItem = ({ label, to, isActive, onClose }: NavLinkItemProps): JSX.El
         </motion.div>
       </Box>
 
-      <MotionBox variants={LINE_VARIANTS} style={{ transformOrigin: "left" }} h="1px" bg={CARD_BORDER} />
+      <MotionBox
+        variants={LINE_VARIANTS}
+        style={{ transformOrigin: "left" }}
+        h="1px"
+        bg={CARD_BORDER}
+      />
     </MotionBox>
   );
 };
@@ -175,7 +191,13 @@ const NavLinkItem = ({ label, to, isActive, onClose }: NavLinkItemProps): JSX.El
  * @param root0.mb - Bottom margin.
  * @returns The caption element.
  */
-const InfoLabel = ({ children, mb }: { children: ReactNode; mb: number }): JSX.Element => (
+const InfoLabel = ({
+  children,
+  mb
+}: {
+  children: ReactNode;
+  mb: number;
+}): JSX.Element => (
   <Text
     fontFamily="body"
     fontSize="11px"
@@ -196,7 +218,12 @@ const InfoLabel = ({ children, mb }: { children: ReactNode; mb: number }): JSX.E
  * @returns The divider element.
  */
 const PanelDivider = ({ mb }: { mb?: number }): JSX.Element => (
-  <Box h="1px" bg={PANEL_DIVIDER} mx={{ base: -6, md: -10 }} mb={mb} />
+  <Box
+    h="1px"
+    bg={PANEL_DIVIDER}
+    mx={{ base: -6, md: -10 }}
+    mb={mb}
+  />
 );
 
 /**
@@ -259,10 +286,27 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
             animate="visible"
             exit="exit"
           >
-            <Flex direction="column" h="100%" px={{ base: 6, md: 10 }} py={{ base: 6, md: 8 }}>
-              <Flex justify="space-between" align="center" mb={6}>
-                <Flex align="center" gap={2}>
-                  <Box w="12px" h="12px" bg={ACCENT} flexShrink={0} />
+            <Flex
+              direction="column"
+              h="100%"
+              px={{ base: 6, md: 10 }}
+              py={{ base: 6, md: 8 }}
+            >
+              <Flex
+                justify="space-between"
+                align="center"
+                mb={6}
+              >
+                <Flex
+                  align="center"
+                  gap={2}
+                >
+                  <Box
+                    w="12px"
+                    h="12px"
+                    bg={ACCENT}
+                    flexShrink={0}
+                  />
                   <Text
                     fontFamily="body"
                     fontSize="xs"
@@ -305,7 +349,7 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
                 justifyContent="center"
                 pt={4}
               >
-                {NAV_LINKS.map(link => (
+                {NAV_LINKS.map((link) => (
                   <NavLinkItem
                     key={link.key}
                     label={t(`common:menu.links.${link.key}`)}
@@ -318,7 +362,10 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
 
               <MotionBox variants={FOOTER_VARIANTS}>
                 <PanelDivider mb={6} />
-                <Flex direction="column" gap={5}>
+                <Flex
+                  direction="column"
+                  gap={5}
+                >
                   <Box>
                     <InfoLabel mb={1}>{t("common:menu.emailLabel")}</InfoLabel>
                     <Box
@@ -338,8 +385,13 @@ export const NavigationMenu = ({ isOpen, onClose }: NavigationMenuProps): JSX.El
 
                   <Box>
                     <InfoLabel mb={2}>{t("common:menu.socialsLabel")}</InfoLabel>
-                    <Grid templateColumns="repeat(2, auto)" columnGap={10} rowGap={2} w="fit-content">
-                      {site.socials.map(s => (
+                    <Grid
+                      templateColumns="repeat(2, auto)"
+                      columnGap={10}
+                      rowGap={2}
+                      w="fit-content"
+                    >
+                      {site.socials.map((s) => (
                         <Flex
                           key={s.label}
                           as="a"

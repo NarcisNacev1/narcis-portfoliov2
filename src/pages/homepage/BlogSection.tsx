@@ -19,11 +19,24 @@ export const BlogSection = (): JSX.Element => {
   const { t } = useI18n();
   const [featured, ...rest] = useBlogPosts();
   return (
-    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "120px" }}>
+    <Box
+      as="section"
+      bg={BG}
+      px={PAGE_PAD}
+      py={{ base: 14, md: "120px" }}
+    >
       <Reveal>
-        <Flex justify="space-between" align="flex-end" gap={6}>
+        <Flex
+          justify="space-between"
+          align="flex-end"
+          gap={6}
+        >
           <Box position="relative">
-            <Box position="absolute" top="2px" right={{ base: "-10px", md: "-70px" }}>
+            <Box
+              position="absolute"
+              top="2px"
+              right={{ base: "-10px", md: "-70px" }}
+            >
               <SectionTag>{t("blog:section.tag")}</SectionTag>
             </Box>
             <DisplayHeading>{t("blog:section.title")}</DisplayHeading>
@@ -50,12 +63,19 @@ export const BlogSection = (): JSX.Element => {
             _hover={{ borderColor: ACCENT }}
           >
             {t("blog:section.seeAll")}
-            <Icon as={Icons.arrowUpRight} boxSize={4} />
+            <Icon
+              as={Icons.arrowUpRight}
+              boxSize={4}
+            />
           </Flex>
         </Flex>
       </Reveal>
 
-      <Grid templateColumns={{ base: "1fr", md: "534fr 262fr 262fr" }} gap="12px" mt={{ base: 10, md: "31px" }}>
+      <Grid
+        templateColumns={{ base: "1fr", md: "534fr 262fr 262fr" }}
+        gap="12px"
+        mt={{ base: 10, md: "31px" }}
+      >
         <Reveal>
           <Box
             as={Link}
@@ -88,11 +108,28 @@ export const BlogSection = (): JSX.Element => {
               inset={0}
               background="linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 55%)"
             />
-            <Box position="absolute" left="23px" right="23px" bottom="23px">
-              <Text color="#fff" fontSize="18px" fontWeight={500} textTransform="uppercase">
+            <Box
+              position="absolute"
+              left="23px"
+              right="23px"
+              bottom="23px"
+            >
+              <Text
+                color="#fff"
+                fontSize="18px"
+                fontWeight={500}
+                textTransform="uppercase"
+              >
                 {featured.date}
               </Text>
-              <Text mt={3} color="#fff" fontSize="33px" fontWeight={700} letterSpacing="-0.05em" lineHeight="36px">
+              <Text
+                mt={3}
+                color="#fff"
+                fontSize="33px"
+                fontWeight={700}
+                letterSpacing="-0.05em"
+                lineHeight="36px"
+              >
                 {featured.title}
               </Text>
             </Box>
@@ -101,7 +138,10 @@ export const BlogSection = (): JSX.Element => {
 
         {/* Phones show only the featured post; the rest are one tap away on the blog page. */}
         {rest.map((post, i) => (
-          <Box key={post.title} display={{ base: "none", md: "block" }}>
+          <Box
+            key={post.title}
+            display={{ base: "none", md: "block" }}
+          >
             <Reveal delay={(i + 1) * 0.1}>
               <PostCard post={post} />
             </Reveal>

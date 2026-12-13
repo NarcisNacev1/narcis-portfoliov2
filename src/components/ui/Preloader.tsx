@@ -60,11 +60,20 @@ export const Preloader = (): JSX.Element => {
         animate={
           slideUp
             ? { opacity: 0, y: -40, transition: { duration: 0.6, ease: EASE } }
-            : { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 } }
+            : {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }
+              }
         }
         style={{ position: "relative", display: "inline-block" }}
       >
-        <Heading fontSize={{ base: "3.5rem", md: "5.5rem", lg: "7rem" }} color={INK} lineHeight={1} fontWeight={700}>
+        <Heading
+          fontSize={{ base: "3.5rem", md: "5.5rem", lg: "7rem" }}
+          color={INK}
+          lineHeight={1}
+          fontWeight={700}
+        >
           {t("common:brand.name")}
         </Heading>
         <Icon

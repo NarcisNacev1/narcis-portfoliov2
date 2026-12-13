@@ -31,14 +31,14 @@
       "works": "Works"
     },
     "newsletter": {
+      "error": "Couldn't subscribe. Try again?",
       "mailBody": "Please add {{email}} to the newsletter.",
       "mailSubject": "Newsletter",
       "placeholder": "Enter email address",
-      "submit": "Subscribe",
-      "title": "Sign up for my newsletter to get latest insights and updates",
       "sending": "Subscribing…",
       "sent": "Subscribed. Thanks!",
-      "error": "Couldn't subscribe. Try again?"
+      "submit": "Subscribe",
+      "title": "Sign up for my newsletter to get latest insights and updates"
     },
     "socials": {
       "title": "(Socials)"

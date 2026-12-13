@@ -1,7 +1,13 @@
 import type { TextProps } from "@chakra-ui/react";
 import { Box, Flex, HStack, Icon, Text, useBreakpointValue } from "@chakra-ui/react";
 import type { MotionProps, MotionValue } from "framer-motion";
-import { motion, useAnimationFrame, useMotionValue, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useTransform
+} from "framer-motion";
 import type { JSX, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
@@ -53,7 +59,6 @@ const introTextProps: TextProps = {
   lineHeight: { base: "24px", md: "32px" }
 };
 
-
 /** Small uppercase label used for the viewfinder overlay on phones. */
 const hudTextProps: TextProps = {
   fontSize: "10px",
@@ -73,7 +78,11 @@ const FRAME_RADIUS = "20px";
  * @param root0.corner - Which corner of the frame it sits in.
  * @returns The corner bracket.
  */
-const CornerBracket = ({ corner }: { corner: "tl" | "tr" | "bl" | "br" }): JSX.Element => {
+const CornerBracket = ({
+  corner
+}: {
+  corner: "tl" | "tr" | "bl" | "br";
+}): JSX.Element => {
   const top = corner[0] === "t";
   const left = corner[1] === "l";
   const edge = "2px solid rgba(255,255,255,0.75)";
@@ -101,13 +110,22 @@ const CornerBracket = ({ corner }: { corner: "tl" | "tr" | "bl" | "br" }): JSX.E
  */
 const Timecode = (): JSX.Element => {
   const text = useMotionValue("00:00:00:00");
-  useAnimationFrame(time => {
+  useAnimationFrame((time) => {
     const frames = Math.floor(time / 40);
     const pad = (n: number): string => String(n).padStart(2, "0");
     const secs = Math.floor(frames / 25);
-    text.set(`${pad(Math.floor(secs / 3600))}:${pad(Math.floor(secs / 60) % 60)}:${pad(secs % 60)}:${pad(frames % 25)}`);
+    text.set(
+      `${pad(Math.floor(secs / 3600))}:${pad(Math.floor(secs / 60) % 60)}:${pad(secs % 60)}:${pad(frames % 25)}`
+    );
   });
-  return <Text as={motion.span} {...hudTextProps}>{text as unknown as ReactNode}</Text>;
+  return (
+    <Text
+      as={motion.span}
+      {...hudTextProps}
+    >
+      {text as unknown as ReactNode}
+    </Text>
+  );
 };
 
 /**
@@ -125,7 +143,12 @@ const riseIn = (index: number, show: boolean): MotionProps => ({
 const FRAME_CLOSED = `inset(49% 0% 49% 0% round ${FRAME_RADIUS})`;
 const FRAME_OPEN = `inset(0% 0% 0% 0% round ${FRAME_RADIUS})`;
 
-const TAGLINE_MOBILE: TextProps = { fontSize: "34px", fontWeight: 600, letterSpacing: "-1.6px", lineHeight: "36px" };
+const TAGLINE_MOBILE: TextProps = {
+  fontSize: "34px",
+  fontWeight: 600,
+  letterSpacing: "-1.6px",
+  lineHeight: "36px"
+};
 
 type MobileHeroProps = {
   video: JSX.Element;
@@ -150,9 +173,25 @@ const MobileHero = ({ video, isReady, scale, opacity }: MobileHeroProps): JSX.El
   const { hud } = hero;
 
   return (
-    <Box position="sticky" top={0} h="100svh" overflow="hidden" zIndex={1} bg={BG}>
-      <motion.div style={{ height: "100%", scale, opacity, transformOrigin: "center top" }}>
-        <Flex direction="column" h="100%" px={4} pt="108px" pb={5} gap={4}>
+    <Box
+      position="sticky"
+      top={0}
+      h="100svh"
+      overflow="hidden"
+      zIndex={1}
+      bg={BG}
+    >
+      <motion.div
+        style={{ height: "100%", scale, opacity, transformOrigin: "center top" }}
+      >
+        <Flex
+          direction="column"
+          h="100%"
+          px={4}
+          pt="108px"
+          pb={5}
+          gap={4}
+        >
           {/* The frame opens from a thin slit, like an eyelid, once the preloader is gone. */}
           <motion.div
             style={{
@@ -182,7 +221,14 @@ const MobileHero = ({ video, isReady, scale, opacity }: MobileHeroProps): JSX.El
             <CornerBracket corner="bl" />
             <CornerBracket corner="br" />
 
-            <Flex position="absolute" top="20px" left="40px" right="40px" justify="space-between" zIndex={3}>
+            <Flex
+              position="absolute"
+              top="20px"
+              left="40px"
+              right="40px"
+              justify="space-between"
+              zIndex={3}
+            >
               <HStack gap="6px">
                 <motion.div
                   style={{ width: 7, height: 7, borderRadius: "50%", background: ACCENT }}
@@ -205,25 +251,59 @@ const MobileHero = ({ video, isReady, scale, opacity }: MobileHeroProps): JSX.El
             >
               <Box>
                 <Text {...hudTextProps}>{hud.name}</Text>
-                <Text {...hudTextProps} color={GRAY}>{hud.role}</Text>
+                <Text
+                  {...hudTextProps}
+                  color={GRAY}
+                >
+                  {hud.role}
+                </Text>
               </Box>
-              <Text {...hudTextProps} color={GRAY}>{hud.location}</Text>
+              <Text
+                {...hudTextProps}
+                color={GRAY}
+              >
+                {hud.location}
+              </Text>
             </Flex>
           </motion.div>
 
           <motion.div {...riseIn(0, isReady)}>
-            <Text {...TAGLINE_MOBILE} color={GRAY}>
+            <Text
+              {...TAGLINE_MOBILE}
+              color={GRAY}
+            >
               {hero.taglineLines[0]} {hero.taglineLines[1]}
             </Text>
-            <Text {...TAGLINE_MOBILE} color={LIGHT}>
-              {hero.taglineLines[2]} <Text as="span" color={ACCENT}>{hero.taglineLines[3]}</Text>
+            <Text
+              {...TAGLINE_MOBILE}
+              color={LIGHT}
+            >
+              {hero.taglineLines[2]}{" "}
+              <Text
+                as="span"
+                color={ACCENT}
+              >
+                {hero.taglineLines[3]}
+              </Text>
             </Text>
           </motion.div>
 
           <motion.div {...riseIn(1, isReady)}>
-            <Text fontSize="17px" fontWeight={600} letterSpacing="-0.5px" lineHeight="22px" color={LIGHT} maxW="340px">
+            <Text
+              fontSize="17px"
+              fontWeight={600}
+              letterSpacing="-0.5px"
+              lineHeight="22px"
+              color={LIGHT}
+              maxW="340px"
+            >
               {t("home:hero.intro.line1")} {t("home:hero.intro.line2")}
-              <Text as="span" color={DIM}>{t("home:hero.intro.line2Muted")} {t("home:hero.intro.line3")}</Text>
+              <Text
+                as="span"
+                color={DIM}
+              >
+                {t("home:hero.intro.line2Muted")} {t("home:hero.intro.line3")}
+              </Text>
             </Text>
           </motion.div>
 
@@ -249,7 +329,12 @@ const MobileHero = ({ video, isReady, scale, opacity }: MobileHeroProps): JSX.El
               sx={startProjectSx}
             >
               <span>{t("home:hero.cta")}</span>
-              <Icon as={Icons.arrowUpRight} boxSize={5} position="relative" zIndex={1} />
+              <Icon
+                as={Icons.arrowUpRight}
+                boxSize={5}
+                position="relative"
+                zIndex={1}
+              />
             </Flex>
           </motion.div>
         </Flex>
@@ -271,11 +356,13 @@ export const HeroSection = (): JSX.Element => {
   const isPreloaderDone = usePreloaderStore((state) => state.isDone);
   const isMobile = useBreakpointValue({ base: true, md: false }, { ssr: false }) ?? false;
 
-  const heroScale = useTransform(scrollY, v =>
-    1 - Math.min(v / window.innerHeight, 1) * 0.08
+  const heroScale = useTransform(
+    scrollY,
+    (v) => 1 - Math.min(v / window.innerHeight, 1) * 0.08
   );
-  const heroOpacity = useTransform(scrollY, v =>
-    1 - Math.min(v / (window.innerHeight * 0.75), 1)
+  const heroOpacity = useTransform(
+    scrollY,
+    (v) => 1 - Math.min(v / (window.innerHeight * 0.75), 1)
   );
 
   // iOS Safari only autoplays when the muted attribute is in the DOM, which React doesn't set.
@@ -348,7 +435,14 @@ export const HeroSection = (): JSX.Element => {
   }
 
   return (
-    <Box position="sticky" top={0} h="100vh" overflow="hidden" zIndex={1} bg={HERO_BG}>
+    <Box
+      position="sticky"
+      top={0}
+      h="100vh"
+      overflow="hidden"
+      zIndex={1}
+      bg={HERO_BG}
+    >
       <motion.div
         style={{
           position: "relative",
@@ -361,21 +455,55 @@ export const HeroSection = (): JSX.Element => {
       >
         {video}
 
-        <Box position="absolute" top={{ base: "140px", md: "150px" }} right={6} zIndex={3} textAlign="right">
+        <Box
+          position="absolute"
+          top={{ base: "140px", md: "150px" }}
+          right={6}
+          zIndex={3}
+          textAlign="right"
+        >
           {hero.taglineLines.map((line, i) => (
-            <Text key={line} {...taglineTextProps} color={TAGLINE_COLORS[i]}>{line}</Text>
+            <Text
+              key={line}
+              {...taglineTextProps}
+              color={TAGLINE_COLORS[i]}
+            >
+              {line}
+            </Text>
           ))}
         </Box>
 
-        <Box position="absolute" bottom={{ base: "120px", md: "130px" }} left={6} zIndex={3}>
-          <Text {...introTextProps} color={LIGHT} pl={{ base: 0, md: "40px" }}>
+        <Box
+          position="absolute"
+          bottom={{ base: "120px", md: "130px" }}
+          left={6}
+          zIndex={3}
+        >
+          <Text
+            {...introTextProps}
+            color={LIGHT}
+            pl={{ base: 0, md: "40px" }}
+          >
             {t("home:hero.intro.line1")}
           </Text>
           <Text {...introTextProps}>
-            <Text as="span" color={LIGHT}>{t("home:hero.intro.line2")}</Text>
-            <Text as="span" color={DIM}>{t("home:hero.intro.line2Muted")}</Text>
+            <Text
+              as="span"
+              color={LIGHT}
+            >
+              {t("home:hero.intro.line2")}
+            </Text>
+            <Text
+              as="span"
+              color={DIM}
+            >
+              {t("home:hero.intro.line2Muted")}
+            </Text>
           </Text>
-          <Text {...introTextProps} color={DIM}>
+          <Text
+            {...introTextProps}
+            color={DIM}
+          >
             {t("home:hero.intro.line3")}
           </Text>
         </Box>
@@ -403,9 +531,17 @@ export const HeroSection = (): JSX.Element => {
           display="inline-block"
           sx={startProjectSx}
         >
-          <HStack as="span" gap={2} align="center">
+          <HStack
+            as="span"
+            gap={2}
+            align="center"
+          >
             <span>{t("home:hero.cta")}</span>
-            <Icon as={Icons.arrowUpRight} ml={6} boxSize={5} />
+            <Icon
+              as={Icons.arrowUpRight}
+              ml={6}
+              boxSize={5}
+            />
           </HStack>
         </Box>
       </motion.div>

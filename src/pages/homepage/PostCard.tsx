@@ -53,7 +53,12 @@ export const PostCard = ({ post }: { post: BlogPostWithCopy }): JSX.Element => (
     textDecoration="none"
   >
     <Box>
-      <Box position="relative" h="214px" borderRadius="5px" overflow="hidden">
+      <Box
+        position="relative"
+        h="214px"
+        borderRadius="5px"
+        overflow="hidden"
+      >
         <CategoryPill label={post.category} />
         <Box
           as="img"
@@ -68,15 +73,39 @@ export const PostCard = ({ post }: { post: BlogPostWithCopy }): JSX.Element => (
           style={{ objectFit: "cover" }}
         />
       </Box>
-      <Text px="5px" mt={4} color={LIGHT} fontSize="18px" fontWeight={500} textTransform="uppercase">
+      <Text
+        px="5px"
+        mt={4}
+        color={LIGHT}
+        fontSize="18px"
+        fontWeight={500}
+        textTransform="uppercase"
+      >
         {post.date}
       </Text>
     </Box>
-    <Box px="5px" pb="5px" mt={6}>
-      <Text color="#fff" fontSize="26px" fontWeight={700} letterSpacing="-0.05em" lineHeight="26px">
+    <Box
+      px="5px"
+      pb="5px"
+      mt={6}
+    >
+      <Text
+        color="#fff"
+        fontSize="26px"
+        fontWeight={700}
+        letterSpacing="-0.05em"
+        lineHeight="26px"
+      >
         {post.title}
       </Text>
-      <Text mt={3} color={GRAY} fontSize="18px" fontWeight={500} lineHeight="21px" noOfLines={2}>
+      <Text
+        mt={3}
+        color={GRAY}
+        fontSize="18px"
+        fontWeight={500}
+        lineHeight="21px"
+        noOfLines={2}
+      >
         {post.excerpt}
       </Text>
     </Box>

@@ -10,7 +10,13 @@ import { DIM } from "../../theme/tokens";
  * @returns The tag element.
  */
 export const SectionTag = ({ children }: { children: ReactNode }): JSX.Element => (
-  <Text fontSize="14px" fontWeight={700} letterSpacing="0.04em" color={DIM} textTransform="uppercase">
+  <Text
+    fontSize="14px"
+    fontWeight={700}
+    letterSpacing="0.04em"
+    color={DIM}
+    textTransform="uppercase"
+  >
     ({children})
   </Text>
 );

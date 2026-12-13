@@ -1,7 +1,7 @@
 {
-  "heading": "FAQ",
-  "contactPrompt": "Got specific questions?",
   "contactLink": "Contact Me",
+  "contactPrompt": "Got specific questions?",
+  "heading": "FAQ",
   "items": [
     {
       "question": "What's your typical process for a new project?",

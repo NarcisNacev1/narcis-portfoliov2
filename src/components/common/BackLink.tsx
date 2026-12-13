@@ -27,7 +27,11 @@ export const BackLink = ({ to, label }: { to: string; label: string }): JSX.Elem
     transition="color 0.2s ease"
     _hover={{ color: ACCENT }}
   >
-    <Icon as={Icons.arrowUpRight} boxSize={3} transform="rotate(-135deg)" />
+    <Icon
+      as={Icons.arrowUpRight}
+      boxSize={3}
+      transform="rotate(-135deg)"
+    />
     {label}
   </Flex>
 );

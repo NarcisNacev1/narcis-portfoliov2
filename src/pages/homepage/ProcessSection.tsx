@@ -26,7 +26,11 @@ const HeadingLine = ({ text, delay }: { text: string; delay: number }): JSX.Elem
   const inView = useInView(maskRef, { once: true, amount: 0.3 });
 
   return (
-    <Box ref={maskRef} overflow="hidden" display="block">
+    <Box
+      ref={maskRef}
+      overflow="hidden"
+      display="block"
+    >
       <motion.span
         style={{ display: "block" }}
         initial={{ y: "105%" }}
@@ -61,9 +65,17 @@ const StepCard = ({ step, index }: { step: Step; index: number }): JSX.Element =
       border={`1px solid ${CARD_BORDER}`}
       p={{ base: "20px", md: "23px" }}
     >
-      <Text fontSize={{ base: "20px", md: "31px" }} fontWeight={600} letterSpacing="-0.05em" color={GRAY}>
+      <Text
+        fontSize={{ base: "20px", md: "31px" }}
+        fontWeight={600}
+        letterSpacing="-0.05em"
+        color={GRAY}
+      >
         {t("home:process.stepLabel", { number: index + 1 })}
-        <Text as="span" color={ACCENT}>
+        <Text
+          as="span"
+          color={ACCENT}
+        >
           .
         </Text>
       </Text>
@@ -110,7 +122,10 @@ export const ProcessSection = (): JSX.Element => {
   const rowRef = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"]
+  });
   const x = useTransform(scrollYProgress, [0, 1], [0, -shift]);
 
   // Distance the row must travel so its last card ends flush with the viewport's right edge (desktop only).
@@ -118,7 +133,16 @@ export const ProcessSection = (): JSX.Element => {
     const measure = (): void => {
       const row = rowRef.current;
       const isDesktop = globalThis.matchMedia(DESKTOP_QUERY).matches;
-      setShift(row && isDesktop ? Math.max(0, row.scrollWidth - (sectionRef.current?.clientWidth ?? globalThis.innerWidth) + RIGHT_GUTTER) : 0);
+      setShift(
+        row && isDesktop
+          ? Math.max(
+              0,
+              row.scrollWidth -
+                (sectionRef.current?.clientWidth ?? globalThis.innerWidth) +
+                RIGHT_GUTTER
+            )
+          : 0
+      );
     };
     measure();
     globalThis.addEventListener("resize", measure);
@@ -126,7 +150,13 @@ export const ProcessSection = (): JSX.Element => {
   }, []);
 
   return (
-    <Box as="section" ref={sectionRef} position="relative" bg={BG} h={{ base: "auto", md: "270vh" }}>
+    <Box
+      as="section"
+      ref={sectionRef}
+      position="relative"
+      bg={BG}
+      h={{ base: "auto", md: "270vh" }}
+    >
       <Flex
         position={{ base: "static", md: "sticky" }}
         top={0}
@@ -136,8 +166,15 @@ export const ProcessSection = (): JSX.Element => {
         px={{ base: "24px", md: 0 }}
         py={{ base: 14, md: 0 }}
       >
-        <motion.div ref={rowRef} style={{ x, flexShrink: 0, width: "100%" }}>
-          <Flex direction={{ base: "column", md: "row" }} pl={{ md: "23px" }} w={{ md: "max-content" }}>
+        <motion.div
+          ref={rowRef}
+          style={{ x, flexShrink: 0, width: "100%" }}
+        >
+          <Flex
+            direction={{ base: "column", md: "row" }}
+            pl={{ md: "23px" }}
+            w={{ md: "max-content" }}
+          >
             <Box
               position="relative"
               w={{ md: "565px" }}
@@ -149,7 +186,11 @@ export const ProcessSection = (): JSX.Element => {
             >
               <DisplayHeading>
                 {process.headingLines.map((line, i) => (
-                  <HeadingLine key={line} text={line} delay={i * 0.12} />
+                  <HeadingLine
+                    key={line}
+                    text={line}
+                    delay={i * 0.12}
+                  />
                 ))}
               </DisplayHeading>
               <Box
@@ -162,9 +203,16 @@ export const ProcessSection = (): JSX.Element => {
                 <SectionTag>{t("home:process.tag")}</SectionTag>
               </Box>
             </Box>
-            <Flex direction={{ base: "column", md: "row" }} gap={{ base: 3, md: 0 }}>
+            <Flex
+              direction={{ base: "column", md: "row" }}
+              gap={{ base: 3, md: 0 }}
+            >
               {process.steps.map((step, i) => (
-                <StepCard key={step.title} step={step} index={i} />
+                <StepCard
+                  key={step.title}
+                  step={step}
+                  index={i}
+                />
               ))}
             </Flex>
           </Flex>

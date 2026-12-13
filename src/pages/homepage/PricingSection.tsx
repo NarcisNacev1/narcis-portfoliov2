@@ -6,7 +6,17 @@ import { Link } from "react-router-dom";
 import { DisplayHeading, Reveal } from "../../components/common";
 import { useCopy, useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
-import { ACCENT, BG, BORDER, CARD_BG, CARD_BORDER, GRAY, LIGHT, PAGE_PAD, WIDE } from "../../theme/tokens";
+import {
+  ACCENT,
+  BG,
+  BORDER,
+  CARD_BG,
+  CARD_BORDER,
+  GRAY,
+  LIGHT,
+  PAGE_PAD,
+  WIDE
+} from "../../theme/tokens";
 
 /*
  * Intro prices while I build up my first reviews. Change the numbers here;
@@ -75,25 +85,62 @@ const PlanCard = ({ plan }: { plan: Plan }): JSX.Element => {
       borderRadius="8px"
       p="23px"
     >
-      <Flex align="baseline" gap={3}>
-        <Text color={LIGHT} fontSize="36px" fontWeight={600} letterSpacing="-0.05em">
+      <Flex
+        align="baseline"
+        gap={3}
+      >
+        <Text
+          color={LIGHT}
+          fontSize="36px"
+          fontWeight={600}
+          letterSpacing="-0.05em"
+        >
           {copy.name}
         </Text>
         {plan.popular && (
-          <Text color={ACCENT} fontSize="17px" fontWeight={500} textTransform="uppercase">
+          <Text
+            color={ACCENT}
+            fontSize="17px"
+            fontWeight={500}
+            textTransform="uppercase"
+          >
             {t("pricing:popular")}
           </Text>
         )}
       </Flex>
-      <Text mt={1} color={GRAY} fontSize="18px" fontWeight={500}>
+      <Text
+        mt={1}
+        color={GRAY}
+        fontSize="18px"
+        fontWeight={500}
+      >
         {copy.blurb}
       </Text>
-      <Box my={5} h="1px" bg={CARD_BORDER} />
+      <Box
+        my={5}
+        h="1px"
+        bg={CARD_BORDER}
+      />
 
-      <Flex direction="column" gap="8px" flex={1} mt={3}>
-        {copy.features.map(feature => (
-          <Flex key={feature} gap={3} color={LIGHT} fontSize="26px" fontWeight={500} letterSpacing="-0.05em">
-            <Text as="span" color={ACCENT}>
+      <Flex
+        direction="column"
+        gap="8px"
+        flex={1}
+        mt={3}
+      >
+        {copy.features.map((feature) => (
+          <Flex
+            key={feature}
+            gap={3}
+            color={LIGHT}
+            fontSize="26px"
+            fontWeight={500}
+            letterSpacing="-0.05em"
+          >
+            <Text
+              as="span"
+              color={ACCENT}
+            >
               +
             </Text>
             {feature}
@@ -101,19 +148,44 @@ const PlanCard = ({ plan }: { plan: Plan }): JSX.Element => {
         ))}
       </Flex>
 
-      <Flex align="baseline" mt={8} mb={5} color={LIGHT} lineHeight={1} letterSpacing="-0.05em">
-        <Text color={GRAY} fontSize="26px" alignSelf="flex-start" mt={1}>
+      <Flex
+        align="baseline"
+        mt={8}
+        mb={5}
+        color={LIGHT}
+        lineHeight={1}
+        letterSpacing="-0.05em"
+      >
+        <Text
+          color={GRAY}
+          fontSize="26px"
+          alignSelf="flex-start"
+          mt={1}
+        >
           {CURRENCY}
         </Text>
-        <Text fontSize="73px" fontWeight={700} color={LIGHT}>
+        <Text
+          fontSize="73px"
+          fontWeight={700}
+          color={LIGHT}
+        >
           {plan.price}
         </Text>
-        <Text color={GRAY} fontSize="23px" fontWeight={500}>
+        <Text
+          color={GRAY}
+          fontSize="23px"
+          fontWeight={500}
+        >
           {t("pricing:perProject")}
         </Text>
       </Flex>
 
-      <OutlineLink label={t("pricing:bookCta")} h="65px" border={`1px solid ${BORDER}`} bg={BOOK_BUTTON_BG} />
+      <OutlineLink
+        label={t("pricing:bookCta")}
+        h="65px"
+        border={`1px solid ${BORDER}`}
+        bg={BOOK_BUTTON_BG}
+      />
     </Flex>
   );
 };
@@ -126,8 +198,16 @@ export const PricingSection = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <Box as="section" bg={BG} px={PAGE_PAD} py={{ base: 14, md: "156px" }}>
-      <Flex direction={{ base: "column", md: "row" }} gap={{ base: 12, md: "17px" }}>
+    <Box
+      as="section"
+      bg={BG}
+      px={PAGE_PAD}
+      py={{ base: 14, md: "156px" }}
+    >
+      <Flex
+        direction={{ base: "column", md: "row" }}
+        gap={{ base: 12, md: "17px" }}
+      >
         <Reveal>
           <Flex
             direction="column"
@@ -163,17 +243,41 @@ export const PricingSection = (): JSX.Element => {
                 fontSize="18px"
                 fontWeight={700}
               >
-                <Box w="8px" h="8px" borderRadius="full" bg={ACCENT} flexShrink={0} />
+                <Box
+                  w="8px"
+                  h="8px"
+                  borderRadius="full"
+                  bg={ACCENT}
+                  flexShrink={0}
+                />
                 {t("pricing:introNote")}
               </Flex>
             </Box>
 
-            <Flex align="center" justify="space-between" gap={4} borderTop={`1px solid ${BORDER}`} pt={6}>
+            <Flex
+              align="center"
+              justify="space-between"
+              gap={4}
+              borderTop={`1px solid ${BORDER}`}
+              pt={6}
+            >
               <Box>
-                <Text color={LIGHT} fontSize="31px" fontWeight={700} letterSpacing="-0.05em">
+                <Text
+                  color={LIGHT}
+                  fontSize="31px"
+                  fontWeight={700}
+                  letterSpacing="-0.05em"
+                >
                   {t("pricing:custom.title")}
                 </Text>
-                <Text mt={1} color={GRAY} fontSize="18px" fontWeight={500} lineHeight="22px" maxW="221px">
+                <Text
+                  mt={1}
+                  color={GRAY}
+                  fontSize="18px"
+                  fontWeight={500}
+                  lineHeight="22px"
+                  maxW="221px"
+                >
                   {t("pricing:custom.text")}
                 </Text>
               </Box>
@@ -189,7 +293,10 @@ export const PricingSection = (): JSX.Element => {
         </Reveal>
 
         {PLANS.map((plan, i) => (
-          <Reveal key={plan.id} delay={(i + 1) * 0.1}>
+          <Reveal
+            key={plan.id}
+            delay={(i + 1) * 0.1}
+          >
             <PlanCard plan={plan} />
           </Reveal>
         ))}

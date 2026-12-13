@@ -40,7 +40,9 @@ export const publicRoutes: RouteObject[] = [
   },
   {
     path: paths.public.workDetail,
-    lazy: lazyPage(async () => (await import("../../pages/workDetailPage")).WorkDetailPage)
+    lazy: lazyPage(
+      async () => (await import("../../pages/workDetailPage")).WorkDetailPage
+    )
   },
   {
     path: paths.public.about,

@@ -22,7 +22,10 @@ export const WaitlistPage = (): JSX.Element => {
     e.preventDefault();
     if (status === "sending" || joined) return;
     // escapeValue: false keeps the typed address verbatim.
-    const message = t("waitlist:form.mailBody", { email, interpolation: { escapeValue: false } });
+    const message = t("waitlist:form.mailBody", {
+      email,
+      interpolation: { escapeValue: false }
+    });
     if (await send({ subject: t("waitlist:form.mailSubject"), email, message })) {
       setJoined(true);
       setEmail("");
@@ -63,12 +66,19 @@ export const WaitlistPage = (): JSX.Element => {
         style={{
           objectFit: "cover",
           // eslint-disable-next-line @typescript-eslint/naming-convention -- vendor-prefixed CSS-in-JS key
-          WebkitMaskImage: "radial-gradient(ellipse at center, black 20%, transparent 70%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at center, black 20%, transparent 70%)",
           maskImage: "radial-gradient(ellipse at center, black 20%, transparent 70%)"
         }}
       />
 
-      <Flex position="relative" direction="column" align="center" textAlign="center" maxW="760px">
+      <Flex
+        position="relative"
+        direction="column"
+        align="center"
+        textAlign="center"
+        maxW="760px"
+      >
         <Reveal>
           <SectionTag>{t("waitlist:tag")}</SectionTag>
           <Text
@@ -119,7 +129,9 @@ export const WaitlistPage = (): JSX.Element => {
               aria-label={t("waitlist:form.emailAriaLabel")}
               placeholder={t("waitlist:form.placeholder")}
               value={email}
-              onChange={(e: ChangeEvent<HTMLInputElement>): void => setEmail(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>): void =>
+                setEmail(e.target.value)
+              }
               flex={1}
               minW={0}
               px={5}
@@ -147,7 +159,13 @@ export const WaitlistPage = (): JSX.Element => {
               {t("waitlist:form.submit")}
             </Box>
           </Flex>
-          <Text mt={4} minH="20px" color={joined || status === "error" ? ACCENT : DIM} fontSize="14px" fontWeight={600}>
+          <Text
+            mt={4}
+            minH="20px"
+            color={joined || status === "error" ? ACCENT : DIM}
+            fontSize="14px"
+            fontWeight={600}
+          >
             {hint}
           </Text>
         </Reveal>

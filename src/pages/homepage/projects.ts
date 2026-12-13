@@ -77,7 +77,7 @@ export const PROJECTS: Project[] = [
  * @returns The matching project, if any.
  */
 export const findProject = (slug: string | undefined): Project | undefined =>
-  PROJECTS.find(project => project.slug === slug);
+  PROJECTS.find((project) => project.slug === slug);
 
 /**
  * Every project merged with its text in the active language, in display order.
@@ -86,7 +86,7 @@ export const findProject = (slug: string | undefined): Project | undefined =>
 export function useProjects(): ProjectWithCopy[] {
   const copy = useCopy("works");
   return useMemo(
-    () => PROJECTS.map(project => ({ ...project, ...copy.projects[project.slug] })),
+    () => PROJECTS.map((project) => ({ ...project, ...copy.projects[project.slug] })),
     [copy]
   );
 }

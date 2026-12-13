@@ -80,7 +80,11 @@ const FAQItem = ({
       /* eslint-disable-next-line @typescript-eslint/naming-convention -- nested selector key, not a style prop */
       sx={{ "&:hover .faq-question": { color: "#fff" } }}
     >
-      <Flex justify="space-between" align="center" gap={4}>
+      <Flex
+        justify="space-between"
+        align="center"
+        gap={4}
+      >
         <Text
           className="faq-question"
           fontWeight={600}
@@ -104,7 +108,13 @@ const FAQItem = ({
             transition={{ duration: 0.6, ease: EASE }}
             style={{ overflow: "hidden" }}
           >
-            <Text mt={5} color={GRAY} fontSize={{ base: "16px", md: "18px" }} fontWeight={500} lineHeight={1.4}>
+            <Text
+              mt={5}
+              color={GRAY}
+              fontSize={{ base: "16px", md: "18px" }}
+              fontWeight={500}
+              lineHeight={1.4}
+            >
               {answer}
             </Text>
           </motion.div>
@@ -155,8 +165,10 @@ export const FAQSection = (): JSX.Element => {
           objectFit: "cover",
           objectPosition: "center",
           // eslint-disable-next-line @typescript-eslint/naming-convention -- vendor-prefixed CSS-in-JS key
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
-          maskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
         }}
       />
       {/* The photo's own near-black (~#030303) sits below the section's
@@ -190,7 +202,10 @@ export const FAQSection = (): JSX.Element => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <Box w={{ base: "100%", md: "400px" }} mr={{ md: "56px" }}>
+          <Box
+            w={{ base: "100%", md: "400px" }}
+            mr={{ md: "56px" }}
+          >
             {/* Nudged down to visually line up with the first card's title —
                 the card's own padding + line-height inset the question text
                 below the card's top border, which this offset matches. */}
@@ -206,7 +221,12 @@ export const FAQSection = (): JSX.Element => {
             >
               {t("faq:heading")}
             </Text>
-            <Text mt={6} color={LIGHT} fontSize="1rem" fontWeight={600}>
+            <Text
+              mt={6}
+              color={LIGHT}
+              fontSize="1rem"
+              fontWeight={600}
+            >
               {t("faq:contactPrompt")}
             </Text>
             <Box
@@ -224,7 +244,13 @@ export const FAQSection = (): JSX.Element => {
           </Box>
         </motion.div>
 
-        <Flex direction="column" gap="12px" flex={1} w="100%" maxW={{ base: "100%", md: "929px" }}>
+        <Flex
+          direction="column"
+          gap="12px"
+          flex={1}
+          w="100%"
+          maxW={{ base: "100%", md: "929px" }}
+        >
           {items.map((faq, i) => (
             <FAQItem
               key={faq.question}
@@ -232,7 +258,7 @@ export const FAQSection = (): JSX.Element => {
               question={faq.question}
               answer={faq.answer}
               isOpen={openIndex === i}
-              onToggle={(): void => setOpenIndex(prev => (prev === i ? null : i))}
+              onToggle={(): void => setOpenIndex((prev) => (prev === i ? null : i))}
             />
           ))}
         </Flex>

@@ -59,7 +59,10 @@ export const AppLayout = (): JSX.Element => {
   return (
     <>
       <Navbar onMenuOpen={onOpen} />
-      <NavigationMenu isOpen={isOpen} onClose={onClose} />
+      <NavigationMenu
+        isOpen={isOpen}
+        onClose={onClose}
+      />
       <Box
         position="relative"
         maxW={`${MAX_W}px`}

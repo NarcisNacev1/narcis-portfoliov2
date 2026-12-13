@@ -28,20 +28,44 @@ const LegalLayout = ({ docKey }: { docKey: LegalDocKey }): JSX.Element => {
   const doc = useCopy("legal")[docKey];
 
   return (
-    <Box w="100%" bg={BG}>
-      <Box px={PAGE_PAD} pt={{ base: 36, md: "220px" }} pb={{ base: 20, md: "160px" }}>
+    <Box
+      w="100%"
+      bg={BG}
+    >
+      <Box
+        px={PAGE_PAD}
+        pt={{ base: 36, md: "220px" }}
+        pb={{ base: 20, md: "160px" }}
+      >
         <Reveal>
           <SectionTag>{t("legal:tag")}</SectionTag>
           <Box mt={4}>
             <DisplayHeading>{doc.title}</DisplayHeading>
           </Box>
-          <Text mt={6} color={GRAY} fontSize="16px" fontWeight={600} textTransform="uppercase" letterSpacing="0.02em">
-            {t("legal:lastUpdated", { date: doc.updated, interpolation: { escapeValue: false } })}
+          <Text
+            mt={6}
+            color={GRAY}
+            fontSize="16px"
+            fontWeight={600}
+            textTransform="uppercase"
+            letterSpacing="0.02em"
+          >
+            {t("legal:lastUpdated", {
+              date: doc.updated,
+              interpolation: { escapeValue: false }
+            })}
           </Text>
         </Reveal>
 
-        <Flex direction={{ base: "column", md: "row" }} gap={{ base: 10, md: 0 }} mt={{ base: 12, md: "100px" }}>
-          <Box w={{ md: "400px" }} flexShrink={0} />
+        <Flex
+          direction={{ base: "column", md: "row" }}
+          gap={{ base: 10, md: 0 }}
+          mt={{ base: 12, md: "100px" }}
+        >
+          <Box
+            w={{ md: "400px" }}
+            flexShrink={0}
+          />
           <Box maxW="760px">
             <Reveal>
               <Text
@@ -57,9 +81,20 @@ const LegalLayout = ({ docKey }: { docKey: LegalDocKey }): JSX.Element => {
 
             {doc.sections.map((section, i) => (
               <Reveal key={section.heading}>
-                <Box mt={{ base: 10, md: 14 }} pt={6} borderTop={`1px solid ${CARD_BORDER}`}>
-                  <Flex align="baseline" gap={4}>
-                    <Text color="#4a4a4a" fontSize="20px" fontWeight={600}>
+                <Box
+                  mt={{ base: 10, md: 14 }}
+                  pt={6}
+                  borderTop={`1px solid ${CARD_BORDER}`}
+                >
+                  <Flex
+                    align="baseline"
+                    gap={4}
+                  >
+                    <Text
+                      color="#4a4a4a"
+                      fontSize="20px"
+                      fontWeight={600}
+                    >
                       {String(i + 1).padStart(2, "0")}.
                     </Text>
                     <Text
@@ -72,8 +107,15 @@ const LegalLayout = ({ docKey }: { docKey: LegalDocKey }): JSX.Element => {
                       {section.heading}
                     </Text>
                   </Flex>
-                  {section.paragraphs.map(paragraph => (
-                    <Text key={paragraph} mt={4} color={GRAY} fontSize="18px" fontWeight={500} lineHeight={1.55}>
+                  {section.paragraphs.map((paragraph) => (
+                    <Text
+                      key={paragraph}
+                      mt={4}
+                      color={GRAY}
+                      fontSize="18px"
+                      fontWeight={500}
+                      lineHeight={1.55}
+                    >
                       {fillSite(paragraph)}
                     </Text>
                   ))}

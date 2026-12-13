@@ -11,6 +11,7 @@ import { useI18n } from "./useI18n";
  */
 export function useCopy<N extends I18nNamespace>(ns: N): I18nResources[N] {
   const { i18n } = useI18n();
-  const bundle: unknown = i18n.getResourceBundle(i18n.language, ns) ?? i18n.getResourceBundle("en", ns);
+  const bundle: unknown =
+    i18n.getResourceBundle(i18n.language, ns) ?? i18n.getResourceBundle("en", ns);
   return bundle as I18nResources[N];
 }

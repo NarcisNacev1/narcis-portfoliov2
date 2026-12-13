@@ -3,7 +3,13 @@ import { animate, useInView } from "framer-motion";
 import type { JSX } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import { Avatar, DisplayHeading, Reveal, SectionTag, WordReveal } from "../../components/common";
+import {
+  Avatar,
+  DisplayHeading,
+  Reveal,
+  SectionTag,
+  WordReveal
+} from "../../components/common";
 import { useCopy, useI18n } from "../../hooks";
 import { ACCENT, BG, BORDER, GRAY, LIGHT, PAGE_PAD } from "../../theme/tokens";
 
@@ -15,7 +21,7 @@ import { FEATURED_TESTIMONIAL, SHOW_TESTIMONIALS } from "./testimonials";
  * data, so they stay correct as you add work. Add more (years coding,
  * clients, etc.) once you have real figures.
  */
-const TECH_COUNT = new Set(PROJECTS.flatMap(p => p.stack)).size;
+const TECH_COUNT = new Set(PROJECTS.flatMap((p) => p.stack)).size;
 
 /** Stat numbers, merged by index with the labels in home.json (whyMe.stats). */
 const STAT_VALUES = [
@@ -47,11 +53,23 @@ const Counter = ({ value, suffix }: { value: number; suffix: string }): JSX.Elem
   }, [inView, value]);
 
   return (
-    <Flex ref={ref} align="baseline" lineHeight={1} fontWeight={600} letterSpacing="-0.05em">
-      <Text fontSize={{ base: "73px", md: "94px" }} color={GRAY}>
+    <Flex
+      ref={ref}
+      align="baseline"
+      lineHeight={1}
+      fontWeight={600}
+      letterSpacing="-0.05em"
+    >
+      <Text
+        fontSize={{ base: "73px", md: "94px" }}
+        color={GRAY}
+      >
         {display}
       </Text>
-      <Text fontSize={{ base: "73px", md: "94px" }} color={ACCENT}>
+      <Text
+        fontSize={{ base: "73px", md: "94px" }}
+        color={ACCENT}
+      >
         {suffix}
       </Text>
     </Flex>
@@ -68,7 +86,13 @@ export const WhyUsSection = (): JSX.Element => {
   const stats = STAT_VALUES.map((stat, i) => ({ ...stat, label: whyMe.stats[i].label }));
 
   return (
-    <Box as="section" position="relative" bg={BG} overflow="hidden" py={{ base: 14, md: "156px" }}>
+    <Box
+      as="section"
+      position="relative"
+      bg={BG}
+      overflow="hidden"
+      py={{ base: 14, md: "156px" }}
+    >
       {/* Soft curtain light behind the numbers, faded into the page at every edge */}
       <Box
         as="img"
@@ -87,23 +111,45 @@ export const WhyUsSection = (): JSX.Element => {
         style={{
           objectFit: "cover",
           // eslint-disable-next-line @typescript-eslint/naming-convention -- vendor-prefixed CSS-in-JS key
-          WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at center, black 30%, transparent 75%)",
           maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)"
         }}
       />
 
-      <Box position="relative" px={PAGE_PAD}>
+      <Box
+        position="relative"
+        px={PAGE_PAD}
+      >
         <Reveal>
-          <Flex direction={{ base: "column", md: "row" }} justify="space-between" gap={10}>
+          <Flex
+            direction={{ base: "column", md: "row" }}
+            justify="space-between"
+            gap={10}
+          >
             <Box position="relative">
-              <Box position={{ base: "static", md: "absolute" }} top="13px" left={0} mb={{ base: 3, md: 0 }}>
+              <Box
+                position={{ base: "static", md: "absolute" }}
+                top="13px"
+                left={0}
+                mb={{ base: 3, md: 0 }}
+              >
                 <SectionTag>{t("home:whyMe.tag")}</SectionTag>
               </Box>
               <DisplayHeading>
-                <Text as="span" display="block" color={LIGHT} pl={{ base: 0, md: "97px" }}>
+                <Text
+                  as="span"
+                  display="block"
+                  color={LIGHT}
+                  pl={{ base: 0, md: "97px" }}
+                >
                   {t("home:whyMe.headingLine1")}
                 </Text>
-                <Text as="span" display="block" color={LIGHT}>
+                <Text
+                  as="span"
+                  display="block"
+                  color={LIGHT}
+                >
                   {t("home:whyMe.headingLine2")}
                 </Text>
               </DisplayHeading>
@@ -124,9 +170,16 @@ export const WhyUsSection = (): JSX.Element => {
           </Flex>
         </Reveal>
 
-        <Grid templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }} rowGap={{ base: 6, md: 10 }} mt={{ base: 14, md: "94px" }}>
+        <Grid
+          templateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }}
+          rowGap={{ base: 6, md: 10 }}
+          mt={{ base: 14, md: "94px" }}
+        >
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 0.1}>
+            <Reveal
+              key={stat.label}
+              delay={i * 0.1}
+            >
               <Box
                 h="10px"
                 ml="-1px"
@@ -142,8 +195,18 @@ export const WhyUsSection = (): JSX.Element => {
                 alignItems="center"
                 gap={6}
               >
-                <Counter value={stat.value} suffix={stat.suffix} />
-                <Text mt={{ base: 0, md: 8 }} maxW="208px" fontSize="21px" fontWeight={600} lineHeight="21px" color={GRAY}>
+                <Counter
+                  value={stat.value}
+                  suffix={stat.suffix}
+                />
+                <Text
+                  mt={{ base: 0, md: 8 }}
+                  maxW="208px"
+                  fontSize="21px"
+                  fontWeight={600}
+                  lineHeight="21px"
+                  color={GRAY}
+                >
                   {stat.label}
                 </Text>
               </Box>
@@ -159,8 +222,19 @@ export const WhyUsSection = (): JSX.Element => {
             gap={12}
             mt={{ base: 14, md: "260px" }}
           >
-            <Box w={{ base: "100%", md: "769px" }} position="relative">
-              <Text position="absolute" top="-8px" left={0} fontFamily="heading" fontSize="62px" lineHeight={1} color={ACCENT}>
+            <Box
+              w={{ base: "100%", md: "769px" }}
+              position="relative"
+            >
+              <Text
+                position="absolute"
+                top="-8px"
+                left={0}
+                fontFamily="heading"
+                fontSize="62px"
+                lineHeight={1}
+                color={ACCENT}
+              >
                 &ldquo;
               </Text>
               <Box
@@ -172,14 +246,35 @@ export const WhyUsSection = (): JSX.Element => {
               >
                 <WordReveal text={FEATURED_TESTIMONIAL.quote} />
               </Box>
-              <Box mt={8} pt={6} borderTop={`1px solid ${BORDER}`}>
-                <Flex align="center" gap={4}>
-                  <Avatar name={FEATURED_TESTIMONIAL.name} src={FEATURED_TESTIMONIAL.avatar} size={88} radius={16} />
+              <Box
+                mt={8}
+                pt={6}
+                borderTop={`1px solid ${BORDER}`}
+              >
+                <Flex
+                  align="center"
+                  gap={4}
+                >
+                  <Avatar
+                    name={FEATURED_TESTIMONIAL.name}
+                    src={FEATURED_TESTIMONIAL.avatar}
+                    size={88}
+                    radius={16}
+                  />
                   <Box>
-                    <Text color={LIGHT} fontSize="26px" fontWeight={600} letterSpacing="-0.04em">
+                    <Text
+                      color={LIGHT}
+                      fontSize="26px"
+                      fontWeight={600}
+                      letterSpacing="-0.04em"
+                    >
                       {FEATURED_TESTIMONIAL.name}
                     </Text>
-                    <Text color={GRAY} fontSize="18px" fontWeight={600}>
+                    <Text
+                      color={GRAY}
+                      fontSize="18px"
+                      fontWeight={600}
+                    >
                       {FEATURED_TESTIMONIAL.role}
                     </Text>
                   </Box>
@@ -187,8 +282,23 @@ export const WhyUsSection = (): JSX.Element => {
               </Box>
             </Box>
 
-            <Box w={{ base: "100%", md: "490px" }} flexShrink={0} h={{ base: "468px", md: "626px" }} borderRadius="10px" overflow="hidden">
-              <Box as="img" loading="lazy" decoding="async" src="/projects/NextMatch.webp" alt="" w="100%" h="100%" style={{ objectFit: "cover" }} />
+            <Box
+              w={{ base: "100%", md: "490px" }}
+              flexShrink={0}
+              h={{ base: "468px", md: "626px" }}
+              borderRadius="10px"
+              overflow="hidden"
+            >
+              <Box
+                as="img"
+                loading="lazy"
+                decoding="async"
+                src="/projects/NextMatch.webp"
+                alt=""
+                w="100%"
+                h="100%"
+                style={{ objectFit: "cover" }}
+              />
             </Box>
           </Flex>
         )}

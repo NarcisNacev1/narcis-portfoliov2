@@ -1,9 +1,6 @@
 {
-  "tag": "Legal",
   "lastUpdated": "Last updated {{date}}",
   "privacy": {
-    "title": "Privacy Policy",
-    "updated": "December 6, 2026",
     "intro": "This page explains what information {{name}} (\"I\", \"me\") collects when you visit this website, and what I do with it. The short version: very little, and nothing is sold or shared.",
     "sections": [
       {
@@ -43,11 +40,12 @@
           "If this policy changes, the updated version will be posted on this page with a new date."
         ]
       }
-    ]
+    ],
+    "title": "Privacy Policy",
+    "updated": "December 6, 2026"
   },
+  "tag": "Legal",
   "terms": {
-    "title": "Terms of Service",
-    "updated": "December 10, 2026",
     "intro": "By using this website you agree to these terms. If you don't agree, please don't use the site.",
     "sections": [
       {
@@ -88,6 +86,8 @@
           "Questions about these terms? Email {{email}}."
         ]
       }
-    ]
+    ],
+    "title": "Terms of Service",
+    "updated": "December 10, 2026"
   }
 }

@@ -9,7 +9,18 @@ import { site } from "../../config";
 import { useCopy, useFormSend, useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { Icons } from "../../theme/icons";
-import { ACCENT, ACCENT_FILL, BG, CARD_BORDER, DIM, EASE, GRAY, LIGHT, PAGE_PAD, WIDE } from "../../theme/tokens";
+import {
+  ACCENT,
+  ACCENT_FILL,
+  BG,
+  CARD_BORDER,
+  DIM,
+  EASE,
+  GRAY,
+  LIGHT,
+  PAGE_PAD,
+  WIDE
+} from "../../theme/tokens";
 
 /** Footer page links; labels live in common.json under footer.links. */
 const FOOTER_LINKS = [
@@ -47,7 +58,13 @@ const ctaSx = {
  * @param root0.delay - Seconds before the reveal starts.
  * @returns The animated wrapper.
  */
-const RevealUp = ({ children, delay = 0 }: { children: ReactNode; delay?: number }): JSX.Element => (
+const RevealUp = ({
+  children,
+  delay = 0
+}: {
+  children: ReactNode;
+  delay?: number;
+}): JSX.Element => (
   <motion.div
     initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -105,23 +122,43 @@ const HoverUnderlineLink = ({
 
   const handleMouseEnter = (): void => {
     if (underlineRef.current) underlineRef.current.style.transformOrigin = "left";
-    underlineControls.start({ scaleX: 1, transition: { duration: 0.2, ease: "easeOut" } }).catch(() => {});
+    underlineControls
+      .start({ scaleX: 1, transition: { duration: 0.2, ease: "easeOut" } })
+      .catch(() => {});
   };
 
   const handleMouseLeave = (): void => {
     if (underlineRef.current) underlineRef.current.style.transformOrigin = "right";
-    underlineControls.start({ scaleX: 0, transition: { duration: 0.2, ease: "easeOut" } }).catch(() => {});
+    underlineControls
+      .start({ scaleX: 0, transition: { duration: 0.2, ease: "easeOut" } })
+      .catch(() => {});
   };
 
   const content = (
     <motion.div
       whileHover={{ x: 6 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-start" }}
+      style={{
+        display: "inline-flex",
+        flexDirection: "column",
+        alignItems: "flex-start"
+      }}
     >
-      <Flex align="center" gap={2} color={color} fontFamily="body" fontSize={fontSize} fontWeight={700}>
+      <Flex
+        align="center"
+        gap={2}
+        color={color}
+        fontFamily="body"
+        fontSize={fontSize}
+        fontWeight={700}
+      >
         {label}
-        {icon && <Icon as={icon} boxSize="0.7em" />}
+        {icon && (
+          <Icon
+            as={icon}
+            boxSize="0.7em"
+          />
+        )}
       </Flex>
       <motion.div
         ref={underlineRef}
@@ -147,7 +184,11 @@ const HoverUnderlineLink = ({
   };
 
   return to ? (
-    <Box as={Link} to={to} {...sharedProps}>
+    <Box
+      as={Link}
+      to={to}
+      {...sharedProps}
+    >
       {content}
     </Box>
   ) : (
@@ -176,8 +217,14 @@ const NewsletterForm = (): JSX.Element => {
     e.preventDefault();
     if (status === "sending") return;
     // escapeValue: false keeps the typed address verbatim.
-    const message = t("common:footer.newsletter.mailBody", { email, interpolation: { escapeValue: false } });
-    if (await send({ subject: t("common:footer.newsletter.mailSubject"), email, message })) setEmail("");
+    const message = t("common:footer.newsletter.mailBody", {
+      email,
+      interpolation: { escapeValue: false }
+    });
+    if (
+      await send({ subject: t("common:footer.newsletter.mailSubject"), email, message })
+    )
+      setEmail("");
   };
 
   const buttonLabel = {
@@ -188,8 +235,18 @@ const NewsletterForm = (): JSX.Element => {
   }[status];
 
   return (
-    <Box as="form" w={{ base: "100%", md: "285px" }} onSubmit={(e: FormEvent): void => void handleSubmit(e)}>
-      <Text fontSize="14px" fontWeight={600} color={LIGHT} lineHeight="17px" mb={5}>
+    <Box
+      as="form"
+      w={{ base: "100%", md: "285px" }}
+      onSubmit={(e: FormEvent): void => void handleSubmit(e)}
+    >
+      <Text
+        fontSize="14px"
+        fontWeight={600}
+        color={LIGHT}
+        lineHeight="17px"
+        mb={5}
+      >
         {t("common:footer.newsletter.title")}
       </Text>
       <Box
@@ -239,7 +296,13 @@ const NewsletterForm = (): JSX.Element => {
  * @returns The tagline line.
  */
 const TaglineLine = ({ children }: { children: ReactNode }): JSX.Element => (
-  <Text fontSize="56px" fontWeight={600} letterSpacing={-2.7} lineHeight="56px" color="#000">
+  <Text
+    fontSize="56px"
+    fontWeight={600}
+    letterSpacing={-2.7}
+    lineHeight="56px"
+    color="#000"
+  >
     {children}
   </Text>
 );
@@ -256,19 +319,38 @@ export const FooterSection = (): JSX.Element => {
   // first touching the viewport bottom (0% visible) to its own bottom
   // reaching the viewport bottom (100% visible, since the strip is shorter
   // than the viewport) — not the later exit-through-the-top phase.
-  const { scrollYProgress: bannerProgress } = useScroll({ target: bannerRef, offset: ["start end", "end end"] });
-  const smoothBannerProgress = useSpring(bannerProgress, { stiffness: 400, damping: 36, mass: 0.15 });
+  const { scrollYProgress: bannerProgress } = useScroll({
+    target: bannerRef,
+    offset: ["start end", "end end"]
+  });
+  const smoothBannerProgress = useSpring(bannerProgress, {
+    stiffness: 400,
+    damping: 36,
+    mass: 0.15
+  });
   // Pulled up far enough that ~15% of the content's own height starts out
   // clipped above the container (hidden by overflow="hidden"), with the
   // rest hanging down into view — it slides fully into frame from there.
   const bannerTopPad = useBreakpointValue({ base: 64, md: 96 }) ?? 96;
   const bannerContentHeight = 224;
   const bannerTopTravel = bannerTopPad + bannerContentHeight * 0.1;
-  const bannerContentY = useTransform(smoothBannerProgress, [0, 0.3, 1], [-bannerTopTravel, -bannerTopTravel, 0]);
+  const bannerContentY = useTransform(
+    smoothBannerProgress,
+    [0, 0.3, 1],
+    [-bannerTopTravel, -bannerTopTravel, 0]
+  );
 
   return (
-    <Box as="footer" bg={BG} w="100%" position="relative">
-      <Box position="relative" bg={BG}>
+    <Box
+      as="footer"
+      bg={BG}
+      w="100%"
+      position="relative"
+    >
+      <Box
+        position="relative"
+        bg={BG}
+      >
         {/* Full-width photo, cropped to a shorter band and faded to the
             section background at the top/bottom edges so it blends in. */}
         <Box
@@ -284,8 +366,10 @@ export const FooterSection = (): JSX.Element => {
             objectFit: "cover",
             objectPosition: "center",
             // eslint-disable-next-line @typescript-eslint/naming-convention -- vendor-prefixed CSS-in-JS key
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 28%, black 72%, transparent 100%)"
           }}
         />
         {/* The photo's own near-black (~#060605) sits below the section's
@@ -333,7 +417,12 @@ export const FooterSection = (): JSX.Element => {
           </RevealUp>
 
           <RevealUp delay={0.1}>
-            <Flex direction="column" align="flex-start" gap={6} w={{ base: "100%", md: "420px" }}>
+            <Flex
+              direction="column"
+              align="flex-start"
+              gap={6}
+              w={{ base: "100%", md: "420px" }}
+            >
               {/* One flowing paragraph; the fixed line breaks only apply from md up. */}
               <Text
                 fontSize="24px"
@@ -344,9 +433,15 @@ export const FooterSection = (): JSX.Element => {
                 textIndent={{ base: 0, md: "40px" }}
               >
                 {t("common:footer.cta.descriptionLine1")}
-                <Box as="br" display={{ base: "none", md: "inline" }} />{" "}
+                <Box
+                  as="br"
+                  display={{ base: "none", md: "inline" }}
+                />{" "}
                 {t("common:footer.cta.descriptionLine2")}
-                <Box as="br" display={{ base: "none", md: "inline" }} />{" "}
+                <Box
+                  as="br"
+                  display={{ base: "none", md: "inline" }}
+                />{" "}
                 {t("common:footer.cta.descriptionLine3")}
               </Text>
               <Box
@@ -435,8 +530,11 @@ export const FooterSection = (): JSX.Element => {
         <Flex gap={{ base: 8, md: 10 }}>
           <Box>
             <FooterColumnLabel>{t("common:footer.links.title")}</FooterColumnLabel>
-            <Flex direction="column" gap={3}>
-              {FOOTER_LINKS.map(link => (
+            <Flex
+              direction="column"
+              gap={3}
+            >
+              {FOOTER_LINKS.map((link) => (
                 <HoverUnderlineLink
                   key={link.key}
                   label={t(`common:footer.links.${link.key}`)}
@@ -449,8 +547,11 @@ export const FooterSection = (): JSX.Element => {
 
           <Box>
             <FooterColumnLabel>{t("common:footer.socials.title")}</FooterColumnLabel>
-            <Flex direction="column" gap={3}>
-              {site.socials.map(s => (
+            <Flex
+              direction="column"
+              gap={3}
+            >
+              {site.socials.map((s) => (
                 <HoverUnderlineLink
                   key={s.label}
                   label={s.label}
@@ -476,27 +577,61 @@ export const FooterSection = (): JSX.Element => {
         pb={{ base: 10, md: 12 }}
       >
         <Box>
-          <Text color={DIM} fontSize="12px" fontWeight={700} letterSpacing="0.04em" textTransform="uppercase">
+          <Text
+            color={DIM}
+            fontSize="12px"
+            fontWeight={700}
+            letterSpacing="0.04em"
+            textTransform="uppercase"
+          >
             {t("common:footer.legal.copyright", {
               year: new Date().getFullYear(),
               name: site.name,
               interpolation: { escapeValue: false }
             })}
           </Text>
-          <Flex mt={1} gap={2} color={LIGHT} fontSize="13px" fontWeight={600}>
-            <Box as={Link} to={paths.public.privacy} _hover={{ color: ACCENT }} transition="color 0.2s ease">
+          <Flex
+            mt={1}
+            gap={2}
+            color={LIGHT}
+            fontSize="13px"
+            fontWeight={600}
+          >
+            <Box
+              as={Link}
+              to={paths.public.privacy}
+              _hover={{ color: ACCENT }}
+              transition="color 0.2s ease"
+            >
               {t("common:footer.legal.privacy")}
             </Box>
-            <Text as="span" color={DIM}>
+            <Text
+              as="span"
+              color={DIM}
+            >
               &middot;
             </Text>
-            <Box as={Link} to={paths.public.terms} _hover={{ color: ACCENT }} transition="color 0.2s ease">
+            <Box
+              as={Link}
+              to={paths.public.terms}
+              _hover={{ color: ACCENT }}
+              transition="color 0.2s ease"
+            >
               {t("common:footer.legal.terms")}
             </Box>
           </Flex>
         </Box>
-        <Text color={LIGHT} fontSize="12px" fontWeight={700} letterSpacing="0.04em" textTransform="uppercase">
-          {t("common:footer.legal.credit", { name: site.name, interpolation: { escapeValue: false } })}
+        <Text
+          color={LIGHT}
+          fontSize="12px"
+          fontWeight={700}
+          letterSpacing="0.04em"
+          textTransform="uppercase"
+        >
+          {t("common:footer.legal.credit", {
+            name: site.name,
+            interpolation: { escapeValue: false }
+          })}
         </Text>
       </Flex>
 
@@ -504,11 +639,32 @@ export const FooterSection = (): JSX.Element => {
           rest of the footer; the internal drop animation still plays as it
           scrolls into view, so it "expands downward" naturally rather than
           being hidden/revealed via any sticky trick. ── */}
-      <Box ref={bannerRef} position="relative" bg={ACCENT} pt={{ base: 16, md: 24 }} pb="20px" overflow="hidden">
+      <Box
+        ref={bannerRef}
+        position="relative"
+        bg={ACCENT}
+        pt={{ base: 16, md: 24 }}
+        pb="20px"
+        overflow="hidden"
+      >
         <motion.div style={{ y: bannerContentY }}>
-          <Flex justify="space-between" align="center" px={{ base: "24px", sm: "40px", md: "80px", lg: "140px", [WIDE]: "280px" }} gap={6} wrap="wrap">
-            <Box position="relative" display="inline-block">
-              <Text fontFamily="heading" fontSize={{ base: "4rem", md: "13rem" }} color="#000" lineHeight={1}>
+          <Flex
+            justify="space-between"
+            align="center"
+            px={{ base: "24px", sm: "40px", md: "80px", lg: "140px", [WIDE]: "280px" }}
+            gap={6}
+            wrap="wrap"
+          >
+            <Box
+              position="relative"
+              display="inline-block"
+            >
+              <Text
+                fontFamily="heading"
+                fontSize={{ base: "4rem", md: "13rem" }}
+                color="#000"
+                lineHeight={1}
+              >
                 {t("common:brand.name")}
               </Text>
               <Icon
@@ -521,7 +677,7 @@ export const FooterSection = (): JSX.Element => {
               />
             </Box>
             <Box textAlign="right">
-              {copy.footer.tagline.map(line => (
+              {copy.footer.tagline.map((line) => (
                 <TaglineLine key={line}>{line}</TaglineLine>
               ))}
             </Box>

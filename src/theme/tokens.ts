@@ -33,7 +33,14 @@ export const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 export const WIDE = "2xl";
 
 /** Horizontal page padding: grows with the screen, reaching the full 260px only on large monitors. */
-export const PAGE_PAD = { base: "24px", sm: "40px", md: "80px", lg: "140px", xl: "200px", "2xl": "260px" };
+export const PAGE_PAD = {
+  base: "24px",
+  sm: "40px",
+  md: "80px",
+  lg: "140px",
+  xl: "200px",
+  "2xl": "260px"
+};
 
 /** Widest the page content ever gets; beyond this it stays centred between two hairlines. */
 export const MAX_W = 1920;

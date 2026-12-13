@@ -36,7 +36,11 @@ export function useFormSend(): {
           ["Content-Type", "application/json"],
           ["Accept", "application/json"]
         ]),
-        body: JSON.stringify({ ...fields, access_key: site.formAccessKey, from_name: site.name })
+        body: JSON.stringify({
+          ...fields,
+          access_key: site.formAccessKey,
+          from_name: site.name
+        })
       });
       const data = (await res.json()) as { success?: boolean };
       ok = res.ok && data.success === true;

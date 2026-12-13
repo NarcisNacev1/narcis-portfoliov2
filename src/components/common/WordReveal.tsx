@@ -1,6 +1,6 @@
 import { Box } from "@chakra-ui/react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import type { JSX } from "react";
 import { useRef } from "react";
 
@@ -40,12 +40,21 @@ const RevealWord = ({
  */
 export const WordReveal = ({ text }: { text: string }): JSX.Element => {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.85", "end 0.5"]
+  });
   const words = text.split(" ");
   return (
     <Box ref={ref}>
       {words.map((word, i) => (
-        <RevealWord key={`${word}-${i}`} word={word} index={i} total={words.length} progress={scrollYProgress} />
+        <RevealWord
+          key={`${word}-${i}`}
+          word={word}
+          index={i}
+          total={words.length}
+          progress={scrollYProgress}
+        />
       ))}
     </Box>
   );

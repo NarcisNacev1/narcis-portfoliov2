@@ -38,6 +38,19 @@ i18n.use(initReactI18next).init({
   },
   lng: savedLang,
   fallbackLng: data.defaultAppLang,
-  ns: ["common", "error", "home", "faq", "pricing", "testimonials", "works", "blog", "contact", "about", "legal", "waitlist"],
+  ns: [
+    "common",
+    "error",
+    "home",
+    "faq",
+    "pricing",
+    "testimonials",
+    "works",
+    "blog",
+    "contact",
+    "about",
+    "legal",
+    "waitlist"
+  ],
   defaultNS: "common"
 });

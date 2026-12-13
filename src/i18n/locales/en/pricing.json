@@ -1,18 +1,16 @@
 {
+  "bookCta": "Book this package",
+  "custom": {
+    "cta": "Contact me",
+    "text": "Web apps, tools and anything bigger. Let's scope it together.",
+    "title": "Custom"
+  },
   "heading": "Pricing",
   "intro": "Simple, fixed prices. You know the full cost upfront: no retainers, no hourly surprises.",
   "introNote": "Intro prices for an honest review",
-  "custom": {
-    "title": "Custom",
-    "text": "Web apps, tools and anything bigger. Let's scope it together.",
-    "cta": "Contact me"
-  },
-  "popular": "(Popular)",
   "perProject": "/project",
-  "bookCta": "Book this package",
   "plans": {
     "landing": {
-      "name": "Landing Page",
       "blurb": "One focused page to launch an idea, product or service.",
       "features": [
         "1-page responsive website",
@@ -21,10 +19,10 @@
         "Basic SEO setup",
         "2 rounds of revisions",
         "Ready in about 1 week"
-      ]
+      ],
+      "name": "Landing Page"
     },
     "website": {
-      "name": "Website",
       "blurb": "A complete site for a small business or personal brand.",
       "features": [
         "Up to 5 pages",
@@ -33,7 +31,9 @@
         "Basic SEO setup",
         "3 rounds of revisions",
         "Ready in about 2–3 weeks"
-      ]
+      ],
+      "name": "Website"
     }
-  }
+  },
+  "popular": "(Popular)"
 }

@@ -1,14 +1,4 @@
 {
-  "rating": "4.9",
-  "ratingOutOf": "/5",
-  "ratingLabel": "Rated by happy clients",
-  "tag": "Testimonials",
-  "heading": "I care about doing good work. Here's what people I've worked with say about it.",
-  "featured": {
-    "name": "Dianna Sulastri",
-    "role": "Founder at Mandala",
-    "quote": "Working with Narcis felt personal. The process was smooth, the design was stunning, and everything had meaning."
-  },
   "cards": [
     {
       "name": "Mario Baskoro",
@@ -25,5 +15,15 @@
       "role": "Founder at Batavia",
       "quote": "Working with them felt like having an in-house team that just gets it."
     }
-  ]
+  ],
+  "featured": {
+    "name": "Dianna Sulastri",
+    "quote": "Working with Narcis felt personal. The process was smooth, the design was stunning, and everything had meaning.",
+    "role": "Founder at Mandala"
+  },
+  "heading": "I care about doing good work. Here's what people I've worked with say about it.",
+  "rating": "4.9",
+  "ratingLabel": "Rated by happy clients",
+  "ratingOutOf": "/5",
+  "tag": "Testimonials"
 }

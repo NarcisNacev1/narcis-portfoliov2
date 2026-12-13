@@ -20,7 +20,10 @@ import { WhyUsSection } from "./WhyUsSection";
  */
 export const Homepage = (): JSX.Element => {
   return (
-    <Box w="100%" style={{ overflowX: "clip" }}>
+    <Box
+      w="100%"
+      style={{ overflowX: "clip" }}
+    >
       {/*
         Hero + About share one relative wrapper so HeroSection's sticky scope
         ends when AboutSection finishes (300vh total). Without this, the hero

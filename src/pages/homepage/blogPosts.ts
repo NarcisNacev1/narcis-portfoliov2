@@ -33,9 +33,18 @@ export type BlogPostWithCopy = BlogPost & BlogPostCopy;
 
 // The post copy in blog.json is a draft — review and rewrite in your own voice before publishing.
 export const BLOG_POSTS: BlogPost[] = [
-  { slug: "why-clarity-beats-creativity-in-web-design", image: "/projects/LonelyKnight.webp" },
-  { slug: "why-motion-design-makes-your-website-feel-alive", image: "/projects/Aurora.webp" },
-  { slug: "what-to-look-for-in-a-premium-website-template", image: "/projects/NextMatch.webp" }
+  {
+    slug: "why-clarity-beats-creativity-in-web-design",
+    image: "/projects/LonelyKnight.webp"
+  },
+  {
+    slug: "why-motion-design-makes-your-website-feel-alive",
+    image: "/projects/Aurora.webp"
+  },
+  {
+    slug: "what-to-look-for-in-a-premium-website-template",
+    image: "/projects/NextMatch.webp"
+  }
 ];
 
 /**
@@ -44,7 +53,7 @@ export const BLOG_POSTS: BlogPost[] = [
  * @returns The matching post, if any.
  */
 export const findPost = (slug: string | undefined): BlogPost | undefined =>
-  BLOG_POSTS.find(post => post.slug === slug);
+  BLOG_POSTS.find((post) => post.slug === slug);
 
 /**
  * Every blog post merged with its text in the active language, in display order.
@@ -53,7 +62,7 @@ export const findPost = (slug: string | undefined): BlogPost | undefined =>
 export function useBlogPosts(): BlogPostWithCopy[] {
   const copy = useCopy("blog");
   return useMemo(
-    () => BLOG_POSTS.map(post => ({ ...post, ...copy.posts[post.slug] })),
+    () => BLOG_POSTS.map((post) => ({ ...post, ...copy.posts[post.slug] })),
     [copy]
   );
 }

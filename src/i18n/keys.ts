@@ -52,7 +52,19 @@ export type AboutKey = `about:${AboutFlat}`;
 export type LegalKey = `legal:${LegalFlat}`;
 export type WaitlistKey = `waitlist:${WaitlistFlat}`;
 
-export type AnyI18nKey = CommonKey | ErrorKey | HomeKey | FaqKey | PricingKey | TestimonialsKey | WorksKey | BlogKey | ContactKey | AboutKey | LegalKey | WaitlistKey;
+export type AnyI18nKey =
+  | CommonKey
+  | ErrorKey
+  | HomeKey
+  | FaqKey
+  | PricingKey
+  | TestimonialsKey
+  | WorksKey
+  | BlogKey
+  | ContactKey
+  | AboutKey
+  | LegalKey
+  | WaitlistKey;
 
 /** The English bundles, used to type whole-namespace reads in useCopy(). */
 export type I18nResources = {

@@ -1,36 +1,5 @@
 {
-  "tag": "CONTACT",
-  "heading": [
-    "Let's",
-    "Work",
-    "Together"
-  ],
-  "intro": {
-    "start": "Have a project in mind? I'd love to hear",
-    "end": "about it. Let's create something great together!"
-  },
-  "form": {
-    "namePlaceholder": "Enter your name",
-    "emailPlaceholder": "Email",
-    "messagePlaceholder": "Message",
-    "agreePrefix": "By submitting you agree to our",
-    "terms": "Terms of Service",
-    "and": "and",
-    "privacy": "Privacy Policy",
-    "send": "Send Message",
-    "sent": "Sent! I'll reply soon.",
-    "mailSubject": "New project enquiry from {{name}}",
-    "mailBody": "{{message}}\n\n— {{name}} ({{email}})",
-    "sending": "Sending…",
-    "error": "Couldn't send. Please email me at {{email}}."
-  },
-  "call": {
-    "prompt": "Prefer to hop on a call?",
-    "link": "Book a call",
-    "suffix": "instead."
-  },
   "based": {
-    "heading": "Where I'm based",
     "columns": [
       {
         "label": "LOCATION",
@@ -46,6 +15,37 @@
           "9:00 AM – 6:00 PM (CET)"
         ]
       }
-    ]
-  }
+    ],
+    "heading": "Where I'm based"
+  },
+  "call": {
+    "link": "Book a call",
+    "prompt": "Prefer to hop on a call?",
+    "suffix": "instead."
+  },
+  "form": {
+    "agreePrefix": "By submitting you agree to our",
+    "and": "and",
+    "emailPlaceholder": "Email",
+    "error": "Couldn't send. Please email me at {{email}}.",
+    "mailBody": "{{message}}\n\n— {{name}} ({{email}})",
+    "mailSubject": "New project enquiry from {{name}}",
+    "messagePlaceholder": "Message",
+    "namePlaceholder": "Enter your name",
+    "privacy": "Privacy Policy",
+    "send": "Send Message",
+    "sending": "Sending…",
+    "sent": "Sent! I'll reply soon.",
+    "terms": "Terms of Service"
+  },
+  "heading": [
+    "Let's",
+    "Work",
+    "Together"
+  ],
+  "intro": {
+    "end": "about it. Let's create something great together!",
+    "start": "Have a project in mind? I'd love to hear"
+  },
+  "tag": "CONTACT"
 }

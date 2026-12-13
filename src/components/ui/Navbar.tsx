@@ -50,11 +50,28 @@ const Clock = (): JSX.Element => {
   });
 
   return (
-    <Flex direction="column" align="flex-end" display={{ base: "none", md: "flex" }}>
-      <Text color={LIGHT} fontSize="sm" fontWeight="700" letterSpacing="0.05em" lineHeight="1.2">
+    <Flex
+      direction="column"
+      align="flex-end"
+      display={{ base: "none", md: "flex" }}
+    >
+      <Text
+        color={LIGHT}
+        fontSize="sm"
+        fontWeight="700"
+        letterSpacing="0.05em"
+        lineHeight="1.2"
+      >
         {timeStr}
       </Text>
-      <Text color={LIGHT} fontSize="10px" opacity={0.45} fontWeight="400" letterSpacing="0.08em" lineHeight="1.2">
+      <Text
+        color={LIGHT}
+        fontSize="10px"
+        opacity={0.45}
+        fontWeight="400"
+        letterSpacing="0.08em"
+        lineHeight="1.2"
+      >
         ({formatTimezone(now)})
       </Text>
     </Flex>
@@ -69,7 +86,11 @@ const AvailabilityBadge = (): JSX.Element => {
   const { t } = useI18n();
 
   return (
-    <Flex align="center" gap={2} display={{ base: "none", md: "flex" }}>
+    <Flex
+      align="center"
+      gap={2}
+      display={{ base: "none", md: "flex" }}
+    >
       <Box
         w="7px"
         h="7px"
@@ -117,7 +138,7 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
   const { pathname } = useLocation();
   const isHome = pathname === paths.public.root;
   const narcisFontSizeVal = useMotionValue(isHome ? LOGO_LARGE : LOGO_SMALL);
-  const narcisContentScale = useTransform(narcisFontSizeVal, v => v / LOGO_LARGE);
+  const narcisContentScale = useTransform(narcisFontSizeVal, (v) => v / LOGO_LARGE);
   const isSmallRef = useRef(!isHome);
   const mobileBarOpacity = useMotionValue(isHome ? 0 : 1);
 
@@ -139,7 +160,10 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
           duration: 0.65,
           ease: EASE
         });
-        void animate(mobileBarOpacity, shouldBeSmall ? 1 : 0, { duration: 0.4, ease: EASE });
+        void animate(mobileBarOpacity, shouldBeSmall ? 1 : 0, {
+          duration: 0.4,
+          ease: EASE
+        });
       }
     };
     sync(scrollY.get());
@@ -191,10 +215,25 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
         py={4}
         style={{ background: "transparent" }}
       >
-        <Box position="absolute" top={0} left={0} pl={6} pt={4} pointerEvents="none" zIndex={0}>
+        <Box
+          position="absolute"
+          top={0}
+          left={0}
+          pl={6}
+          pt={4}
+          pointerEvents="none"
+          zIndex={0}
+        >
           <motion.div style={{ transformOrigin: "top left", scale: narcisContentScale }}>
-            <Box position="relative" display="inline-block">
-              <Heading fontSize={{ base: "5.2rem", md: "13rem" }} color={LIGHT} lineHeight={1}>
+            <Box
+              position="relative"
+              display="inline-block"
+            >
+              <Heading
+                fontSize={{ base: "5.2rem", md: "13rem" }}
+                color={LIGHT}
+                lineHeight={1}
+              >
                 {t("common:brand.name")}
               </Heading>
               <Icon
@@ -209,11 +248,19 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
           </motion.div>
         </Box>
 
-        <Flex align="center" justify="space-between" position="relative" zIndex={1}>
+        <Flex
+          align="center"
+          justify="space-between"
+          position="relative"
+          zIndex={1}
+        >
           {/* Left placeholder keeps layout balanced */}
           <Box />
 
-          <Flex align="center" gap={6}>
+          <Flex
+            align="center"
+            gap={6}
+          >
             <AvailabilityBadge />
             <Clock />
 
@@ -239,7 +286,12 @@ export const Navbar = ({ onMenuOpen }: NavbarProps): JSX.Element => {
 
             <IconButton
               aria-label={t("common:navbar.openMenu")}
-              icon={<Icon as={Icons.menu} boxSize={4} />}
+              icon={
+                <Icon
+                  as={Icons.menu}
+                  boxSize={4}
+                />
+              }
               variant="ghost"
               color={LIGHT}
               boxSize="40px"

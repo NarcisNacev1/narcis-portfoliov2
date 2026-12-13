@@ -1,49 +1,108 @@
 {
-  "hero": {
-    "taglineLines": [
-      "Beyond",
-      "Visuals.",
-      "Built with",
-      "Vision."
+  "about": {
+    "statement": "I'm Narcis, a full-stack engineer who turns ideas into fast, thoughtful websites, web apps and tools that people actually enjoy using.",
+    "tag": "(ABOUT)"
+  },
+  "experience": {
+    "headingLines": [
+      "Where I've",
+      "worked"
     ],
+    "intro": "From freelance WordPress and content work in 2020 to full-stack engineering today, here's what I've shipped and where.",
+    "items": [
+      {
+        "period": "Feb 2026 — Now",
+        "role": "Full Stack Engineer",
+        "company": "Ignize",
+        "location": "Skopje · Hybrid",
+        "current": true,
+        "body": "Joined part-time on a remote role for Luxembourg in February 2026, full-time since December 2026. Building and maintaining features across the frontend and backend of client products."
+      },
+      {
+        "period": "Jan 2025 — Dec 2026",
+        "role": "Frontend Developer",
+        "company": "SymTeq",
+        "location": "Hybrid",
+        "current": false,
+        "body": "Started as an intern and was offered a full-time role in April 2025. Shipped production Vue.js, Vuetify and TypeScript code in an agile team with QA and regular code reviews."
+      },
+      {
+        "period": "Aug — Sep 2024",
+        "role": "IT Intern",
+        "company": "Wabtec Corporation",
+        "location": "Skopje",
+        "current": false,
+        "body": "Automated quality-data tracking with a QR code project, cleaned data for MeasureLink analytics and ran training on the tools."
+      },
+      {
+        "period": "Jul — Aug 2024",
+        "role": "Programming Intern",
+        "company": "ROI Academy",
+        "location": "Remote",
+        "current": false,
+        "body": "Built a crypto portfolio tracker with Django, PostgreSQL and live prices from an external API, with authentication and performance metrics."
+      },
+      {
+        "period": "2020 — 2023",
+        "role": "WordPress Developer & Content",
+        "company": "AyeCode",
+        "location": "Freelance",
+        "current": false,
+        "body": "Built and ran a WordPress site as a freelance contractor, and grew the @AyeCode.tv Instagram to 120K+ followers with edited video content."
+      }
+    ],
+    "nowLabel": "Now",
+    "tag": "Experience"
+  },
+  "hero": {
+    "cta": "Start a Project",
+    "hud": {
+      "location": "Skopje, MK",
+      "name": "Narcis Nacev",
+      "rec": "Rec",
+      "role": "Full-stack engineer"
+    },
     "intro": {
       "line1": "I build websites, web apps",
       "line2": "and digital tools ",
       "line2Muted": "with",
       "line3": "intention, clarity and care."
     },
-    "cta": "Start a Project",
-    "hud": {
-      "rec": "Rec",
-      "name": "Narcis Nacev",
-      "role": "Full-stack engineer",
-      "location": "Skopje, MK"
-    }
-  },
-  "about": {
-    "tag": "(ABOUT)",
-    "statement": "I'm Narcis, a full-stack engineer who turns ideas into fast, thoughtful websites, web apps and tools that people actually enjoy using."
-  },
-  "whyMe": {
-    "tag": "Why me",
-    "headingLine1": "Why work",
-    "headingLine2": "With me",
-    "intro": "No agency layers or hand-offs. I plan, design and build your project myself, and keep you in the loop from first idea to launch.",
-    "stats": [
-      {
-        "label": "Projects built and shipped"
-      },
-      {
-        "label": "Languages, frameworks and tools across them"
-      },
-      {
-        "label": "Point of contact: you work directly with me"
-      }
+    "taglineLines": [
+      "Beyond",
+      "Visuals.",
+      "Built with",
+      "Vision."
     ]
+  },
+  "process": {
+    "headingLines": [
+      "How I",
+      "work"
+    ],
+    "stepLabel": "STEP {{number}}",
+    "steps": [
+      {
+        "title": "Discovery\nPhase",
+        "body": "A short call to understand your goals, your users and what the project really needs."
+      },
+      {
+        "title": "Plan &\nKickoff",
+        "body": "I scope the work, agree on milestones and a timeline with you, then start building."
+      },
+      {
+        "title": "Receive\n& Refine",
+        "body": "You see progress early and often. I take your feedback and fine-tune as I go."
+      },
+      {
+        "title": "Continue &\nGrow",
+        "body": "I launch it, hand over clean code and stay available for fixes and next steps."
+      }
+    ],
+    "tag": "Process"
   },
   "services": {
     "heading": "HOW I CAN HELP",
-    "tag": "(SERVICES)",
     "items": [
       {
         "title": "Websites & Landing Pages",
@@ -101,83 +160,24 @@
           "Video Editing"
         ]
       }
-    ]
-  },
-  "process": {
-    "tag": "Process",
-    "headingLines": [
-      "How I",
-      "work"
     ],
-    "stepLabel": "STEP {{number}}",
-    "steps": [
-      {
-        "title": "Discovery\nPhase",
-        "body": "A short call to understand your goals, your users and what the project really needs."
-      },
-      {
-        "title": "Plan &\nKickoff",
-        "body": "I scope the work, agree on milestones and a timeline with you, then start building."
-      },
-      {
-        "title": "Receive\n& Refine",
-        "body": "You see progress early and often. I take your feedback and fine-tune as I go."
-      },
-      {
-        "title": "Continue &\nGrow",
-        "body": "I launch it, hand over clean code and stay available for fixes and next steps."
-      }
-    ]
+    "tag": "(SERVICES)"
   },
-  "experience": {
-    "tag": "Experience",
-    "headingLines": [
-      "Where I've",
-      "worked"
-    ],
-    "intro": "From freelance WordPress and content work in 2020 to full-stack engineering today, here's what I've shipped and where.",
-    "nowLabel": "Now",
-    "items": [
+  "whyMe": {
+    "headingLine1": "Why work",
+    "headingLine2": "With me",
+    "intro": "No agency layers or hand-offs. I plan, design and build your project myself, and keep you in the loop from first idea to launch.",
+    "stats": [
       {
-        "period": "Feb 2026 — Now",
-        "role": "Full Stack Engineer",
-        "company": "Ignize",
-        "location": "Skopje · Hybrid",
-        "current": true,
-        "body": "Joined part-time on a remote role for Luxembourg in February 2026, full-time since December 2026. Building and maintaining features across the frontend and backend of client products."
+        "label": "Projects built and shipped"
       },
       {
-        "period": "Jan 2025 — Dec 2026",
-        "role": "Frontend Developer",
-        "company": "SymTeq",
-        "location": "Hybrid",
-        "current": false,
-        "body": "Started as an intern and was offered a full-time role in April 2025. Shipped production Vue.js, Vuetify and TypeScript code in an agile team with QA and regular code reviews."
+        "label": "Languages, frameworks and tools across them"
       },
       {
-        "period": "Aug — Sep 2024",
-        "role": "IT Intern",
-        "company": "Wabtec Corporation",
-        "location": "Skopje",
-        "current": false,
-        "body": "Automated quality-data tracking with a QR code project, cleaned data for MeasureLink analytics and ran training on the tools."
-      },
-      {
-        "period": "Jul — Aug 2024",
-        "role": "Programming Intern",
-        "company": "ROI Academy",
-        "location": "Remote",
-        "current": false,
-        "body": "Built a crypto portfolio tracker with Django, PostgreSQL and live prices from an external API, with authentication and performance metrics."
-      },
-      {
-        "period": "2020 — 2023",
-        "role": "WordPress Developer & Content",
-        "company": "AyeCode",
-        "location": "Freelance",
-        "current": false,
-        "body": "Built and ran a WordPress site as a freelance contractor, and grew the @AyeCode.tv Instagram to 120K+ followers with edited video content."
+        "label": "Point of contact: you work directly with me"
       }
-    ]
+    ],
+    "tag": "Why me"
   }
 }

@@ -18,19 +18,39 @@ export const BlogPostPage = (): JSX.Element => {
   const { slug } = useParams();
   const { t } = useI18n();
   const posts = useBlogPosts();
-  const post = posts.find(item => item.slug === slug);
+  const post = posts.find((item) => item.slug === slug);
 
-  if (!post) return <Navigate to={paths.notFound} replace />;
+  if (!post)
+    return (
+      <Navigate
+        to={paths.notFound}
+        replace
+      />
+    );
 
-  const morePosts = posts.filter(other => other.slug !== post.slug);
+  const morePosts = posts.filter((other) => other.slug !== post.slug);
 
   return (
-    <Box w="100%" bg={BG}>
-      <Box px={PAGE_PAD} pt={{ base: 36, md: "220px" }}>
+    <Box
+      w="100%"
+      bg={BG}
+    >
+      <Box
+        px={PAGE_PAD}
+        pt={{ base: 36, md: "220px" }}
+      >
         <Reveal>
-          <BackLink to={paths.public.blog} label={t("blog:post.allInsights")} />
+          <BackLink
+            to={paths.public.blog}
+            label={t("blog:post.allInsights")}
+          />
 
-          <Flex mt={10} align="center" gap={4} wrap="wrap">
+          <Flex
+            mt={10}
+            align="center"
+            gap={4}
+            wrap="wrap"
+          >
             <Text
               px={4}
               py="4px"
@@ -43,10 +63,20 @@ export const BlogPostPage = (): JSX.Element => {
             >
               {post.category}
             </Text>
-            <Text color={LIGHT} fontSize="16px" fontWeight={500} textTransform="uppercase">
+            <Text
+              color={LIGHT}
+              fontSize="16px"
+              fontWeight={500}
+              textTransform="uppercase"
+            >
               {post.date}
             </Text>
-            <Text color={GRAY} fontSize="16px" fontWeight={500} textTransform="uppercase">
+            <Text
+              color={GRAY}
+              fontSize="16px"
+              fontWeight={500}
+              textTransform="uppercase"
+            >
               &middot; {post.readTime}
             </Text>
           </Flex>
@@ -77,9 +107,16 @@ export const BlogPostPage = (): JSX.Element => {
         </Reveal>
       </Box>
 
-      <Box px={{ base: "24px", md: "120px" }} mt={{ base: 12, md: "90px" }}>
+      <Box
+        px={{ base: "24px", md: "120px" }}
+        mt={{ base: 12, md: "90px" }}
+      >
         <Reveal>
-          <Box borderRadius={{ base: "14px", md: "20px" }} overflow="hidden" bg="#111">
+          <Box
+            borderRadius={{ base: "14px", md: "20px" }}
+            overflow="hidden"
+            bg="#111"
+          >
             <Box
               as="img"
               src={post.image}
@@ -92,11 +129,22 @@ export const BlogPostPage = (): JSX.Element => {
         </Reveal>
       </Box>
 
-      <Flex px={PAGE_PAD} py={{ base: 16, md: "140px" }} direction={{ base: "column", md: "row" }} gap={{ base: 6, md: 0 }}>
-        <Box w={{ md: "400px" }} flexShrink={0}>
+      <Flex
+        px={PAGE_PAD}
+        py={{ base: 16, md: "140px" }}
+        direction={{ base: "column", md: "row" }}
+        gap={{ base: 6, md: 0 }}
+      >
+        <Box
+          w={{ md: "400px" }}
+          flexShrink={0}
+        >
           <SectionTag>{t("blog:post.article")}</SectionTag>
         </Box>
-        <Box as="article" maxW="760px">
+        <Box
+          as="article"
+          maxW="760px"
+        >
           {post.body.map((section, i) => (
             <Reveal key={section.heading ?? `intro-${i}`}>
               <Box mb={{ base: 10, md: 14 }}>
@@ -113,7 +161,7 @@ export const BlogPostPage = (): JSX.Element => {
                     {section.heading}
                   </Text>
                 )}
-                {section.paragraphs.map(paragraph => (
+                {section.paragraphs.map((paragraph) => (
                   <Text
                     key={paragraph}
                     mb={5}
@@ -131,7 +179,12 @@ export const BlogPostPage = (): JSX.Element => {
         </Box>
       </Flex>
 
-      <Box px={PAGE_PAD} pb={{ base: 20, md: "140px" }} pt={{ base: 12, md: "80px" }} borderTop={`1px solid ${CARD_BORDER}`}>
+      <Box
+        px={PAGE_PAD}
+        pb={{ base: 20, md: "140px" }}
+        pt={{ base: 12, md: "80px" }}
+        borderTop={`1px solid ${CARD_BORDER}`}
+      >
         <Text
           fontFamily="heading"
           fontSize={{ base: "3rem", md: "6rem" }}
@@ -142,9 +195,16 @@ export const BlogPostPage = (): JSX.Element => {
         >
           {t("blog:post.moreInsights")}
         </Text>
-        <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap="12px" mt={{ base: 10, md: "48px" }}>
+        <Grid
+          templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }}
+          gap="12px"
+          mt={{ base: 10, md: "48px" }}
+        >
           {morePosts.map((other, i) => (
-            <Reveal key={other.slug} delay={i * 0.1}>
+            <Reveal
+              key={other.slug}
+              delay={i * 0.1}
+            >
               <PostCard post={other} />
             </Reveal>
           ))}

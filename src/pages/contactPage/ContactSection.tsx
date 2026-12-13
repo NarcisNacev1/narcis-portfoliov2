@@ -9,7 +9,17 @@ import { useCopy, useFormSend, useI18n } from "../../hooks";
 import { paths } from "../../router/routes/utils";
 import { usePreloaderNear } from "../../state/preloader/usePreloaderNear";
 import { Icons } from "../../theme/icons";
-import { ACCENT, ACCENT_FILL, BG, BORDER, DIM, EASE, GRAY, LIGHT, WIDE } from "../../theme/tokens";
+import {
+  ACCENT,
+  ACCENT_FILL,
+  BG,
+  BORDER,
+  DIM,
+  EASE,
+  GRAY,
+  LIGHT,
+  WIDE
+} from "../../theme/tokens";
 
 /** Start revealing once the preloader has reached this fraction of its runtime — don't wait for it to fully finish. */
 const REVEAL_AT_FRACTION = 0.75;
@@ -19,8 +29,10 @@ const SLOT_STAGGER = 0.075;
 const LEFT_SLOT_COUNT = 5;
 const RIGHT_SLOT_COUNT = 8;
 const DIVIDER_DELAY =
-  Math.max((LEFT_SLOT_COUNT - 1) * SLOT_STAGGER + SLOT_DURATION, (RIGHT_SLOT_COUNT - 1) * SLOT_STAGGER + SLOT_DURATION) +
-  0.15;
+  Math.max(
+    (LEFT_SLOT_COUNT - 1) * SLOT_STAGGER + SLOT_DURATION,
+    (RIGHT_SLOT_COUNT - 1) * SLOT_STAGGER + SLOT_DURATION
+  ) + 0.15;
 
 /** Slot index of the first info column's label, in the right-hand reel column. */
 const INFO_START_INDEX = 2;
@@ -59,7 +71,14 @@ const fieldStyle = {
   _focusVisible: { borderColor: ACCENT, boxShadow: "none" }
 } as const;
 
-const inputStyle = { flex: 1, required: true, px: 4, py: 3, h: "auto", ...fieldStyle } as const;
+const inputStyle = {
+  flex: 1,
+  required: true,
+  px: 4,
+  py: 3,
+  h: "auto",
+  ...fieldStyle
+} as const;
 
 const legalLinkStyle = {
   fontWeight: 700,
@@ -75,7 +94,13 @@ const legalLinkStyle = {
  * @param root0.delay - Seconds before the reveal starts.
  * @returns The animated wrapper.
  */
-const RevealUp = ({ children, delay = 0 }: { children: ReactNode; delay?: number }): JSX.Element => (
+const RevealUp = ({
+  children,
+  delay = 0
+}: {
+  children: ReactNode;
+  delay?: number;
+}): JSX.Element => (
   <motion.div
     initial={{ opacity: 0, y: 32 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -127,7 +152,11 @@ const Divider = (): JSX.Element => {
   const canReveal = usePreloaderNear(REVEAL_AT_FRACTION);
 
   return (
-    <Box h="1px" my={8} overflow="hidden">
+    <Box
+      h="1px"
+      my={8}
+      overflow="hidden"
+    >
       <motion.div
         initial={{ width: "0%" }}
         animate={canReveal ? { width: "100%" } : undefined}
@@ -147,9 +176,19 @@ const ContactIntro = (): JSX.Element => {
   const { heading } = useCopy("contact");
 
   return (
-    <Box flexShrink={0} maxW={{ base: "100%", md: "590px" }}>
+    <Box
+      flexShrink={0}
+      maxW={{ base: "100%", md: "590px" }}
+    >
       <SlotReveal index={0}>
-        <Text fontSize="14px" fontWeight={400} letterSpacing="0.05em" color="#FFFFFF" textTransform="uppercase" mb={2}>
+        <Text
+          fontSize="14px"
+          fontWeight={400}
+          letterSpacing="0.05em"
+          color="#FFFFFF"
+          textTransform="uppercase"
+          mb={2}
+        >
           ({t("contact:tag")})
         </Text>
       </SlotReveal>
@@ -163,17 +202,34 @@ const ContactIntro = (): JSX.Element => {
         color={LIGHT}
       >
         {heading.map((line, i) => (
-          <SlotReveal key={line} index={1 + i}>
-            <Text m={0} color={LIGHT}>
+          <SlotReveal
+            key={line}
+            index={1 + i}
+          >
+            <Text
+              m={0}
+              color={LIGHT}
+            >
               {line}
             </Text>
           </SlotReveal>
         ))}
       </Box>
       <SlotReveal index={1 + heading.length}>
-        <Text mt={6} color={GRAY} fontSize="22px" fontWeight={600} maxW="500px" textIndent={{ base: 0, md: "40px" }}>
+        <Text
+          mt={6}
+          color={GRAY}
+          fontSize="22px"
+          fontWeight={600}
+          maxW="500px"
+          textIndent={{ base: 0, md: "40px" }}
+        >
           {t("contact:intro.start")}
-          <Box as="br" display={{ base: "none", [WIDE]: "inline" }} /> {t("contact:intro.end")}
+          <Box
+            as="br"
+            display={{ base: "none", [WIDE]: "inline" }}
+          />{" "}
+          {t("contact:intro.end")}
         </Text>
       </SlotReveal>
     </Box>
@@ -196,7 +252,10 @@ const ContactForm = (): JSX.Element => {
     e.preventDefault();
     if (!name || !email || !message || busy) return;
     // escapeValue: false keeps the visitor's raw text (no HTML entities) in the subject.
-    const subject = t("contact:form.mailSubject", { name, interpolation: { escapeValue: false } });
+    const subject = t("contact:form.mailSubject", {
+      name,
+      interpolation: { escapeValue: false }
+    });
     if (await send({ subject, name, email, message })) {
       setName("");
       setEmail("");
@@ -220,7 +279,11 @@ const ContactForm = (): JSX.Element => {
       borderRadius="16px"
       p={{ base: 5, md: 8 }}
     >
-      <Flex direction={{ base: "column", md: "row" }} gap={4} mb={4}>
+      <Flex
+        direction={{ base: "column", md: "row" }}
+        gap={4}
+        mb={4}
+      >
         <Input
           placeholder={t("contact:form.namePlaceholder")}
           value={name}
@@ -253,15 +316,33 @@ const ContactForm = (): JSX.Element => {
         align={{ base: "flex-start", md: "center" }}
         gap={4}
       >
-        <Text fontSize="14px" color={GRAY} lineHeight={1.5}>
+        <Text
+          fontSize="14px"
+          color={GRAY}
+          lineHeight={1.5}
+        >
           {t("contact:form.agreePrefix")}{" "}
           {/* A block span, not a nested <p>: same line break, valid HTML. */}
-          <Text as="span" display="block" fontSize="14px" color={GRAY} lineHeight={1.5}>
-            <Text as={Link} to={paths.public.terms} {...legalLinkStyle}>
+          <Text
+            as="span"
+            display="block"
+            fontSize="14px"
+            color={GRAY}
+            lineHeight={1.5}
+          >
+            <Text
+              as={Link}
+              to={paths.public.terms}
+              {...legalLinkStyle}
+            >
               {t("contact:form.terms")}
             </Text>{" "}
             {t("contact:form.and")}{" "}
-            <Text as={Link} to={paths.public.privacy} {...legalLinkStyle}>
+            <Text
+              as={Link}
+              to={paths.public.privacy}
+              {...legalLinkStyle}
+            >
               {t("contact:form.privacy")}
             </Text>
           </Text>
@@ -288,14 +369,28 @@ const ContactForm = (): JSX.Element => {
           flexShrink={0}
           sx={submitSx}
         >
-          <Flex as="span" gap={2} align="center">
+          <Flex
+            as="span"
+            gap={2}
+            align="center"
+          >
             <span>{buttonLabel}</span>
-            {(status === "idle" || status === "error") && <Icon as={Icons.arrowUpRight} boxSize={4} />}
+            {(status === "idle" || status === "error") && (
+              <Icon
+                as={Icons.arrowUpRight}
+                boxSize={4}
+              />
+            )}
           </Flex>
         </Box>
       </Flex>
       {status === "error" && (
-        <Text mt={4} fontSize="14px" fontWeight={600} color={ACCENT}>
+        <Text
+          mt={4}
+          fontSize="14px"
+          fontWeight={600}
+          color={ACCENT}
+        >
           {t("contact:form.error", { email: site.email })}
         </Text>
       )}
@@ -311,16 +406,43 @@ const ContactForm = (): JSX.Element => {
  * @param root0.startIndex - Slot index of the label; the lines follow it.
  * @returns The info column.
  */
-const InfoColumn = ({ label, lines, startIndex }: { label: string; lines: string[]; startIndex: number }): JSX.Element => (
+const InfoColumn = ({
+  label,
+  lines,
+  startIndex
+}: {
+  label: string;
+  lines: string[];
+  startIndex: number;
+}): JSX.Element => (
   <Box>
-    <SlotReveal direction="down" index={startIndex}>
-      <Text fontSize="14px" fontWeight={400} letterSpacing="0.01em" color={DIM} textTransform="uppercase" mb={3}>
+    <SlotReveal
+      direction="down"
+      index={startIndex}
+    >
+      <Text
+        fontSize="14px"
+        fontWeight={400}
+        letterSpacing="0.01em"
+        color={DIM}
+        textTransform="uppercase"
+        mb={3}
+      >
         ({label})
       </Text>
     </SlotReveal>
     {lines.map((line, i) => (
-      <SlotReveal key={line} direction="down" index={startIndex + 1 + i}>
-        <Text fontSize="24px" fontWeight={500} color={LIGHT} lineHeight={1.1}>
+      <SlotReveal
+        key={line}
+        direction="down"
+        index={startIndex + 1 + i}
+      >
+        <Text
+          fontSize="24px"
+          fontWeight={500}
+          color={LIGHT}
+          lineHeight={1.1}
+        >
           {line}
         </Text>
       </SlotReveal>
@@ -338,13 +460,23 @@ const ContactDetails = (): JSX.Element => {
 
   // Each column takes one reel for its label plus one per line.
   const startIndexes = columns.map((_, i) =>
-    columns.slice(0, i).reduce((index, column) => index + 1 + column.lines.length, INFO_START_INDEX)
+    columns
+      .slice(0, i)
+      .reduce((index, column) => index + 1 + column.lines.length, INFO_START_INDEX)
   );
 
   return (
     <>
-      <SlotReveal direction="down" index={0}>
-        <Text mt={6} fontWeight={500} fontSize="24px" color={GRAY}>
+      <SlotReveal
+        direction="down"
+        index={0}
+      >
+        <Text
+          mt={6}
+          fontWeight={500}
+          fontSize="24px"
+          color={GRAY}
+        >
           {t("contact:call.prompt")}{" "}
           <Box
             as="a"
@@ -364,15 +496,31 @@ const ContactDetails = (): JSX.Element => {
 
       <Divider />
 
-      <SlotReveal direction="down" index={1}>
-        <Text fontSize="32px" fontWeight={600} color="#fff" mb={6}>
+      <SlotReveal
+        direction="down"
+        index={1}
+      >
+        <Text
+          fontSize="32px"
+          fontWeight={600}
+          color="#fff"
+          mb={6}
+        >
           {t("contact:based.heading")}
         </Text>
       </SlotReveal>
 
-      <Flex gap={{ base: 8, md: 16 }} wrap="wrap">
+      <Flex
+        gap={{ base: 8, md: 16 }}
+        wrap="wrap"
+      >
         {columns.map((column, i) => (
-          <InfoColumn key={column.label} label={column.label} lines={column.lines} startIndex={startIndexes[i]} />
+          <InfoColumn
+            key={column.label}
+            label={column.label}
+            lines={column.lines}
+            startIndex={startIndexes[i]}
+          />
         ))}
       </Flex>
     </>
@@ -394,13 +542,21 @@ export const ContactSection = (): JSX.Element => (
     pb={{ base: 20, md: 32 }}
     px={{ base: "24px", sm: "40px", md: "80px", lg: "140px", [WIDE]: "280px" }}
   >
-    <Flex direction={{ base: "column", md: "row" }} justify="space-between" gap={{ base: 12, md: "80px", [WIDE]: "202px" }}>
+    <Flex
+      direction={{ base: "column", md: "row" }}
+      justify="space-between"
+      gap={{ base: 12, md: "80px", [WIDE]: "202px" }}
+    >
       <RevealUp>
         <ContactIntro />
       </RevealUp>
 
       <RevealUp delay={0.1}>
-        <Box flex={1} w="100%" maxW={{ base: "100%", md: "700px" }}>
+        <Box
+          flex={1}
+          w="100%"
+          maxW={{ base: "100%", md: "700px" }}
+        >
           <ContactForm />
           <ContactDetails />
         </Box>
