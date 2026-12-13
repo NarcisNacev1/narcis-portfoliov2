@@ -82,9 +82,7 @@
       },
       {
         "heading": "Contact",
-        "paragraphs": [
-          "Questions about these terms? Email {{email}}."
-        ]
+        "paragraphs": ["Questions about these terms? Email {{email}}."]
       }
     ],
     "title": "Terms of Service",

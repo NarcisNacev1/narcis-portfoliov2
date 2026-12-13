@@ -3,17 +3,11 @@
     "columns": [
       {
         "label": "LOCATION",
-        "lines": [
-          "Skopje,",
-          "North Macedonia"
-        ]
+        "lines": ["Skopje,", "North Macedonia"]
       },
       {
         "label": "AVAILABILITY",
-        "lines": [
-          "Monday - Friday",
-          "9:00 AM – 6:00 PM (CET)"
-        ]
+        "lines": ["Monday - Friday", "9:00 AM – 6:00 PM (CET)"]
       }
     ],
     "heading": "Where I'm based"
@@ -38,11 +32,7 @@
     "sent": "Sent! I'll reply soon.",
     "terms": "Terms of Service"
   },
-  "heading": [
-    "Let's",
-    "Work",
-    "Together"
-  ],
+  "heading": ["Let's", "Work", "Together"],
   "intro": {
     "end": "about it. Let's create something great together!",
     "start": "Have a project in mind? I'd love to hear"

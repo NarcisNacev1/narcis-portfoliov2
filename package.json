@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\" --log-level warn",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "i18n:extract": "i18next-cli extract",
+    "i18n:extract": "i18next-cli extract && prettier --write \"src/i18n/locales/**/*.json\" --log-level warn",
     "i18n:check": "i18next-cli status",
     "i18n": "npm run i18n:extract && npm run i18n:check",
     "i18n:new": "node scripts/i18n/new/index.cjs",

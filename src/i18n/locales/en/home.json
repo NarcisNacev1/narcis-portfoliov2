@@ -4,10 +4,7 @@
     "tag": "(ABOUT)"
   },
   "experience": {
-    "headingLines": [
-      "Where I've",
-      "worked"
-    ],
+    "headingLines": ["Where I've", "worked"],
     "intro": "From freelance WordPress and content work in 2020 to full-stack engineering today, here's what I've shipped and where.",
     "items": [
       {
@@ -68,18 +65,10 @@
       "line2Muted": "with",
       "line3": "intention, clarity and care."
     },
-    "taglineLines": [
-      "Beyond",
-      "Visuals.",
-      "Built with",
-      "Vision."
-    ]
+    "taglineLines": ["Beyond", "Visuals.", "Built with", "Vision."]
   },
   "process": {
-    "headingLines": [
-      "How I",
-      "work"
-    ],
+    "headingLines": ["How I", "work"],
     "stepLabel": "STEP {{number}}",
     "steps": [
       {
@@ -106,10 +95,7 @@
     "items": [
       {
         "title": "Websites & Landing Pages",
-        "titleLines": [
-          "Websites &",
-          "Landing Pages"
-        ],
+        "titleLines": ["Websites &", "Landing Pages"],
         "tagline": "Fast, responsive sites that turn visitors into enquiries, from a one-page launch to a full small-business site.",
         "tags": [
           "React & TypeScript",
@@ -120,38 +106,19 @@
       },
       {
         "title": "Full-Stack Web Apps",
-        "titleLines": [
-          "Full-Stack",
-          "Web Apps"
-        ],
+        "titleLines": ["Full-Stack", "Web Apps"],
         "tagline": "Apps built end to end: database, API and interface, with logins, dashboards and the features your users need.",
-        "tags": [
-          "React / Vue",
-          "Django REST",
-          "PostgreSQL",
-          "Auth & Dashboards"
-        ]
+        "tags": ["React / Vue", "Django REST", "PostgreSQL", "Auth & Dashboards"]
       },
       {
         "title": "Frontend Development",
-        "titleLines": [
-          "Frontend",
-          "Development"
-        ],
+        "titleLines": ["Frontend", "Development"],
         "tagline": "Production frontend work for an existing product or team, in the stack and workflow you already use.",
-        "tags": [
-          "Vue.js & Vuetify",
-          "TypeScript",
-          "Animations & UI",
-          "Code Reviews"
-        ]
+        "tags": ["Vue.js & Vuetify", "TypeScript", "Animations & UI", "Code Reviews"]
       },
       {
         "title": "WordPress & Content",
-        "titleLines": [
-          "WordPress &",
-          "Content"
-        ],
+        "titleLines": ["WordPress &", "Content"],
         "tagline": "WordPress sites you can update yourself, plus content and social media that grow an audience.",
         "tags": [
           "WordPress",
