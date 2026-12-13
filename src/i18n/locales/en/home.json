@@ -12,7 +12,13 @@
       "line2Muted": "with",
       "line3": "intention, clarity and care."
     },
-    "cta": "Start a Project"
+    "cta": "Start a Project",
+    "hud": {
+      "rec": "Rec",
+      "name": "Narcis Nacev",
+      "role": "Full-stack engineer",
+      "location": "Skopje, MK"
+    }
   },
   "about": {
     "tag": "(ABOUT)",
